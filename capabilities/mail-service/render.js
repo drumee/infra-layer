@@ -1,13 +1,13 @@
 "use strict";
 const { privateServiceAddress } = require("./validation");
 function render(spec) {
-  const m = spec, q = m.outbound;
+  const m = spec, q = m.outbound, upstream = q.mode === "smarthost" ? q.smarthost : null;
   const base = `compatibility_level = 3.6
 myhostname = ${m.hostname}
 myorigin = ${m.domains[0]}
 mydestination =
 relay_domains =
-relayhost =
+relayhost =${upstream ? ` [${upstream.host}]:${upstream.port}` : ""}
 inet_interfaces = all
 inet_protocols = ipv4
 smtputf8_enable = no
@@ -37,11 +37,11 @@ smtpd_tls_cert_file = /keys/current/certificate.pem
 smtpd_tls_key_file = /keys/current/key.pem
 smtpd_tls_mandatory_protocols = >=TLSv1.2
 smtpd_tls_protocols = >=TLSv1.2
-smtp_tls_security_level = ${q.tls === "required-verify" ? "verify" : "may"}
+smtp_tls_security_level = ${upstream || q.tls === "required-verify" ? "verify" : "may"}
 smtp_tls_CAfile = /keys/current/ca.pem
 smtp_tls_policy_maps = texthash:/config/tls-policy
-smtp_sasl_auth_enable = no
-smtpd_milters =
+smtp_sasl_auth_enable = ${upstream ? "yes" : "no"}
+${upstream ? "smtp_sasl_password_maps = hash:/run/infra-mail/auth/sasl_passwd\nsmtp_sasl_security_options = noanonymous\nsmtp_sasl_tls_security_options = noanonymous\n" : ""}smtpd_milters =
 non_smtpd_milters =
 milter_protocol = 6
 milter_default_action = tempfail
@@ -199,7 +199,7 @@ chown root:root /config /config/*
 chmod 755 /config
 if nft list table inet drumee_mail_private >/dev/null 2>&1; then exit 78; fi
 nft -f /source/private-input.nft
-postfix -c /config check
+${upstream ? "mkdir -p /run/infra-mail /run/secrets\ninstall -m 600 /run/relay-input/password /run/secrets/mail-relay\n/usr/bin/perl /config/smtp-relay-auth.pl\n" : ""}postfix -c /config check
 exec setpriv --bounding-set=-net_admin,-setpcap --inh-caps=-net_admin --ambient-caps=-net_admin postfix -c /config start-fg
 `;
   const privateInput = `table inet drumee_mail_private {
@@ -212,7 +212,7 @@ exec setpriv --bounding-set=-net_admin,-setpcap --inh-caps=-net_admin --ambient-
  }
 }
 `;
-  return { "private-input.nft": privateInput, "main.cf": base, "master.cf": master, "dovecot.conf": dovecot, "opendkim.conf": opendkim, "key-table": keytable, "signing-table": signing, "private-sources": `${m.networks.edge_gateway} REJECT Source identity hidden by gateway\n${privateServiceAddress(m)}/32 OK\n` + m.networks.private_submission.allowed_sources.map(cidr => `${cidr} OK`).join("\n") + "\n0.0.0.0/0 REJECT Private submission source forbidden\n", "tls-policy": q.require_verify_domains.map(d => `${d} verify`).join("\n") + "\n", "postfix-entrypoint.sh": entrypoint, "dovecot-entrypoint.sh": `#!/bin/sh
+  return { ...(upstream ? { "postfix-relay-user": upstream.user, "postfix-relay-destination": `[${upstream.host}]:${upstream.port}`, "smtp-relay-auth.pl": require("../../lib/smtp-auth").serializer } : {}), "private-input.nft": privateInput, "main.cf": base, "master.cf": master, "dovecot.conf": dovecot, "opendkim.conf": opendkim, "key-table": keytable, "signing-table": signing, "private-sources": `${m.networks.edge_gateway} REJECT Source identity hidden by gateway\n${privateServiceAddress(m)}/32 OK\n` + m.networks.private_submission.allowed_sources.map(cidr => `${cidr} OK`).join("\n") + "\n0.0.0.0/0 REJECT Private submission source forbidden\n", "tls-policy": q.require_verify_domains.map(d => `${d} verify`).join("\n") + "\n", "postfix-entrypoint.sh": entrypoint, "dovecot-entrypoint.sh": `#!/bin/sh
 set -eu
 test -f /mailboxes/.infra-owner || exit 78
 test "$(cat /mailboxes/.infra-owner)" = '${JSON.stringify({ owner: m.deployment.id, resource: "mailboxes" })}' || exit 78

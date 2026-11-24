@@ -44,6 +44,7 @@ function composeMailService(plan, distribution = {}) {
   postfix.cap_add.push("NET_ADMIN", "SETPCAP"); // fixed namespace-only rule install; dropped before exec
   postfix.tmpfs.push("/config:rw,noexec,nosuid,size=16777216");
   postfix.volumes = [bind(candidate + "/config", "/source"), bind(root + "/durable/tls", "/keys"), bind(root + "/durable/spool", "/var/spool/postfix", false), "sockets:/run/mail-sockets"];
+  if (s.outbound.mode === "smarthost") postfix.volumes.push(bind(candidate + "/keys/tls/relay-password", "/run/relay-input/password"));
   postfix.entrypoint = ["/bin/sh", "/source/postfix-entrypoint.sh"];
   postfix.healthcheck = { test: ["CMD", "postfix", "-c", "/config", "status"], interval: "2s", timeout: "3s", retries: 20 };
   dovecot.volumes = [bind(candidate + "/config", "/config"), bind(root + "/durable/tls", "/keys"), bind(root + "/durable/registry/private", "/registry"), bind(root + "/durable/mailboxes", "/mailboxes", false), "sockets:/run/mail-sockets"];
@@ -143,6 +144,10 @@ function preparationKeys(plan, context) {
   const secret = ref => { const sources = plan.secret_sources.filter(x => x.ref === ref); if (sources.length !== 1) V.fail("MAIL_SECRET_SOURCE_MISSING"); return F.read(sources[0].file, true); };
   const keys = { "certificate.pem": secret(plan.spec.tls.certificate_ref), "key.pem": secret(plan.spec.tls.key_ref), "ca.pem": secret(plan.spec.tls.client_ca_ref) };
   plan.spec.dkim.forEach((d, i) => { keys[`dkim-${i}.pem`] = secret(d.key_ref); });
+  if (plan.spec.outbound.mode === "smarthost") {
+    keys["relay-password"] = secret(plan.spec.outbound.smarthost.password_ref);
+    require("../../lib/smtp-auth").validateSecret(keys["relay-password"]);
+  }
   if (context.activation) Private.trust(context.activation, keys["ca.pem"]);
   const crypto = require("node:crypto"), certificate = new crypto.X509Certificate(keys["certificate.pem"]);
   if (!certificate.checkHost(plan.spec.hostname, { subject: "never" }) || Date.parse(certificate.validFrom) > Date.now() || Date.parse(certificate.validTo) <= Date.now() || !certificate.checkPrivateKey(crypto.createPrivateKey(keys["key.pem"]))) V.fail("MAIL_CERTIFICATE_INVALID");
@@ -236,7 +241,7 @@ function prepareMailService(plan, context) {
   F.atomic(candidate + "/policy.js", fs.readFileSync(__dirname + "/policy.js"), 0o644);
   credentialProjection(plan, root, passwd);
   F.atomic(candidate + "/registry.json", JSON.stringify(plan.registry));
-  const tls = stageTLS(root, plan.spec.hostname, Object.fromEntries(Object.entries(keys).filter(([name]) => !name.startsWith("dkim-"))));
+  const tls = stageTLS(root, plan.spec.hostname, Object.fromEntries(Object.entries(keys).filter(([name]) => ["certificate.pem", "key.pem", "ca.pem"].includes(name))));
   if (!fs.existsSync(root + "/durable/tls/current")) switchTLS(root, tls.target);
   const compose = composeMailService(plan, distributionContext(context));
   const mailboxIdentities = initializeResources(plan, root, initializing);
@@ -799,4 +804,48 @@ function operateMailService(prepared, operation, context) {
   const args = operation === "start" ? ["up", "-d"] : operation === "status" ? ["ps", "--format", "json"] : [operation];
   return { revision: prepared.revision, operation, native_output: docker(["compose", "-p", prepared.project, "-f", prepared.compose_file, ...args]) };
 }
-module.exports = { rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };
+// Cold outbound-only transition. Production rollout remains a separate qualified contract.
+function switchMailOutbound(current, previousPlan, nextPlan, context) {
+  if (context?.authorized !== true || context.acceptance !== true || !current || current.private_activation) V.fail("MAIL_OUTBOUND_TARGET_QUALIFICATION_REQUIRED");
+  checkedPlan(previousPlan); checkedPlan(nextPlan); verifyPrepared(current); verifyRuntime(current);
+  const withoutOutbound = plan => { const spec = structuredClone(plan.spec); delete spec.outbound; return spec; };
+  if (current.transport_digest !== V.digest(previousPlan.spec) || V.digest(withoutOutbound(previousPlan)) !== V.digest(withoutOutbound(nextPlan)) || V.digest(previousPlan.registry) !== V.digest(nextPlan.registry) || current.registry_generation !== nextPlan.registry.generation) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
+  const upstreamRefs = [previousPlan.spec.outbound.smarthost?.password_ref, nextPlan.spec.outbound.smarthost?.password_ref].filter(Boolean);
+  const retainedSources = plan => plan.secret_sources.filter(item => !upstreamRefs.includes(item.ref)).sort((a,b) => a.ref.localeCompare(b.ref));
+  if (V.digest(retainedSources(previousPlan)) !== V.digest(retainedSources(nextPlan))) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
+  const root = current.root, state = root + "/durable/operator-state";
+  return mailLock(root, () => {
+    if (fs.existsSync(root + "/durable/registry/public/admission-closed") || fs.existsSync(root + "/recovery-fence.json")) V.fail("MAIL_RECOVERY_REQUIRED");
+    const journal = state + "/outbound-transition.json";
+    if (fs.existsSync(journal) && JSON.parse(F.read(journal)).phase !== "completed") V.fail("MAIL_OUTBOUND_RECOVERY_REQUIRED");
+    if (F.read(state + "/runtime-revision").toString() !== current.revision || F.read(state + "/transport-digest").toString() !== current.transport_digest || V.digest(JSON.parse(F.read(root + "/durable/registry/public/current.json"))) !== V.digest(nextPlan.registry)) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
+    const running = docker(["ps", "-q", "--filter", "label=com.docker.compose.project=" + current.project]).trim();
+    if (running) V.fail("MAIL_OUTBOUND_STOP_REQUIRED");
+    const maps = {};
+    for (const name of ["smtp.passwd", "imap.passwd"]) {
+      const bytes = F.read(root + "/durable/registry/private/generation-" + current.registry_generation + "/" + name, true);
+      if (V.digest(bytes.toString()) !== current.private_files[name]) V.fail("MAIL_PREPARED_TAMPERED");
+      maps[name] = Object.fromEntries(bytes.toString().trim().split("\n").filter(Boolean).map(line => line.split(":").slice(0, 2)));
+    }
+    const verifiers = {};
+    for (const box of nextPlan.registry.mailboxes) if (box.imap_enabled || box.submission_enabled) verifiers[box.id] = maps["imap.passwd"][box.address] || maps["smtp.passwd"][box.address];
+    for (const account of nextPlan.registry.accounts.filter(a => a.enabled)) verifiers[account.id] = maps["smtp.passwd"][account.id];
+    const intent = {contract:"drumee.mail-outbound-transition/1",from:current.revision,to:nextPlan.revision,phase:"preparing",queue_retained:true};
+    F.atomic(journal, JSON.stringify(intent));
+    const binding = (current.compose.services.postfix.ports || []).some(p => p.target === current.private_port);
+    const next = prepareMailService(nextPlan, {authorized:true,acceptance:true,private_bind:binding,verifiers});
+    if (V.digest(next.storage) !== V.digest(current.storage) || V.digest(next.mailbox_identities) !== V.digest(current.mailbox_identities) || V.digest(next.private_files) !== V.digest(current.private_files)) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
+    const keys = value => Object.fromEntries(Object.entries(value.files).filter(([name]) => name.startsWith("keys/") && !name.endsWith("/relay-password")));
+    if (V.digest(keys(current)) !== V.digest(keys(next))) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
+    F.atomic(journal, JSON.stringify({...intent,phase:"prepared"}));
+    // Remove only stopped, verified containers; never volumes, queue or mailboxes.
+    docker(["compose", "-p", current.project, "-f", current.compose_file, "rm", "-f"]);
+    F.atomic(journal, JSON.stringify({...intent,phase:"committing"}));
+    F.atomic(state + "/transport-digest", next.transport_digest);
+    F.atomic(state + "/runtime-revision", next.revision);
+    F.atomic(state + "/prepared.json", JSON.stringify(next));
+    F.atomic(journal, JSON.stringify({...intent,phase:"completed"}));
+    return next;
+  });
+}
+module.exports = { switchMailOutbound, rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };

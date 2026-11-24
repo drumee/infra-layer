@@ -9,7 +9,7 @@ export interface MailServiceSpec {
   networks: { dns_servers?:string[]; edge_subnet: string; edge_gateway: string; private_submission: { address: string; port: number; allowed_sources: string[] } };
   listeners: Record<'smtp25'|'submission587'|'submissions465'|'imaps993', { enabled?: boolean; address: string }>;
   tls: { provider: 'provided'; certificate_ref: string; key_ref: string; client_ca_ref: string; minimum: 'TLSv1.2'; renew_before_days?: number };
-  outbound: { mode: 'direct-mx'; tls?: 'opportunistic'|'required-verify'; require_verify_domains?: string[]; maximal_queue_lifetime_seconds?: number; bounce_queue_lifetime_seconds?: number; minimal_backoff_seconds?: number; maximal_backoff_seconds?: number; queue_run_delay_seconds?: number };
+  outbound: { mode: 'direct-mx'|'smarthost'; smarthost?: {host:string;port:number;user:string;password_ref:string}; tls?: 'opportunistic'|'required-verify'; require_verify_domains?: string[]; maximal_queue_lifetime_seconds?: number; bounce_queue_lifetime_seconds?: number; minimal_backoff_seconds?: number; maximal_backoff_seconds?: number; queue_run_delay_seconds?: number };
   delivery: { transport: 'lmtp-unix'; layout: 'maildir-by-id'; quota_failure: 'temporary'; default_quota_bytes?: number; message_size_bytes?: number };
   dkim: { domain: string; selector: string; key_ref: string }[];
   registry: { schema: 'drumee.mail-registry/1'; bootstrap: 'empty' };
@@ -50,3 +50,6 @@ export function releaseMailRegistry(prepared:PreparedMail,context:{authorized:bo
 
 /** Offline identity re-sealing after an externally verified cold checkpoint. Never repairs normal startup. */
 export function rebindMailServiceStorage(prepared: PreparedMail, context: {authorized: boolean; checkpoint: string; activation?: PrivateActivationReceipt}): PreparedMail;
+
+/** Cold laboratory-only outbound transition; requires all owned services stopped. */
+export function switchMailOutbound(current:PreparedMail, previous:MailPlan, next:MailPlan, context:{authorized:true;acceptance:true}):PreparedMail;

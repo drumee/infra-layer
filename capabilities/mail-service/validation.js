@@ -53,6 +53,9 @@ function validateMailService(input) {
   if (!subnet || subnet[1]-subnet[0]<7 || gateway <= subnet[0] || gateway >= subnet[1] || !privateIP(s.networks.edge_gateway) || s.networks.private_submission.address !== s.networks.edge_gateway) error("MAIL_NETWORK_INVALID", "networks");
   if (s.networks.dns_servers?.some(ip => { const first = Number(ip.split(".")[0]); return first === 0 || first === 127 || first >= 224; })) error("MAIL_DNS_INVALID", "networks.dns_servers");
   for (const source of s.networks.private_submission.allowed_sources) if (!cidr(source) || !privateIP(source.split("/")[0])) error("MAIL_SOURCE_INVALID", "networks.private_submission.allowed_sources");
+  const upstream = s.outbound.smarthost;
+  if (s.outbound.mode === "direct-mx" && upstream !== undefined || s.outbound.mode === "smarthost" && (!upstream || !hostname(upstream.host) || !require("../../lib/smtp-auth").account(upstream.user))) error("MAIL_OUTBOUND_MODE_INVALID", "outbound");
+  if (upstream && [s.tls.certificate_ref, s.tls.key_ref, s.tls.client_ca_ref, ...s.dkim.map(d => d.key_ref)].includes(upstream.password_ref)) error("MAIL_OUTBOUND_SECRET_COLLISION", "outbound.smarthost.password_ref");
   if (s.outbound.minimal_backoff_seconds > s.outbound.maximal_backoff_seconds || s.outbound.queue_run_delay_seconds > s.outbound.maximal_backoff_seconds) error("MAIL_BACKOFF_INVALID", "outbound");
   if (s.delivery.message_size_bytes > s.delivery.default_quota_bytes) error("MAIL_QUOTA_INVALID", "delivery");
   if (s.dkim.length !== s.domains.length || s.domains.some(domain => s.dkim.filter(x => x.domain === domain).length !== 1)) error("MAIL_DKIM_COVERAGE", "dkim");

@@ -274,7 +274,10 @@
       "additionalProperties": false,
       "properties": {
         "mode": {
-          "const": "direct-mx"
+          "enum": [
+            "direct-mx",
+            "smarthost"
+          ]
         },
         "tls": {
           "enum": [
@@ -321,6 +324,33 @@
           "minimum": 60,
           "maximum": 3600,
           "default": 300
+        },
+        "smarthost": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "host": {
+              "type": "string"
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "user": {
+              "type": "string"
+            },
+            "password_ref": {
+              "type": "string",
+              "pattern": "^secret:[a-z][a-z0-9-]*/[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "host",
+            "port",
+            "user",
+            "password_ref"
+          ]
         }
       },
       "required": [
