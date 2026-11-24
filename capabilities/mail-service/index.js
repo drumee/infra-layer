@@ -8,7 +8,7 @@ function planMailService(spec, resources = {}) {
   const checked = V.validateMailService(spec); if (!checked.valid) return { applicable: false, diagnostics: checked.diagnostics };
   const normalized = checked.normalized;
   const registry = V.validateRegistry(resources.registry || { contract: "drumee.mail-registry/1", generation: 1, mailboxes: [], aliases: [], accounts: [] }, normalized);
-  registry.domains = normalized.domains;
+  registry.domains = normalized.delivery.local_delivery === false ? [] : normalized.domains;
   registry.service_hostname = normalized.hostname;
   if (resources.secret_sources !== undefined && (!Array.isArray(resources.secret_sources) || resources.secret_sources.some(x => !x || Object.keys(x).sort().join(",") !== "file,ref" || !/^secret:[a-z][a-z0-9-]*\/[a-z][a-z0-9-]*$/.test(x.ref) || typeof x.file !== "string" || !path.isAbsolute(x.file) || path.normalize(x.file) !== x.file) || new Set(resources.secret_sources.map(x => x.ref)).size !== resources.secret_sources.length)) V.fail("MAIL_SECRET_SOURCES_INVALID");
   const artifacts = R.render(normalized, registry);

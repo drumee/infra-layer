@@ -38,3 +38,9 @@ test("Cold route transitions refuse production or implicit authorization",()=>{
 test("Upstream credential cannot alias TLS or DKIM material",()=>{
  for(const ref of [example.tls.certificate_ref,example.tls.key_ref,example.tls.client_ca_ref,...example.dkim.map(d=>d.key_ref)]){const input=backup();input.outbound.smarthost.password_ref=ref;assert.equal(api.validateMailService(input).valid,false);}
 });
+
+test("Relay-only sender domains never become local receiving domains implicitly",()=>{
+ const old=direct(),normal=api.planMailService(old);assert.deepEqual(normal.registry.domains,old.domains);assert.equal(normal.spec.delivery.local_delivery,undefined);
+ const relay=direct();relay.delivery.local_delivery=false;const p=api.planMailService(relay);assert.equal(p.applicable,true);assert.deepEqual(p.registry.domains,[]);assert.deepEqual(p.spec.domains,normal.spec.domains);assert.deepEqual(p.spec.dkim,normal.spec.dkim);assert.deepEqual(p.registry.mailboxes,normal.registry.mailboxes);
+ relay.delivery.local_delivery="false";assert.equal(api.validateMailService(relay).valid,false);
+});
