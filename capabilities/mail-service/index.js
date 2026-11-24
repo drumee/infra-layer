@@ -794,6 +794,8 @@ function operateMailService(prepared, operation, context) {
     const fence = JSON.parse(F.read(prepared.root + "/recovery-fence.json")), stat = fs.statSync(prepared.root);
     if (fence.phase !== "released" || fence.device !== stat.dev || fence.inode !== stat.ino) V.fail("MAIL_RECOVERY_FENCED");
   }
+  const outbound = prepared.root + "/durable/operator-state/outbound-transition.json";
+  if (["start", "restart", "preflight"].includes(operation) && fs.existsSync(outbound) && JSON.parse(F.read(outbound)).phase !== "completed") V.fail("MAIL_OUTBOUND_RECOVERY_REQUIRED");
   verifyPrepared(prepared);
   verifyPrivateImages(prepared);
   verifyRuntime(prepared);
@@ -804,12 +806,33 @@ function operateMailService(prepared, operation, context) {
   const args = operation === "start" ? ["up", "-d"] : operation === "status" ? ["ps", "--format", "json"] : [operation];
   return { revision: prepared.revision, operation, native_output: docker(["compose", "-p", prepared.project, "-f", prepared.compose_file, ...args]) };
 }
+function outboundRegistrySnapshot(current, registry) {
+  const root = current.root, state = root + "/durable/operator-state";
+  let active = current;
+  if (current.registry_generation !== registry.generation) {
+    const intent = JSON.parse(F.read(state + "/registry-intent.json"));
+    if (intent.phase !== "applied" || intent.to !== registry.generation || !/^[a-f0-9]{64}$/.test(intent.revision)) V.fail("MAIL_SECRET_PROJECTION_MISMATCH");
+    active = JSON.parse(F.read(root + "/candidates/" + intent.revision + "/prepared.json"));
+    verifyPrepared(active);
+  }
+  if (active.root !== root || active.project !== current.project || active.transport_digest !== current.transport_digest || active.registry_generation !== registry.generation || V.digest(JSON.parse(F.read(path.dirname(active.compose_file) + "/registry.json"))) !== V.digest(registry)) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
+  const maps = {};
+  for (const name of Object.keys(active.private_files)) {
+    const bytes = F.read(root + "/durable/registry/private/generation-" + registry.generation + "/" + name, true);
+    if (V.digest(bytes.toString()) !== active.private_files[name]) V.fail("MAIL_PREPARED_TAMPERED");
+    maps[name] = Object.fromEntries(bytes.toString().trim().split("\n").filter(Boolean).map(line => line.split(":").slice(0, 2)));
+  }
+  const verifiers = {};
+  for (const box of registry.mailboxes) if (box.imap_enabled || box.submission_enabled) verifiers[box.id] = maps["imap.passwd"][box.address] || maps["smtp.passwd"][box.address];
+  for (const account of registry.accounts.filter(a => a.enabled)) verifiers[account.id] = maps["smtp.passwd"][account.id];
+  return {active, verifiers};
+}
 // Cold outbound-only transition. Production rollout remains a separate qualified contract.
 function switchMailOutbound(current, previousPlan, nextPlan, context) {
   if (context?.authorized !== true || context.acceptance !== true || !current || current.private_activation) V.fail("MAIL_OUTBOUND_TARGET_QUALIFICATION_REQUIRED");
   checkedPlan(previousPlan); checkedPlan(nextPlan); verifyPrepared(current); verifyRuntime(current);
   const withoutOutbound = plan => { const spec = structuredClone(plan.spec); delete spec.outbound; return spec; };
-  if (current.transport_digest !== V.digest(previousPlan.spec) || V.digest(withoutOutbound(previousPlan)) !== V.digest(withoutOutbound(nextPlan)) || V.digest(previousPlan.registry) !== V.digest(nextPlan.registry) || current.registry_generation !== nextPlan.registry.generation) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
+  if (current.transport_digest !== V.digest(previousPlan.spec) || V.digest(withoutOutbound(previousPlan)) !== V.digest(withoutOutbound(nextPlan)) || V.digest(previousPlan.registry) !== V.digest(nextPlan.registry)) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
   const upstreamRefs = [previousPlan.spec.outbound.smarthost?.password_ref, nextPlan.spec.outbound.smarthost?.password_ref].filter(Boolean);
   const retainedSources = plan => plan.secret_sources.filter(item => !upstreamRefs.includes(item.ref)).sort((a,b) => a.ref.localeCompare(b.ref));
   if (V.digest(retainedSources(previousPlan)) !== V.digest(retainedSources(nextPlan))) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
@@ -821,20 +844,12 @@ function switchMailOutbound(current, previousPlan, nextPlan, context) {
     if (F.read(state + "/runtime-revision").toString() !== current.revision || F.read(state + "/transport-digest").toString() !== current.transport_digest || V.digest(JSON.parse(F.read(root + "/durable/registry/public/current.json"))) !== V.digest(nextPlan.registry)) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
     const running = docker(["ps", "-q", "--filter", "label=com.docker.compose.project=" + current.project]).trim();
     if (running) V.fail("MAIL_OUTBOUND_STOP_REQUIRED");
-    const maps = {};
-    for (const name of ["smtp.passwd", "imap.passwd"]) {
-      const bytes = F.read(root + "/durable/registry/private/generation-" + current.registry_generation + "/" + name, true);
-      if (V.digest(bytes.toString()) !== current.private_files[name]) V.fail("MAIL_PREPARED_TAMPERED");
-      maps[name] = Object.fromEntries(bytes.toString().trim().split("\n").filter(Boolean).map(line => line.split(":").slice(0, 2)));
-    }
-    const verifiers = {};
-    for (const box of nextPlan.registry.mailboxes) if (box.imap_enabled || box.submission_enabled) verifiers[box.id] = maps["imap.passwd"][box.address] || maps["smtp.passwd"][box.address];
-    for (const account of nextPlan.registry.accounts.filter(a => a.enabled)) verifiers[account.id] = maps["smtp.passwd"][account.id];
+    const {active, verifiers} = outboundRegistrySnapshot(current, nextPlan.registry);
     const intent = {contract:"drumee.mail-outbound-transition/1",from:current.revision,to:nextPlan.revision,phase:"preparing",queue_retained:true};
     F.atomic(journal, JSON.stringify(intent));
     const binding = (current.compose.services.postfix.ports || []).some(p => p.target === current.private_port);
     const next = prepareMailService(nextPlan, {authorized:true,acceptance:true,private_bind:binding,verifiers});
-    if (V.digest(next.storage) !== V.digest(current.storage) || V.digest(next.mailbox_identities) !== V.digest(current.mailbox_identities) || V.digest(next.private_files) !== V.digest(current.private_files)) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
+    if (V.digest(next.storage) !== V.digest(current.storage) || V.digest(next.mailbox_identities) !== V.digest(active.mailbox_identities) || V.digest(next.private_files) !== V.digest(active.private_files)) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
     const keys = value => Object.fromEntries(Object.entries(value.files).filter(([name]) => name.startsWith("keys/") && !name.endsWith("/relay-password")));
     if (V.digest(keys(current)) !== V.digest(keys(next))) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
     F.atomic(journal, JSON.stringify({...intent,phase:"prepared"}));

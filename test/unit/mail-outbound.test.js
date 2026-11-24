@@ -44,3 +44,8 @@ test("Relay-only sender domains never become local receiving domains implicitly"
  const relay=direct();relay.delivery.local_delivery=false;const p=api.planMailService(relay);assert.equal(p.applicable,true);assert.deepEqual(p.registry.domains,[]);assert.deepEqual(p.spec.domains,normal.spec.domains);assert.deepEqual(p.spec.dkim,normal.spec.dkim);assert.deepEqual(p.registry.mailboxes,normal.registry.mailboxes);
  relay.delivery.local_delivery="false";assert.equal(api.validateMailService(relay).valid,false);
 });
+
+test("Interrupted outbound journals fence startup before any Docker operation",t=>{
+ const fs=require("node:fs"),path=require("node:path"),os=require("node:os");const root=fs.mkdtempSync(path.join(os.tmpdir(),"mail07-intent-"));t.after(()=>fs.rmSync(root,{recursive:true}));fs.mkdirSync(root+"/durable/operator-state",{recursive:true,mode:0o700});
+ for(const phase of ["preparing","prepared","committing"]){fs.writeFileSync(root+"/durable/operator-state/outbound-transition.json",JSON.stringify({phase}),{mode:0o600});for(const operation of ["start","restart","preflight"])assert.throws(()=>api.operateMailService({root},operation,{authorized:true,acceptance:true}),{code:"MAIL_OUTBOUND_RECOVERY_REQUIRED"});}
+});
