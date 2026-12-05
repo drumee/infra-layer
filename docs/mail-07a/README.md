@@ -1,5 +1,9 @@
 # MAIL-07A professional mail qualification
 
+Historical report. The corrective [MAIL-07A-R delivery](../mail-07ar/README.md)
+provides the current differential verdict and evidence; this original record is
+preserved without upgrading its historical observations.
+
 **MAIL_07A_PROFESSIONAL_MAIL_BLOCKED** — the implemented SMTP/IMAP subset passes;
 the complete requested professional-mail contract is not qualified. This is a
 partial engineering delivery, not a declaration that all missing features were

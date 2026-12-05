@@ -1,18 +1,20 @@
 "use strict";
 const fs = require("node:fs"), path = require("node:path"), { spawnSync } = require("node:child_process");
 const V = require("./validation"), R = require("./render"), F = require("../../lib/filesystem-safety");
-const mailLock = require("./lock"), Purge = require("./purge"), Private = require("./private");
+const mailLock = require("./lock"), Purge = require("./purge"), Private = require("./private"), Professional = require("./professional");
 const { resolveTrustedExecutable, systemEnvironment } = require("../../internal/system-tools");
 function planMailService(spec, resources = {}) {
   if (!resources || Object.keys(resources).some(k => !["registry", "secret_sources"].includes(k))) V.fail("MAIL_RESOURCES_INVALID");
   const checked = V.validateMailService(spec); if (!checked.valid) return { applicable: false, diagnostics: checked.diagnostics };
   const normalized = checked.normalized;
   const registry = V.validateRegistry(resources.registry || { contract: "drumee.mail-registry/1", generation: 1, mailboxes: [], aliases: [], accounts: [] }, normalized);
-  registry.domains = normalized.delivery.local_delivery === false ? [] : normalized.domains;
+  registry.domains = normalized.delivery.local_delivery === false ? [] : normalized.domains.filter(d => !normalized.domain_states || normalized.domain_states.some(x => x.domain === d && x.enabled && !x.deleted));
   registry.service_hostname = normalized.hostname;
+  if (normalized.security) registry.security = normalized.security;
+  if (normalized.domain_states) registry.domain_states = normalized.domain_states;
   if (resources.secret_sources !== undefined && (!Array.isArray(resources.secret_sources) || resources.secret_sources.some(x => !x || Object.keys(x).sort().join(",") !== "file,ref" || !/^secret:[a-z][a-z0-9-]*\/[a-z][a-z0-9-]*$/.test(x.ref) || typeof x.file !== "string" || !path.isAbsolute(x.file) || path.normalize(x.file) !== x.file) || new Set(resources.secret_sources.map(x => x.ref)).size !== resources.secret_sources.length)) V.fail("MAIL_SECRET_SOURCES_INVALID");
   const artifacts = R.render(normalized, registry);
-  const implementation = V.digest({ artifacts, policy: fs.readFileSync(__dirname + "/policy.js", "utf8"), api: fs.readFileSync(__filename, "utf8"), lock: fs.readFileSync(__dirname + "/lock.js", "utf8"), purge: fs.readFileSync(__dirname + "/purge.js", "utf8"), rendering: fs.readFileSync(__dirname + "/render.js", "utf8"), validation: fs.readFileSync(__dirname + "/validation.js", "utf8"), schema: fs.readFileSync(__dirname + "/schema.json", "utf8"), private_activation: fs.readFileSync(__dirname + "/private.js", "utf8"), version: require("../../package.json").version });
+  const implementation = V.digest({ artifacts, policy: fs.readFileSync(__dirname + "/policy.js", "utf8"), api: fs.readFileSync(__filename, "utf8"), lock: fs.readFileSync(__dirname + "/lock.js", "utf8"), purge: fs.readFileSync(__dirname + "/purge.js", "utf8"), rendering: fs.readFileSync(__dirname + "/render.js", "utf8"), validation: fs.readFileSync(__dirname + "/validation.js", "utf8"), schema: fs.readFileSync(__dirname + "/schema.json", "utf8"), private_activation: fs.readFileSync(__dirname + "/private.js", "utf8"), professional: fs.readFileSync(__dirname + "/professional.js", "utf8"), filtering: fs.readFileSync(__dirname + "/filtering.js", "utf8"), domains: fs.readFileSync(__dirname + "/domains.js", "utf8"), mailbox_backup: fs.readFileSync(__dirname + "/mailbox-backup.js", "utf8"), version: require("../../package.json").version });
   const private_endpoint = { address: V.privateServiceAddress(normalized), hostname: normalized.hostname, port: normalized.networks.private_submission.port, network: normalized.deployment.project + "-edge" };
   const body = { private_endpoint, implementation, contract: "drumee.mail-plan/1", spec: normalized, registry, secret_sources: resources.secret_sources || [] };
   return { ...body, revision: V.digest(body), applicable: true, diagnostics: [], artifacts };
@@ -23,7 +25,8 @@ function checkedPlan(plan) {
   if (V.digest(expected) !== V.digest(plan)) V.fail("MAIL_PLAN_TAMPERED");
 }
 function validateDistribution(plan, distribution) {
-  if (Object.keys(distribution).some(k => !["acceptance", "private_bind", "activation"].includes(k))) V.fail("MAIL_DISTRIBUTION_INVALID");
+  if (Object.keys(distribution).some(k => !["acceptance", "private_bind", "activation", "professional"].includes(k))) V.fail("MAIL_DISTRIBUTION_INVALID");
+  if (distribution.professional) { if (distribution.acceptance || distribution.activation || distribution.private_bind) V.fail("MAIL_PROFESSIONAL_APPROVAL_MISMATCH"); Professional.plan(plan.spec,distribution.professional); }
   if (distribution.private_bind && distribution.acceptance !== true) V.fail("MAIL_DISTRIBUTION_INVALID");
   if (distribution.activation) {
     if (distribution.acceptance || distribution.private_bind) V.fail("MAIL_PRIVATE_APPROVAL_MISMATCH");
@@ -33,7 +36,7 @@ function validateDistribution(plan, distribution) {
 function composeMailService(plan, distribution = {}) {
   checkedPlan(plan);
   validateDistribution(plan, distribution);
-  const s = plan.spec, root = s.deployment.root, candidate = root + "/candidates/" + plan.revision, images = s.deployment.images;
+  const s = plan.spec, root = s.deployment.root, candidate = root + "/candidates/" + plan.revision, images = { ...s.deployment.images, ...(s.filtering ? { rspamd: s.filtering.rspamd_image, "filter-cache": s.filtering.redis_image } : {}) };
   const bind = (source, target, read_only = true) => ({ type: "bind", source, target, read_only, bind: { create_host_path: false } });
   const service = (role, networks) => ({ image: images[role === "policy" ? "helper" : role].split("@").at(-1), read_only: true, cap_drop: ["ALL"], security_opt: ["no-new-privileges:true"], networks, restart: "no", labels: { "org.drumee.mail.owner": s.deployment.id, "org.drumee.mail.revision": plan.revision, "org.drumee.mail.role": role }, tmpfs: ["/run:rw,nosuid,size=64m", "/tmp:rw,noexec,nosuid,size=32m"], volumes: [] });
   const postfix = service("postfix", ["edge", "control"]), dovecot = service("dovecot", ["edge", "control"]), opendkim = service("opendkim", ["control"]), policy = service("policy", ["control"]);
@@ -48,21 +51,23 @@ function composeMailService(plan, distribution = {}) {
   postfix.entrypoint = ["/bin/sh", "/source/postfix-entrypoint.sh"];
   postfix.healthcheck = { test: ["CMD", "postfix", "-c", "/config", "status"], interval: "2s", timeout: "3s", retries: 20 };
   dovecot.volumes = [bind(candidate + "/config", "/config"), bind(root + "/durable/tls", "/keys"), bind(root + "/durable/registry/private", "/registry"), bind(root + "/durable/mailboxes", "/mailboxes", false), "sockets:/run/mail-sockets"];
+  if (s.mailbox_backup) dovecot.volumes.push(bind(s.deployment.backup_root + "/selective-" + s.deployment.id + "/data", "/mail-backups", false));
   dovecot.entrypoint = ["/bin/sh", "/config/dovecot-entrypoint.sh"];
   opendkim.user = `${s.deployment.owner_uid}:${s.deployment.owner_gid}`;
   opendkim.volumes = [bind(candidate + "/config", "/config"), bind(candidate + "/keys/dkim", "/keys")]; opendkim.entrypoint = ["opendkim", "-f", "-x", "/config/opendkim.conf"];
   policy.user = `${s.deployment.owner_uid}:${s.deployment.owner_gid}`;
   policy.volumes = [bind(candidate + "/policy.js", "/app/policy.js"), bind(root + "/durable/registry/public", "/registry"), bind(root + "/durable/policy-state", "/state", false), bind(root + "/durable/spool/.infra-owner", "/storage/spool"), bind(root + "/durable/mailboxes/.infra-owner", "/storage/mailboxes")]; policy.entrypoint = ["node", "/app/policy.js"];
+  if (s.security) for (const [value, memory] of [[postfix,"1024m"],[dovecot,"1024m"],[policy,"256m"],[opendkim,"256m"]]) { value.mem_limit = memory; value.pids_limit = 256; value.cpus = 2; }
   if (distribution.private_bind) postfix.ports = [{ target: s.networks.private_submission.port, published: s.networks.private_submission.port, host_ip: s.networks.private_submission.address }];
   if (!distribution.acceptance) {
     const ports = { smtp25: [postfix, 25], submission587: [postfix, 587], submissions465: [postfix, 465], imaps993: [dovecot, 993] };
     for (const [name, [value, port]] of Object.entries(ports)) if (s.listeners[name].enabled) (value.ports ||= []).push({ target: port, published: port, host_ip: s.listeners[name].address });
     (postfix.ports ||= []).push({ target: s.networks.private_submission.port, published: s.networks.private_submission.port, host_ip: s.networks.private_submission.address });
   }
-  return { name: s.deployment.project, services: { postfix, dovecot, opendkim, policy }, networks: { edge: { name: s.deployment.project + "-edge", internal: distribution.acceptance === true && !distribution.private_bind, ipam: { config: [{ subnet: s.networks.edge_subnet, gateway: s.networks.edge_gateway }] }, labels: { "org.drumee.mail.owner": s.deployment.id } }, control: { name: s.deployment.project + "-control", internal: true, labels: { "org.drumee.mail.owner": s.deployment.id } } }, volumes: { sockets: { name: s.deployment.project + "-sockets", driver_opts: { type: "tmpfs", device: "tmpfs", o: "size=16777216,mode=0755" }, labels: { "org.drumee.mail.owner": s.deployment.id } } } };
+  return { name: s.deployment.project, services: { postfix, dovecot, opendkim, policy, ...require("./filtering").compose(plan, service, bind, candidate) }, networks: { edge: { name: s.deployment.project + "-edge", internal: distribution.professional?.environment === "controlled" || distribution.acceptance === true && !distribution.private_bind, ipam: { config: [{ subnet: s.networks.edge_subnet, gateway: s.networks.edge_gateway }] }, labels: { "org.drumee.mail.owner": s.deployment.id } }, control: { name: s.deployment.project + "-control", internal: true, labels: { "org.drumee.mail.owner": s.deployment.id } } }, volumes: { sockets: { name: s.deployment.project + "-sockets", driver_opts: { type: "tmpfs", device: "tmpfs", o: "size=16777216,mode=0755" }, labels: { "org.drumee.mail.owner": s.deployment.id } } } };
 }
-function docker(args, combine = false) {
-  const result = spawnSync(resolveTrustedExecutable("docker"), ["--host", "unix:///var/run/docker.sock", ...args], { env: systemEnvironment("docker"), encoding: "utf8", timeout: 120000, maxBuffer: 1048576 });
+function docker(args, combine = false, maxBuffer = 1048576) {
+  const result = spawnSync(resolveTrustedExecutable("docker"), ["--host", "unix:///var/run/docker.sock", ...args], { env: systemEnvironment("docker"), encoding: "utf8", timeout: 120000, maxBuffer });
   if (result.error || result.status !== 0) V.fail("MAIL_NATIVE_OPERATION_FAILED"); return combine ? result.stdout + result.stderr : result.stdout;
 }
 // Serialized into a fixed, image-locked metadata helper. It never reads messages.
@@ -99,15 +104,16 @@ function nativeCommand(args) {
   return result.stdout;
 }
 function distributionContext(context) {
-  return { acceptance: context.acceptance === true, private_bind: context.private_bind === true, ...(context.activation ? { activation: context.activation } : {}) };
+  return { acceptance: context.acceptance === true, private_bind: context.private_bind === true, ...(context.activation ? { activation: context.activation } : {}), ...(context.professional ? {professional:context.professional} : {}) };
 }
 function authorizePreparation(plan, context) {
   if (context?.authorized !== true || process.getuid() !== plan.spec.deployment.owner_uid || process.getgid() !== plan.spec.deployment.owner_gid) V.fail("MAIL_ACTIVATION_UNAUTHORIZED");
   for (const image of Object.values(plan.spec.deployment.images)) if (/sha256:0{64}$/.test(image)) V.fail("MAIL_PLACEHOLDER_IMAGE");
-  for (const image of new Set(Object.values(plan.spec.deployment.images))) {
+  for (const image of new Set([...Object.values(plan.spec.deployment.images), ...(plan.spec.filtering ? [plan.spec.filtering.rspamd_image, plan.spec.filtering.redis_image] : [])])) {
     const expected = image.split("@").at(-1), current = JSON.parse(docker(["image", "inspect", expected]))[0];
     if (current.Id !== expected) V.fail("MAIL_IMAGE_IDENTITY_MISMATCH");
   }
+  if (context?.professional) { if (context.acceptance || context.activation) V.fail("MAIL_PROFESSIONAL_APPROVAL_MISMATCH"); Professional.plan(plan.spec,context.professional); Professional.host(plan.spec.deployment.root,context.professional,nativeCommand); }
   if (context?.activation) {
     if (context.acceptance || context.private_bind) V.fail("MAIL_PRIVATE_APPROVAL_MISMATCH");
     Private.specApproval(plan.spec, context.activation); Private.host(context.activation, nativeCommand);
@@ -136,6 +142,7 @@ function preparationOwner(plan, root) {
 }
 function preparationDirectories(plan, root, candidate) {
   for (const dir of [root + "/candidates", candidate, candidate + "/config", candidate + "/keys", root + "/durable", root + "/durable/operator-state", root + "/durable/policy-state", root + "/durable/tls", root + "/durable/registry", root + "/durable/registry/private", root + "/durable/registry/public", root + "/durable/registry/private/generation-" + plan.registry.generation]) F.privateDirectory(dir, true);
+  if (plan.spec.filtering) F.privateDirectory(root + "/durable/policy-state/filter-cache", true);
   F.directory(root + "/durable/spool", true);
   F.directory(root + "/durable/mailboxes", true);
   for (const kind of ["tls", "dkim"]) F.privateDirectory(candidate + "/keys/" + kind, true);
@@ -213,7 +220,7 @@ function preparedFiles(plan, candidate, artifacts, keys) {
 }
 function preparedRecord(plan, context, resources) {
   const { root, candidate, compose, certificate, mailboxIdentities, passwd, files } = resources;
-  const prepared = { ...(context.activation ? { private_activation: context.activation } : {}), contract: "drumee.mail-prepared/1", revision: plan.revision, root, hostname: plan.spec.hostname, private_port: plan.spec.networks.private_submission.port, project: plan.spec.deployment.project, compose, compose_file: candidate + "/compose.json", certificate_fingerprint: certificate.fingerprint256, mailbox_identities: mailboxIdentities, storage: Object.fromEntries(["spool", "mailboxes", "registry", "registry/private", "registry/public", "operator-state", "policy-state", "tls"].map(name => { const stat = fs.lstatSync(root + "/durable/" + name); return [name, { dev: stat.dev, ino: stat.ino, uid: stat.uid, gid: stat.gid, mode: stat.mode & 0o7777 }]; })), private_files: Object.fromEntries(Object.entries(passwd).map(([name, content]) => [name, V.digest(content)])), registry_generation: plan.registry.generation, transport_digest: V.digest(plan.spec), files };
+  const prepared = { ...(context.professional ? {professional_activation:context.professional} : {}), ...(context.activation ? { private_activation: context.activation } : {}), contract: "drumee.mail-prepared/1", revision: plan.revision, root, hostname: plan.spec.hostname, private_port: plan.spec.networks.private_submission.port, project: plan.spec.deployment.project, compose, compose_file: candidate + "/compose.json", certificate_fingerprint: certificate.fingerprint256, mailbox_identities: mailboxIdentities, storage: Object.fromEntries(["spool", "mailboxes", "registry", "registry/private", "registry/public", "operator-state", "policy-state", "tls"].map(name => { const stat = fs.lstatSync(root + "/durable/" + name); return [name, { dev: stat.dev, ino: stat.ino, uid: stat.uid, gid: stat.gid, mode: stat.mode & 0o7777 }]; })), private_files: Object.fromEntries(Object.entries(passwd).map(([name, content]) => [name, V.digest(content)])), registry_generation: plan.registry.generation, transport_digest: V.digest(plan.spec), files };
   return prepared;
 }
 function persistPreparation(plan, root, candidate, prepared) {
@@ -247,6 +254,8 @@ function prepareMailService(plan, context) {
   const mailboxIdentities = initializeResources(plan, root, initializing);
   const files = preparedFiles(plan, candidate, artifacts, keys);
   const prepared = preparedRecord(plan, context, { root, candidate, compose, certificate, mailboxIdentities, passwd, files });
+  const backupStorage = require("./mailbox-backup").prepare({docker},plan);
+  if (backupStorage) prepared.backup_storage = backupStorage;
   persistPreparation(plan, root, candidate, prepared);
   return prepared;
 }
@@ -330,11 +339,13 @@ function quotaResume(drain) {
   F.atomic(drain.file, JSON.stringify({ ...drain.record, phase: "released" }));
 }
 function activateMailRegistry(prepared, context) {
+  if (prepared?.professional_activation) Professional.prepared(prepared,context,nativeCommand);
   if (context?.authorized !== true) V.fail("MAIL_ACTIVATION_UNAUTHORIZED");
   verifyPrepared(prepared);
   const root = prepared.root, pub = root + "/durable/registry/public", priv = root + "/durable/registry/private", state = root + "/durable/operator-state";
   if (F.read(state + "/transport-digest").toString() !== prepared.transport_digest) V.fail("MAIL_REGISTRY_TRANSPORT_MISMATCH");
   return mailLock(root, () => {
+    if (fs.existsSync(state + "/professional-maintenance-pending")) V.fail("MAIL_RECOVERY_REQUIRED");
     const currentPublic = JSON.parse(F.read(pub + "/current.json")), next = JSON.parse(F.read(path.dirname(prepared.compose_file) + "/registry.json"));
     const intentFile = state + "/registry-intent.json";
     const intent = fs.existsSync(intentFile) ? JSON.parse(F.read(intentFile)) : null;
@@ -361,6 +372,10 @@ function activateMailRegistry(prepared, context) {
       const newIMAP = F.read(priv + "/generation-" + next.generation + "/imap.passwd").toString().split("\n").find(x => x.startsWith(box.address + ":"));
       const changed = old.address !== box.address || old.imap_enabled !== box.imap_enabled || old.submission_enabled !== box.submission_enabled || oldIMAP !== newIMAP;
       if (box.credential_generation < generation || changed && box.credential_generation <= generation) V.fail("MAIL_CREDENTIAL_GENERATION_REQUIRED");
+    }
+    for (const box of next.mailboxes) {
+      const file = state + "/restore-" + box.id + ".json";
+      if (fs.existsSync(file) && JSON.parse(F.read(file)).phase !== "complete" && [box.receive_enabled,box.imap_enabled,box.submission_enabled].some(Boolean)) V.fail("MAIL_RESTORE_RECOVERY_REQUIRED");
     }
     const ids = docker(["ps", "-q", "--filter", "label=com.docker.compose.project=" + prepared.project, "--filter", "label=com.docker.compose.service=dovecot"]).trim().split("\n").filter(Boolean);
     if (ids.length !== 1) V.fail("MAIL_RUNTIME_IDENTITY_MISMATCH");
@@ -444,6 +459,11 @@ function stageMailRegistryBarrier(prepared, context) { return activateMailRegist
 function verifyStorage(prepared) {
   const owner = JSON.parse(F.read(prepared.root + "/owner.json"));
   if (owner.contract !== "drumee.mail-owner/1" || owner.project !== prepared.project || owner.uid !== process.getuid() || owner.gid !== process.getgid() || owner.id !== prepared.compose.services.postfix.labels["org.drumee.mail.owner"]) V.fail("MAIL_RESOURCE_IDENTITY_MISMATCH");
+  if (prepared.backup_storage) {
+    const backup = prepared.backup_storage;F.privateDirectory(backup.root);
+    const marker = JSON.parse(F.read(backup.root + "/owner.json")),stat=fs.lstatSync(backup.data);
+    if (marker.contract !== "drumee.selective-mail-backup/1" || marker.owner !== owner.id || marker.source !== prepared.root || stat.isSymbolicLink() || !stat.isDirectory() || stat.uid !== 5000 || stat.gid !== 5000 || (stat.mode & 0o7777) !== 0o700 || stat.dev !== backup.dev || stat.ino !== backup.ino) V.fail("MAIL_BACKUP_STORAGE_MISMATCH");
+  }
   for (const [name, identity] of Object.entries(prepared.storage)) {
     const file = prepared.root + "/durable/" + name;
     F.directory(file);
@@ -483,6 +503,7 @@ function verifyRuntimeRole(prepared, role, actual) {
   const equal = (a, b) => V.digest(a) === V.digest(b), sorted = a => [...(a || [])].sort();
   if (!equal(actual.HostConfig.Dns || [], expected.dns || []) || !equal(actual.HostConfig.DnsOptions || [], expected.dns_opt || []) || !equal(actual.HostConfig.DnsSearch || [], expected.dns_search || []) || actual.HostConfig.ExtraHosts?.length || actual.HostConfig.GroupAdd?.length || Object.keys(actual.HostConfig.Sysctls || {}).length) V.fail("MAIL_RUNTIME_NETWORK_MISMATCH");
   if (!equal(actual.Config.Entrypoint, expected.entrypoint) || !equal(actual.Config.Cmd || [], expected.command || []) || actual.Config.User !== (expected.user ?? imageConfig.User ?? "") || !actual.HostConfig.ReadonlyRootfs || actual.HostConfig.Privileged || actual.HostConfig.PidMode || actual.HostConfig.Devices?.length || actual.HostConfig.DeviceRequests?.length) V.fail("MAIL_RUNTIME_EXECUTION_MISMATCH");
+  if (expected.mem_limit && actual.HostConfig.Memory !== Number(expected.mem_limit.slice(0,-1))*1048576 || expected.pids_limit && actual.HostConfig.PidsLimit !== expected.pids_limit || expected.cpus && actual.HostConfig.NanoCpus !== expected.cpus*1000000000) V.fail("MAIL_RUNTIME_LIMIT_MISMATCH");
   const caps = a => sorted((a || []).map(x => x.replace(/^CAP_/, "").toUpperCase()));
   if (!equal(caps(actual.HostConfig.CapDrop), caps(expected.cap_drop)) || !equal(caps(actual.HostConfig.CapAdd), caps(expected.cap_add)) || !equal(sorted(actual.HostConfig.SecurityOpt), sorted(expected.security_opt))) V.fail("MAIL_RUNTIME_EXECUTION_MISMATCH");
   const networks = Object.keys(actual.NetworkSettings.Networks).sort(), expectedNetworks = (Array.isArray(expected.networks) ? expected.networks : Object.keys(expected.networks)).map(name => prepared.compose.networks[name].name).sort();
@@ -576,6 +597,7 @@ function probeTLS(prepared, fingerprint) {
   return observations;
 }
 function rotateMailTLS(prepared, sources, context) {
+  if (prepared?.professional_activation) Professional.prepared(prepared,context,nativeCommand,true);
   if (context?.authorized !== true || !sources || Object.keys(sources).sort().join(",") !== "ca_file,certificate_file,key_file") V.fail("MAIL_ACTIVATION_UNAUTHORIZED");
   verifyPrepared(prepared); verifyRuntime(prepared);
   return mailLock(prepared.root, () => {
@@ -605,6 +627,7 @@ function rotateMailTLS(prepared, sources, context) {
   });
 }
 function reconcileMailTLS(prepared, context) {
+  if (prepared?.professional_activation) Professional.prepared(prepared,context,nativeCommand,true);
   if (context?.authorized !== true) V.fail("MAIL_ACTIVATION_UNAUTHORIZED");
   verifyPrepared(prepared); verifyRuntime(prepared);
   return mailLock(prepared.root, () => {
@@ -671,6 +694,7 @@ function observeMailService(prepared, context) {
   return { contract: "drumee.mail-observation/1", healthy: !alerts.length, queue: { count: running.postfix ? queue.length : null, oldest_age_seconds: running.postfix ? oldest : null }, disks, quotas, authentication_failures_10m: failures, certificate_expires_at: certificate.validTo, alerts };
 }
 function purgeMailMailbox(prepared, input, context) {
+  if (prepared?.professional_activation) Professional.prepared(prepared,context,nativeCommand);
   return Purge.control(prepared, input, context, { verifyPrepared, verifyRuntime, mailLock, docker });
 }
 function releaseMailRegistry(prepared, context) {
@@ -690,7 +714,7 @@ function releaseMailRegistry(prepared, context) {
       let ready = false;
       for (let retry = 0; retry < 40 && !ready; retry++) {
         const ids = docker(["ps", "-q", "--filter", "label=com.docker.compose.project=" + prepared.project]).trim().split("\n").filter(Boolean);
-        if (ids.length === 4) ready = JSON.parse(docker(["inspect", ...ids])).every(c => c.State.Running && !c.State.Paused && (!c.State.Health || c.State.Health.Status === "healthy"));
+        if (ids.length === Object.keys(prepared.compose.services).length) ready = JSON.parse(docker(["inspect", ...ids])).every(c => c.State.Running && !c.State.Paused && (!c.State.Health || c.State.Health.Status === "healthy"));
         if (!ready) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
       }
       if (!ready) V.fail("MAIL_DEPENDENCY_UNAVAILABLE");
@@ -704,7 +728,7 @@ function finishMailPurge(prepared, operationId, context) {
   if (context?.authorized !== true || !/^[a-f0-9-]{36}$/.test(operationId)) V.fail("MAIL_ACTIVATION_UNAUTHORIZED");
   verifyPrepared(prepared);
   const privateAuthorized = Private.prepared(prepared, context, nativeCommand, readTLS(prepared.root));
-  if (context.acceptance !== true && !privateAuthorized) V.fail("MAIL_TARGET_QUALIFICATION_REQUIRED");
+  if (context.acceptance !== true && !privateAuthorized && !Professional.prepared(prepared, context, nativeCommand)) V.fail("MAIL_TARGET_QUALIFICATION_REQUIRED");
   return mailLock(prepared.root, () => {
     const root = prepared.root, state = root + "/durable/operator-state", pub = root + "/durable/registry/public";
     const file = state + "/purge-" + operationId + ".json", receipt = JSON.parse(F.read(file)), intent = JSON.parse(F.read(state + "/registry-intent.json")), registry = JSON.parse(F.read(pub + "/current.json"));
@@ -794,18 +818,30 @@ function operateMailService(prepared, operation, context) {
     const fence = JSON.parse(F.read(prepared.root + "/recovery-fence.json")), stat = fs.statSync(prepared.root);
     if (fence.phase !== "released" || fence.device !== stat.dev || fence.inode !== stat.ino) V.fail("MAIL_RECOVERY_FENCED");
   }
+  const domainTransition = prepared.root + "/durable/operator-state/domain-transition.json";
+  if (["start","restart","preflight"].includes(operation) && fs.existsSync(domainTransition) && JSON.parse(F.read(domainTransition)).phase !== "completed") V.fail("MAIL_DOMAIN_RECOVERY_REQUIRED");
   const outbound = prepared.root + "/durable/operator-state/outbound-transition.json";
   if (["start", "restart", "preflight"].includes(operation) && fs.existsSync(outbound) && JSON.parse(F.read(outbound)).phase !== "completed") V.fail("MAIL_OUTBOUND_RECOVERY_REQUIRED");
+  const maintenance = prepared.root + "/durable/operator-state/professional-maintenance-pending";
+  if (["start","restart","preflight"].includes(operation) && fs.existsSync(maintenance) && JSON.parse(F.read(maintenance)).id !== context.maintenance_id) V.fail("MAIL_RECOVERY_REQUIRED");
   verifyPrepared(prepared);
   verifyPrivateImages(prepared);
   verifyRuntime(prepared);
   const privateAuthorized = Private.prepared(prepared, context, nativeCommand, readTLS(prepared.root), ["start", "restart", "preflight"].includes(operation));
+  const professionalAuthorized = Professional.prepared(prepared,context,nativeCommand);
   if (operation === "preflight") return { revision: prepared.revision, operation, native_output: "MAIL_PREFLIGHT_OK" };
-  if (operation !== "status" && context.acceptance !== true && !privateAuthorized) V.fail("MAIL_TARGET_QUALIFICATION_REQUIRED");
+  if (operation !== "status" && context.acceptance !== true && !privateAuthorized && !professionalAuthorized) V.fail("MAIL_TARGET_QUALIFICATION_REQUIRED");
   verifyActivationBarrier(prepared, operation, context);
   const args = operation === "start" ? ["up", "-d"] : operation === "status" ? ["ps", "--format", "json"] : [operation];
   return { revision: prepared.revision, operation, native_output: docker(["compose", "-p", prepared.project, "-f", prepared.compose_file, ...args]) };
 }
+function backupMailMailbox(prepared,id,context) { return require("./mailbox-backup").backup({verifyPrepared,verifyRuntime,docker,lock:mailLock,nativeCommand},prepared,id,context); }
+function restoreMailMailbox(prepared,backup,id,context) { return require("./mailbox-backup").restore({verifyPrepared,verifyRuntime,docker,lock:mailLock,quotaLockProbe,nativeCommand},prepared,backup,id,context); }
+function domainHooks() { return {checkedPlan,planMailService,verifyPrepared,verifyRuntime,lock:mailLock,docker,prepareMailService,snapshot:outboundRegistrySnapshot,nativeCommand,readTLS}; }
+function planMailDomainChange(previous,input) { return require("./domains").plan(domainHooks(),previous,input); }
+function changeMailDomains(current,previous,next,context) { return require("./domains").change(domainHooks(),current,previous,next,context); }
+function upgradeMailService(current,next,context) { return require("./domains").change(domainHooks(),current,next,next,{...context,runtime_upgrade:true}); }
+function recoverMailDomainChange(current,decision,context) { return require("./domains").recover(domainHooks(),current,decision,context); }
 function outboundRegistrySnapshot(current, registry) {
   const root = current.root, state = root + "/durable/operator-state";
   let active = current;
@@ -863,4 +899,4 @@ function switchMailOutbound(current, previousPlan, nextPlan, context) {
     return next;
   });
 }
-module.exports = { switchMailOutbound, rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };
+module.exports = { upgradeMailService, backupMailMailbox, restoreMailMailbox, planMailDomainChange, changeMailDomains, recoverMailDomainChange, switchMailOutbound, rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };

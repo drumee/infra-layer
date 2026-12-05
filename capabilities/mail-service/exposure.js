@@ -22,7 +22,7 @@ function planMailExposure(input, options = {}) {
     bindings.push({ service, target, published, host_ip: listener.address, protocol: "tcp" });
   }
   return {
-    contract: "drumee.mail-exposure-plan/1", review_only: true, activation_supported: false,
+    contract: "drumee.mail-exposure-plan/1", review_only: true, activation_supported: !!(spec.filtering && spec.security && spec.mailbox_backup),
     ip_family: "ipv4", bindings,
     firewall: {
       public_tcp: bindings.map(b => ({ address: b.host_ip, host_port: b.published, container_port: b.target, service: b.service })),

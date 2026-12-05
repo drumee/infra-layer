@@ -58,6 +58,8 @@ function authorMailbox(value) {
 }
 function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.0.0.0", stateDirectory = null) {
   let counters = { accounts: {}, rate_limited: 0 };
+  let authAttempts = {};
+  if (stateDirectory && fs.existsSync(stateDirectory + "/auth-attempts.json")) authAttempts = JSON.parse(fs.readFileSync(stateDirectory + "/auth-attempts.json"));
   if (stateDirectory && fs.existsSync(stateDirectory + "/counters.json")) counters = JSON.parse(fs.readFileSync(stateDirectory + "/counters.json"));
   function admit() {
     if (!stateDirectory) return;
@@ -87,8 +89,11 @@ function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.
     return r;
   }
   const mailbox = (r, value) => r.mailboxes.find(b => b.address === value) || r.mailboxes.find(b => b.id === r.aliases.find(a => a.address === value && a.receive_enabled)?.mailbox_id);
+  const domainActive = (r,address) => !r.domain_states || r.domain_states.some(d => d.domain === address.split("@")[1] && d.enabled && !d.deleted);
   function principals(r) {
-    return [...r.accounts.filter(a => a.enabled).map(a => ({ token: `acct-${a.id}-g${a.credential_generation}`, envelope: a.envelope_from, header: a.header_from, unhealthy: a.envelope_from.some(value => !mailbox(r, value)?.receive_enabled) || (a.dsn_mailbox_id !== undefined && !r.mailboxes.some(b => b.id === a.dsn_mailbox_id && b.receive_enabled)) })), ...r.mailboxes.filter(b => b.submission_enabled).map(b => ({ token: `mbx-${b.id}-g${b.credential_generation || r.generation}`, envelope: [b.address], header: [b.address] }))];
+    const values = [...r.accounts.filter(a => a.enabled).map(a => ({ token: `acct-${a.id}-g${a.credential_generation}`, envelope: a.envelope_from, header: a.header_from, unhealthy: a.envelope_from.some(value => (!mailbox(r, value)?.receive_enabled || !domainActive(r,mailbox(r,value).address))) || (a.dsn_mailbox_id !== undefined && !r.mailboxes.some(b => b.id === a.dsn_mailbox_id && b.receive_enabled)) })), ...r.mailboxes.filter(b => b.submission_enabled).map(b => ({ token: `mbx-${b.id}-g${b.credential_generation || r.generation}`, envelope: [b.address], header: [b.address] }))];
+    const active = address => !r.domain_states || r.domain_states.some(d => d.domain === address.split("@")[1] && d.enabled && !d.deleted);
+    return values.map(p => ({...p,envelope:p.envelope.filter(active),header:p.header.filter(active)})).filter(p => p.envelope.length && p.header.length);
   }
   const socketmap = net.createServer(socket => {
     let buffer = Buffer.alloc(0); socket.setTimeout(10000, () => socket.destroy());
@@ -103,7 +108,7 @@ function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.
         try {
           const r = registry(), b = mailbox(r, key);
           if (map === "domains" && (r.domains.includes(key) || key === "local.invalid")) answer = "OK 1";
-          if (map === "aliases" && b && b.receive_enabled) answer = `OK mbx-${b.id}@local.invalid`;
+          if (map === "aliases" && b && b.receive_enabled && domainActive(r,b.address)) answer = `OK mbx-${b.id}@local.invalid`;
           if (map === "mailboxes" && r.mailboxes.some(x => `mbx-${x.id}@local.invalid` === key)) answer = "OK 1";
           if (map === "senders") { const owners = principals(r).filter(x => x.envelope.includes(key)).map(x => x.token); if (owners.length) answer = "OK " + owners.join(","); }
         } catch { answer = "TEMP Registry unavailable"; }
@@ -120,7 +125,7 @@ function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.
         let action = "DUNNO";
         try {
           const r = registry(), to = (fields.recipient || "").toLowerCase();
-          if (r.domains.includes(to.split("@")[1]) || to.endsWith("@local.invalid")) { const b = mailbox(r, to); if (!b) action = "550 5.1.1 Unknown recipient"; else if (!b.receive_enabled) action = "550 5.2.1 Receipt disabled"; }
+          if (r.domains.includes(to.split("@")[1]) || to.endsWith("@local.invalid")) { const b = mailbox(r, to); if (!b) action = "550 5.1.1 Unknown recipient"; else if (!b.receive_enabled || !domainActive(r,b.address)) action = "550 5.2.1 Receipt disabled"; }
         } catch { action = "451 4.3.0 Registry unavailable"; }
         socket.write("action=" + action + "\n\n");
       }
@@ -168,12 +173,35 @@ function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.
       }
     }); socket.on("error", () => {});
   });
-  // Dovecot sends no password, hash, login or other attributes to this gate.
+  // Only requested login, source, protocol and failure type are sent, never passwords/hashes.
   const auth = require("node:http").createServer({ maxHeaderSize: 4096, requestTimeout: 2000 }, (request, response) => {
-    let bytes = 0;
-    request.on("data", chunk => { bytes += chunk.length; if (bytes > 1024) request.destroy(); });
+    let bytes = 0, body = "";
+    request.on("data", chunk => { bytes += chunk.length; if (bytes > 1024) request.destroy(); else body += chunk.toString(); });
     request.on("end", () => {
-      try { registry(); response.writeHead(200, { "content-type": "application/json" }); response.end('{"status":0}'); }
+      try {
+        const r = registry(); let permitted = true;
+        if (r.security || r.domain_states) {
+          const value = JSON.parse(body), command = new URL(request.url, "http://policy").searchParams.get("command");
+          if (typeof value.login !== "string" || value.login.length > 254 || typeof value.remote !== "string" || value.remote.length > 64 || !["allow", "report"].includes(command)) throw Error("auth policy input");
+          const mailbox = r.mailboxes.find(b => b.address === value.login.toLowerCase()), account = r.accounts.find(a => a.id === value.login.toLowerCase());
+          if (r.domain_states) {
+            const active = address => r.domain_states.some(d => d.domain === address.split("@")[1] && d.enabled && !d.deleted);
+            if (mailbox && !active(mailbox.address) || account && !account.envelope_from.some(active)) permitted = false;
+          }
+          if (r.security) {
+          const hash = text => require("node:crypto").createHash("sha256").update(text).digest("hex"), principal = hash(value.login.toLowerCase()), key = principal + ":" + hash(value.remote), now = Date.now(), cutoff = now - r.security.auth_window_seconds * 1000;
+          for (const id of Object.keys(authAttempts)) { authAttempts[id] = authAttempts[id].filter(at => at > cutoff); if (!authAttempts[id].length) delete authAttempts[id]; }
+          if (command === "allow") {
+            const attempts = authAttempts[key] || [];
+            permitted = permitted && !!(mailbox || account) && attempts.length < r.security.auth_attempts && Object.entries(authAttempts).filter(([id]) => id.startsWith(principal + ":")).reduce((sum,[,values]) => sum + values.length,0) < r.security.auth_attempts * 2 && (Object.hasOwn(authAttempts,key) || Object.keys(authAttempts).filter(k => k.startsWith(principal + ":")).length < 32);
+            if (permitted) { attempts.push(now); authAttempts[key] = attempts; }
+            if (stateDirectory) { fs.writeFileSync(stateDirectory + "/.auth-attempts-new",JSON.stringify(authAttempts),{mode:0o600}); fs.renameSync(stateDirectory + "/.auth-attempts-new",stateDirectory + "/auth-attempts.json"); }
+            if (!permitted) console.log(JSON.stringify({event:"MAIL_AUTH_RATE_LIMIT",identity:key}));
+          } else if (value.fail_type) console.log(JSON.stringify({event:"MAIL_AUTH_FAILURE",identity:key,type:["credentials","account","expired","disabled","policy"].includes(value.fail_type)?value.fail_type:"internal"}));
+          }
+        }
+        response.writeHead(200, { "content-type": "application/json" }); response.end(JSON.stringify({status:permitted?0:-1}));
+      }
       catch { response.writeHead(503, { "content-type": "application/json" }); response.end('{"status":-1}'); }
     });
     request.on("error", () => {});
