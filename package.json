@@ -88,9 +88,11 @@
       "types": "./capabilities/mail-service/index.d.ts",
       "require": "./capabilities/mail-service/index.js",
       "default": "./capabilities/mail-service/index.js"
-    }
+    },
+    "./mail-service/exposure": "./capabilities/mail-service/exposure.js"
   },
   "overrides": {
-    "minimatch": "11.0.4"
+    "minimatch": "11.0.10",
+    "cross-spawn": "7.1.1"
   }
 }

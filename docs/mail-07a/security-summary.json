@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "imap_invalid_refused",
+      "status": "PASS"
+    },
+    {
+      "name": "pre_restart_message_retained",
+      "status": "PASS"
+    },
+    {
+      "name": "private_authenticated_submission",
+      "status": "PASS"
+    },
+    {
+      "name": "private_unapproved_source_refused",
+      "status": "PASS"
+    },
+    {
+      "name": "account_rate_limit_refuses",
+      "status": "PASS"
+    },
+    {
+      "name": "other_account_unaffected",
+      "status": "PASS"
+    },
+    {
+      "name": "rate_limit_survives_policy_restart",
+      "status": "PASS"
+    },
+    {
+      "name": "current_fixture_passwords_and_private_keys_absent_from_service_logs",
+      "status": "PASS"
+    }
+  ],
+  "rate_observation": {
+    "account_rate_limit_refuses": true,
+    "other_account_unaffected": true,
+    "accepted_attempts": 59
+  },
+  "legacy_running_containers_preserved": true,
+  "report_sha256": "3b528fe0cd6674fa57411d5d2409f441b47c6a454e42be1b572f2b4f076900f6"
+}

@@ -1,0 +1,464 @@
+{
+  "status": "PASS_IMPLEMENTED_SUBSET",
+  "project": "mail07a-78baa43d",
+  "sources_unchanged": true,
+  "runtime_retained": false,
+  "source_sha256": {
+    "private-probe.py": "303414980dfd7ca77649cea7971d622b8e4f48fdf463d2a274fed72e24769f5f",
+    "mx.py": "200bbeecd360a4f8260f379c5e6c68dabc9678c41c0d266485016c6e215cb2cc",
+    "life-check.py": "c63787acf7f657971894589d5cff5b3c65d51a5aff30360622480c1369f7d992",
+    "quota-race.py": "5a573aa3a6a0bd1d54f2af5d96a9b826213a0ed6abf88292b499ceced8c7c470",
+    "client.py": "bb062cb821a234dde187784539df0abbee41f86d000cdca543db8eba58a3823a",
+    "mx-expiry-check.py": "e5caf8fea248e61fdbe1efafdd804986c5ead434d94cf4a8689aa89f1be0ac5b",
+    "header-probe.py": "edf73c7477aaca5b4129462512eb5c845a0382300bbcec8fa5785cc40c54447a",
+    "mx-check.py": "bcff13b623a064c6cef14a93043b6be9a220c58af48f4e0787f3135d38628a96",
+    "dns.cjs": "10788e27ba56798f391740a7db8274b9b8ee7c8d84a065c6b7197f5a2b48afd6",
+    "quota-read-check.py": "e0735480be0835afb8fcf03a58325937201649992261b6a9b3af0c100ebb031d",
+    "atomic-check.py": "738e1e64486db0cea8e157f664fe13a8e50fa44c4611bd0792f595b47e579ed1",
+    "run.py": "645031c2d578ae0bdf4fdd6976fae66791b21be7a7bebe3ccaeef9dedcc5586a",
+    "transaction-probe.py": "225b8d8ce2e4f7caf001b9b07bd4812c786522d36754e831b372d3ec4bb0e56e",
+    "rotate.cjs": "a35f06845c2bcf60221278975d83a8e8bbe5431bee57b9b6f72ddb0903a6ba1b",
+    "header-check.py": "ea09758066dc427f908c21df3534db9034eec75d7949edbe3de831e6a3d80b79",
+    "certificate_fixture.py": "c07810e548e8aa470a2220f4624c41843f31b05ad35e554105ba93befdd78008",
+    "protocol-check.py": "3a587ee36fa7b72c646cc1cfcfa56f5874fd668bf69f5ffd65cc8bb270315fa5",
+    "vm-check.py": "90f627dcb615e37db50d4dd753f0ec98e0afabd83eb53a18bad5063f0ebc35f3",
+    "professional-check.py": "c792ef04d57e864ce3291e377867cf9a26dc45b3d7c3fe3caedf10ea3c6c776e",
+    "tls-session.py": "8afa4963b1063c637310770c900d91389fd45960fffa92f12d9599529f64095a",
+    "prepare.cjs": "726d546e84069e0ed338c14a83823edd2d1eb57f80bee668b94f35b9556b6a28"
+  },
+  "package_receipt": {
+    "archive_sha256": "e9927bac2be71ec634147a91b91b41ad39211a92ae66f873dd1ece18afe3b399",
+    "installed_from_retained_archive": true
+  },
+  "checks": [
+    {
+      "name": "internal-networks-no-host-publications",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "both-app-accounts-deliver-via-mx25",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "native-dkim-verifies-message-000001.eml",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-dkim-verifies-message-000002.eml",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "primary-and-alias-read-in-contact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "inbound-not-locally-signed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "other-mailbox-isolated",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mx-no-auth-starttls-offered",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "anonymous-relay-denied",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "unknown-local-recipient-denied-at-rcpt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "auth-before-tls-refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "account-envelope-grant-enforced",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "account-header-grant-enforced",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "smtp-account-denied-imap",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "imap-cross-mailbox-path-denied",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "wrong-peer-name-refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "untrusted-issuer-refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "submission-requires-authentication",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "465-requires-tls-first-byte",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "unauthorized-header-variant-denied",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "unauthorized-header-variant-denied",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "unauthorized-header-variant-denied",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "local-authentication-results-removed-external-results-preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "native-dkim-verifies-after-duplicate-folded-header-removal",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "header-policy-unavailable-before-final-250",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "second-domain-authorized-submission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "second-domain-receives-two-valid-recipients",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "second-domain-imaps-delivery",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "imap-create-folder",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "imap-rename-folder",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "imap-set-seen",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "imap-concurrent-seen-visible",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "imap-copy-message",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "imap-expunge",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "imap-moved-message-readable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "imap-delete-folder",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "same-domain-account-isolation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "second-account-receives-own-message",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "cross-domain-mailbox-isolation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "closed-port-110",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "closed-port-143",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "closed-port-995",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "submission-requires-authentication",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "second-domain-distinct-dkim-verifies",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "registry-unavailable-tempfails-rcpt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "policy-process-failure-tempfails",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "dns-servfail-retains-deferred-message",
+      "pass": true,
+      "detail": {
+        "queue_name": "deferred",
+        "queue_id": "3A89A490B0",
+        "arrival_time": 1796466426,
+        "message_size": 434,
+        "forced_expire": false,
+        "sender": "contact@oxymot.fr",
+        "recipients": [
+          {
+            "address": "sink@dest.invalid",
+            "delay_reason": "Host or domain name not found. Name service error for name=dest.invalid type=MX: Host not found, try again"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dns-recovery-drains-controlled-message",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mx-451-retains-deferred-message",
+      "pass": true,
+      "detail": {
+        "queue_name": "deferred",
+        "queue_id": "3BBC449065",
+        "arrival_time": 1796466427,
+        "message_size": 445,
+        "forced_expire": false,
+        "sender": "contact@oxymot.fr",
+        "recipients": [
+          {
+            "address": "sink@dest.invalid",
+            "delay_reason": "host mx.dest.invalid[10.244.57.54] said: 451 4.3.0 Synthetic temporary refusal (in reply to end of DATA command)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mx-550-produces-local-dsn-not-endless-retry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "strict-outbound-no-plaintext-fallback",
+      "pass": true,
+      "detail": {
+        "queue_name": "deferred",
+        "queue_id": "CA91249065",
+        "arrival_time": 1796466434,
+        "message_size": 454,
+        "forced_expire": false,
+        "sender": "contact@oxymot.fr",
+        "recipients": [
+          {
+            "address": "sink@dest.invalid",
+            "delay_reason": "TLS is required, but was not offered by host mx.dest.invalid[10.244.57.54]"
+          }
+        ]
+      }
+    },
+    {
+      "name": "opportunistic-mode-delivers-without-starttls",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "imap-append-quota-hard-limit",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "full-mailbox-smtp-acceptance",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lmtp-full-quota-tempfails-and-queue-persists",
+      "pass": true,
+      "detail": {
+        "queue_name": "deferred",
+        "queue_id": "A25E3490D8",
+        "arrival_time": 1796466438,
+        "message_size": 501043,
+        "forced_expire": false,
+        "sender": "external@dest.invalid",
+        "recipients": [
+          {
+            "address": "mbx-11111111-1111-4111-8111-111111111111@local.invalid",
+            "delay_reason": "host mail.oxymot.fr[/run/mail-sockets/lmtp] said: 452 4.2.2 <mbx-11111111-1111-4111-8111-111111111111@local.invalid> Quota exceeded (mailbox for user is full) (in reply to end of DATA command)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ordinary-stop-start-preserves-queued-quota-message",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "registry-generation-activated",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "existing-smtp-session-revoked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "affected-imap-session-kicked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "unrelated-imap-session-preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "old-smtp-password-refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "new-password-and-generation-submit",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "rotated-imap-password-retains-mailbox",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "credential-rotation-does-not-restart-mail-engines",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "native_report_sha256": "21b812b8df0e1944a610e339ea996aff3cc739163af204d77fbd461e97785938",
+  "docker_server": {
+    "Platform": {
+      "Name": "Docker Engine - Community"
+    },
+    "Version": "29.9.3",
+    "ApiVersion": "1.56",
+    "MinAPIVersion": "1.40",
+    "Os": "linux",
+    "Arch": "amd64",
+    "Components": [
+      {
+        "Name": "Engine",
+        "Version": "29.9.3",
+        "Details": {
+          "ApiVersion": "1.56",
+          "Arch": "amd64",
+          "BuildTime": "Tue Nov  3 21:42:35 2026",
+          "Experimental": "false",
+          "GitCommit": "70efc0e",
+          "GoVersion": "go1.26.10",
+          "KernelVersion": "6.12.115+deb13.1-amd64",
+          "MinAPIVersion": "1.40",
+          "Module": "github.com/moby/moby/v2",
+          "ModuleVersion": "v2.0.0+unknown",
+          "Os": "linux"
+        }
+      },
+      {
+        "Name": "containerd",
+        "Version": "v2.4.2",
+        "Details": {
+          "GitCommit": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+        }
+      },
+      {
+        "Name": "runc",
+        "Version": "1.5.2",
+        "Details": {
+          "GitCommit": "v1.5.2-0-g29dd3dc2"
+        }
+      },
+      {
+        "Name": "docker-init",
+        "Version": "0.19.0",
+        "Details": {
+          "GitCommit": "de40ad0"
+        }
+      }
+    ],
+    "GitCommit": "70efc0e",
+    "GoVersion": "go1.26.10",
+    "KernelVersion": "6.12.115+deb13.1-amd64",
+    "BuildTime": "2026-11-03T21:42:35.000000000+00:00"
+  },
+  "evidence_host": "testbox",
+  "evidence_root": "/home/somanos/artifacts/infra-layer/MAIL-07A/qualification-20261205"
+}
