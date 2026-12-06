@@ -1,0 +1,17 @@
+; PROPOSED ONLY. Do not apply without the consolidated pilot approval.
+; Baseline root MX/SPF and wildcard A/AAAA remain unchanged.
+$ORIGIN oxymot.fr.
+mail-pilot 300 IN A 15.235.100.230
+pilot 300 IN MX 10 mail-pilot.oxymot.fr.
+pilot 300 IN TXT "v=spf1 ip4:15.235.100.230 -all"
+_dmarc.pilot 300 IN TXT "v=DMARC1; p=none; rua=mailto:dmarc@pilot.oxymot.fr; adkim=s; aspf=s"
+pilot20261205._domainkey.pilot 300 IN TXT (
+  "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvK9RbK+bFI2o25N4UGEAAYkG/jiBMhVI3zcrMe8ngBSKg1o/4Svr5vVGdsT/6iaOtBTPLvSZX1nJcKcsAxQs5i4F73rYX4zLS7ftYWx/Ww0ZKdTSDuCq61NIIykJNyjxMbK1nByUrm"
+  "WFjGlmtVqXP2h3trUE7jCZIkGaJ2rN+4Wuho82cenOatZZJ9/iLFj18W0cvAYmhmLCq9kgS0UwtUnDEaBvgbLCnolnTvo43ARmJkel1a/z9IUX3e3Y+HHxXNPV4+tCzhQkqUOREZ/vUUEx+sVNrBfEHrwVHtA04219U7s4wvUs+luDqfdToniwpwsyp8qvZ6bQy4GYbE"
+  "QhVwIDAQAB"
+)
+; No AAAA for mail-pilot. If an explicit AAAA exists, remove ONLY that owner
+; after reviewing the provider zone export. An explicit A owner suppresses
+; wildcard AAAA synthesis; verify authoritative and public resolver responses.
+; PTR request (provider action): 15.235.100.230 -> mail-pilot.oxymot.fr.
+; Previous PTR: vps-c5f4cd75.vps.ovh.ca.

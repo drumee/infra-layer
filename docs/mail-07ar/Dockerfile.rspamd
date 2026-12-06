@@ -1,0 +1,16 @@
+# Add only the receiving filter; the qualified MTA/IMAP images are unchanged.
+# Builder verifies BASE_IMAGE's immutable local ID before consuming this file.
+ARG BASE_IMAGE=mail06-qualification/native:locked
+FROM ${BASE_IMAGE}
+USER root
+COPY rspamd-repository-key.asc /usr/share/keyrings/rspamd-repository.asc
+RUN printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
+ && chmod 755 /usr/sbin/policy-rc.d \
+ && chmod 644 /usr/share/keyrings/rspamd-repository.asc \
+ && printf 'deb [signed-by=/usr/share/keyrings/rspamd-repository.asc] https://rspamd.com/apt-stable/ trixie main\n' > /etc/apt/sources.list.d/rspamd.list \
+ && apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends rspamd \
+ && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' rspamd)" ge 4.3.1 \
+ && dpkg-query -W rspamd > /usr/share/mail-filter-package-version \
+ && rm -rf /var/lib/apt/lists/*
+ENTRYPOINT ["rspamd", "-f"]

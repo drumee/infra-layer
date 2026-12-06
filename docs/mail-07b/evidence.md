@@ -1,0 +1,70 @@
+# Preparation evidence and retained qualification
+
+Authoritative host: **testbox**. Protected run:
+`/home/somanos/artifacts/infra-layer/MAIL-07B/pilot-preparation-20261205/`.
+Same-path local preparation is on asohka. Files are private; no credentials,
+recipient addresses or private keys belong in the repository.
+
+| Evidence | Actual result |
+| --- | --- |
+| `target-audit.json`, `target-delta.json`, `target-followup.json` | SSH/sudo read-only target inventory; no deployment |
+| `dns-authoritative.json` | 22 direct authoritative queries succeeded; current root records/wildcards retained |
+| `target-compose-final.json` | Docker Compose parsing of proposed final UID1000 config passed; no create/start |
+| `target-firewall-check.json` | `sudo nft -c -f -` exited0; rules were not applied |
+| `packaging/pack.log` | npm pack reproduced existing archive:164388 bytes, SHA25631907437f7ee312ad395e601154499d7e89ceb3704d509820d23ab421c2d1b0f |
+| `github-baseline.json` | Both PRs open/unmerged/mergeable; reference candidate's nine jobs successful |
+| `pilot-bundle/pilot-candidate.final.json` | 12 deployment inputs identified; final config.pilot.json selects operator UID1000; no activation receipt or public certificate minted |
+| `command-5899d5c585e8424a96fb836d9bf147cf.log` on testbox | Four existing qualified images exported, native password verifier generated; no image rebuild or Internet SMTP |
+
+Qualified-image archive:204749973 bytes, SHA256
+`f702d147745f27618231aa9bda49929360cab8fb45b26e33f259ecdbc6473e17`.
+Protected final bundle manifest SHA256:
+`06d4150b00ce59f499787bec99193d3b627815e3d6f3ad068c98e35fa67f425f`.
+Historical UID12000 render files remain as prep history; only config.pilot.json is
+the proposed deployment input. TLS paths are finalized after actual public issuance;
+its resulting input hashes and host receipt must be recorded before install.
+
+## Retained, not rerun
+
+MAIL-07AR source/evidence integrity was checked before intervention. The old run
+remains pinned at `../MAIL-07AR/finalization-20261205/` on testbox. Its222 files verify
+against checksum manifest SHA256
+`ca7860aaea598d0380e0f1ce607eb18d23a0c00185de3b4d29fc574cb2b42c2d`.
+Local102-file manifest SHA256:
+`6c7b659905f983eec9a600894342170cc26c843f050d3e644f018b9d6cede786`.
+See [MAIL-07AR evidence](../mail-07ar/evidence.md) and
+[qualification matrix](../mail-07ar/qualification.md) for individual protocol,
+security, administration and recovery observations. No payload member changes
+were made by MAIL-07B preparation; exported native images and the package are
+identical. This justifies retaining those observations, not calling them public
+Internet passes. Both target and prior native runtime use Docker29/containerd
+snapshotter; the documented26-to29 hypothesis does not apply here.
+
+[Core reference run](https://github.com/drumee/infra-layer/actions/runs/47540580863)
+has five successful jobs; [Debian reference run](https://github.com/drumee/debian/actions/runs/47540148529)
+has four. Reference tests remain439 unit,24 contracts,31 security,24 Debian, with
+npm audit0. No new SonarCloud/CodeQL outcome is inferred. A dossier-only child commit
+may have its own hosted run; distinguish that run from these reference results.
+
+The new artifact run stays **pinned/resumable**, pending satisfaction of the approved capacity
+prerequisite; no completed Internet qualification is recorded. Canonical retention
+and preview-first artifacts-cleanup are reused unchanged from Infra Layer, tool
+SHA256 `9e61a80ad688eae98b712fb7f8685feb78e96597b9da4135b36d259026a75f76`.
+No cleanup/deletion of real evidence is part of this mission.
+
+## Approved activation admission — 2026-12-06
+
+Owner approval is recorded on testbox in
+`evidence/authorization-admission-20261206-b9a13c64-98aa-47e4-b75c-1c3ddca57604.json`.
+The same receipt includes fresh read-only SSH admission output. Host is unchanged,
+Docker remains29.9.2, disk has27GiB free and mail ports are still unoccupied, but
+RAM remains4012281856 bytes. Result: **MAIL_07B_BLOCKED** by the approved8GiB gate.
+No capacity exception, automatic resize/reboot, public installation or Internet
+message is inferred from approval. The pinned run remains resumable with the
+existing approval reference; no previous evidence is overwritten.
+
+After recording this receipt, canonical verification succeeded for76 files;
+checksum manifest SHA256:
+`bd75e8005dcb2c8c7b51b23763f96c9ba4687685804601463365cbc29f976e4e`.
+This supersedes only the waiting-for-approval resume state, not the qualified
+MAIL-07AR payload or prior preparation results.
