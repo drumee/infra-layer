@@ -1,19 +1,22 @@
 # MAIL-07B — pilot activation dossier
 
-**Preparation complete; public activation is not authorized.** The software
-candidate and isolated pilot configuration are ready for review. The proposed
-activation has a capacity gate: the shared target currently has 3.74 GiB RAM; this
-dossier requires at least 8 GiB before installing the additional public mail stack.
-Provider TCP/25 status, effective PTR, IP reputation, public certificate, real mail
-receipt and Thunderbird acceptance remain unverified. These are explicit gates,
-not successful qualification results.
+**Owner authorization received on 2026-12-06. Activation is blocked by capacity.**
+The owner approved the consolidated pilot request associated with dossier commit
+`4dd7f8d25ae365cca8212380847cb39d0b959b75`; reference UUID
+`b9a13c64-98aa-47e4-b75c-1c3ddca57604`. Approval persists for that exact scope;
+no second activation approval is required after its prerequisites are met.
 
-Progress status: **MAIL_07B_READY_FOR_PILOT_ACTIVATION**, meaning ready for the
-single scoped authorization in [activation-request.md](activation-request.md),
-including its owner prerequisites. This is not a declaration that the current
-4GB host can safely admit the pilot or that Internet mail already works.
+Current status: **MAIL_07B_BLOCKED** (`TARGET_RAM_BELOW_APPROVED_MINIMUM`). A new
+read-only admission check found4012281856 bytes RAM (3.74GiB), below the approved
+minimum8589934592 bytes (8GiB). The owner must arrange the provider capacity change
+and its cost/restart window. The approved dossier does not authorize an automatic
+provider resize or reboot. No public install, port opening, DNS/PTR change or
+Internet test message has occurred. Provider TCP25 status, effective PTR, IP
+reputation, public TLS, real receipt, off-host backup and Thunderbird acceptance
+remain unverified. Resume the already authorized installation after capacity is
+confirmed; preserve the software candidate and all prior qualification evidence.
 
-| Area | Actual state before authorization |
+| Area | Actual state at blocked admission |
 | --- | --- |
 | Public SMTP reception | Not installed; no25 listener; pilot MX not published |
 | Direct SMTP emission | Planned direct-MX; outbound25/provider status not tested |

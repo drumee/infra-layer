@@ -46,8 +46,25 @@ has four. Reference tests remain439 unit,24 contracts,31 security,24 Debian, wit
 npm audit0. No new SonarCloud/CodeQL outcome is inferred. A dossier-only child commit
 may have its own hosted run; distinguish that run from these reference results.
 
-The new artifact run stays **pinned/resumable**, pending the single activation
-approval; no completed Internet qualification is recorded. Canonical retention
+The new artifact run stays **pinned/resumable**, pending satisfaction of the approved capacity
+prerequisite; no completed Internet qualification is recorded. Canonical retention
 and preview-first artifacts-cleanup are reused unchanged from Infra Layer, tool
 SHA256 `9e61a80ad688eae98b712fb7f8685feb78e96597b9da4135b36d259026a75f76`.
 No cleanup/deletion of real evidence is part of this mission.
+
+## Approved activation admission — 2026-12-06
+
+Owner approval is recorded on testbox in
+`evidence/authorization-admission-20261206-b9a13c64-98aa-47e4-b75c-1c3ddca57604.json`.
+The same receipt includes fresh read-only SSH admission output. Host is unchanged,
+Docker remains29.9.2, disk has27GiB free and mail ports are still unoccupied, but
+RAM remains4012281856 bytes. Result: **MAIL_07B_BLOCKED** by the approved8GiB gate.
+No capacity exception, automatic resize/reboot, public installation or Internet
+message is inferred from approval. The pinned run remains resumable with the
+existing approval reference; no previous evidence is overwritten.
+
+After recording this receipt, canonical verification succeeded for76 files;
+checksum manifest SHA256:
+`bd75e8005dcb2c8c7b51b23763f96c9ba4687685804601463365cbc29f976e4e`.
+This supersedes only the waiting-for-approval resume state, not the qualified
+MAIL-07AR payload or prior preparation results.

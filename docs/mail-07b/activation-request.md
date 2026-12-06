@@ -1,8 +1,13 @@
-# Single consolidated pilot authorization — pending
+# Single consolidated pilot authorization — received, capacity pending
 
-No approval has been received. The request is required by MAIL-07B sections 9–10:
-public installation and external changes are withheld until the owner approves
-the following concrete scope together. No PR merge is included.
+The owner replied “oui, j’autorise” on2026-12-06 to the grouped request for the
+scope below (dossier commit4dd7f8d). Authorization reference:
+`b9a13c64-98aa-47e4-b75c-1c3ddca57604`. The exact scope remains approved; no PR merge
+is included. Installation admission is blocked until the provider capacity
+prerequisite is met: measured4012281856 bytes RAM, required8589934592 bytes.
+Provider resize, cost and any restart remain owner-console actions. No public
+mutation or Internet message was performed. No new approval of the same pilot
+scope is needed once those prerequisites are met.
 
 ## Exact candidate and target
 
