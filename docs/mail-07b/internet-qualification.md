@@ -5,7 +5,8 @@ This is the original acceptance worksheet; current outcomes are in
 26 external transport/security/IMAP observations, controlled receiving/filtering,
 public renewal, coherent selective restore and guarded stop/restart. Actual
 Gmail/Yahoo exchange, placement/authentication and owner Thunderbird acceptance
-remain pending. Public endpoint protocol passes do not establish deliverability.
+remain pending. Pilot MX is now published; see [latest resumption](resume-20261207.md).
+Public endpoint protocol passes do not establish deliverability.
 Preserve raw sensitive observations in the pinned MAIL-07B activation run on
 testbox and publish only redacted results with UTC times and candidate hashes.
 

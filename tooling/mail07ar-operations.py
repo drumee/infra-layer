@@ -1,5 +1,6 @@
 """Incremental qualification against the same controlled mailbox/SQLite resources."""
 import datetime,hashlib,json,os,pathlib,secrets,subprocess,sys,time,uuid
+from mail07ar_loader import load_extra_operations
 os.umask(0o077)
 r=pathlib.Path(os.environ['DRUMEE_ARTIFACT_RUN']);base=r/'work'/os.environ.get('MAIL07AR_BASE','native-professional3');state_file=r/'work'/os.environ.get('MAIL07AR_STATE','professional-operations.json')
 attempt=uuid.uuid4().hex;events=r/('evidence/operations-'+attempt+'.jsonl')
@@ -69,8 +70,37 @@ def accounts():
     state['deleted_daily']='daily@oxymot.fr';save()
 def upgrade5():
     result=maintenance('upgrade','runtime');check('latest-cold-runtime-upgrade',result['ok'],result);state['debian']=str(deb);save()
-exec((pathlib.Path(__file__).with_name(os.environ.get('MAIL07AR_EXTRA','mail07ar-operations-extra.py'))).read_text())
-actions={'lock-folder-integrity-resume':lock_folder_integrity_resume,'lock-folder-integrity':lock_folder_integrity,'metadata12':closeout_metadata,'logs-final':final_logs,'capacity-resume':capacity_resume,'submissions':submissions,'capacity':capacity,'closeout-metadata':closeout_metadata,'closeout':closeout,'upgrade11':upgrade5,'upgrade10':upgrade5,'tls':tls,'receiving-matrix':receiving_matrix,'upgrade9':upgrade5,'filter-logs':filter_logs,'final':final_observations,'purge':purge,'sessions':sessions,'upgrade8':upgrade5,'rollback':rollback,'network':network,'domains':domains,'backup':backup,'upgrade':upgrade,'upgrade5':upgrade5,'auth':auth,'auth5':auth,'accounts':accounts}
+extra = load_extra_operations(globals())
+actions = {
+    'lock-folder-integrity-resume': extra.lock_folder_integrity_resume,
+    'lock-folder-integrity': extra.lock_folder_integrity,
+    'metadata12': extra.closeout_metadata,
+    'logs-final': extra.final_logs,
+    'capacity-resume': extra.capacity_resume,
+    'submissions': extra.submissions,
+    'capacity': extra.capacity,
+    'closeout-metadata': extra.closeout_metadata,
+    'closeout': extra.closeout,
+    'upgrade11': upgrade5,
+    'upgrade10': upgrade5,
+    'tls': extra.tls,
+    'receiving-matrix': extra.receiving_matrix,
+    'upgrade9': upgrade5,
+    'filter-logs': extra.filter_logs,
+    'final': extra.final_observations,
+    'purge': extra.purge,
+    'sessions': extra.sessions,
+    'upgrade8': upgrade5,
+    'rollback': extra.rollback,
+    'network': extra.network,
+    'domains': extra.domains,
+    'backup': extra.backup,
+    'upgrade': upgrade,
+    'upgrade5': upgrade5,
+    'auth': auth,
+    'auth5': auth,
+    'accounts': accounts,
+}
 for action in sys.argv[1:] or ['upgrade','auth','accounts']:
     if action in state['completed']:raise RuntimeError('ACTION_ALREADY_COMPLETED')
     state['active']=action;save()

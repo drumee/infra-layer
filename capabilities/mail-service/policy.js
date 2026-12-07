@@ -56,6 +56,12 @@ function authorMailbox(value) {
   const address = (left === -1 ? clean : clean.slice(left + 1, right)).trim().toLowerCase();
   return /^[a-z0-9][a-z0-9._-]{0,63}@[a-z0-9.-]+$/.test(address) && !address.includes("..") ? address : null;
 }
+// Parse the query only; no fabricated transport URL or network request is needed.
+function authenticationCommand(target) {
+  const requestTarget = target.split("#", 1)[0];
+  const queryAt = requestTarget.indexOf("?");
+  return new URLSearchParams(queryAt < 0 ? "" : requestTarget.slice(queryAt + 1)).get("command");
+}
 function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.0.0.0", stateDirectory = null) {
   let counters = { accounts: {}, rate_limited: 0 };
   let authAttempts = {};
@@ -181,7 +187,7 @@ function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.
       try {
         const r = registry(); let permitted = true;
         if (r.security || r.domain_states) {
-          const value = JSON.parse(body), command = new URL(request.url, "http://policy").searchParams.get("command");
+          const value = JSON.parse(body), command = authenticationCommand(request.url);
           if (typeof value.login !== "string" || value.login.length > 254 || typeof value.remote !== "string" || value.remote.length > 64 || !["allow", "report"].includes(command)) throw Error("auth policy input");
           const mailbox = r.mailboxes.find(b => b.address === value.login.toLowerCase()), account = r.accounts.find(a => a.id === value.login.toLowerCase());
           if (r.domain_states) {
@@ -209,4 +215,4 @@ function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.
   const servers = ports.length >= 4 ? [socketmap, access, milter, auth] : [socketmap, access, milter]; servers.forEach((server, i) => { server.maxConnections = 64; server.listen(ports[i], host); }); return servers;
 }
 if (require.main === module) startPolicy("/registry", [10001, 10002, 10003, 10004], "0.0.0.0", "/state");
-module.exports = { startPolicy, authenticationService, authorMailbox };
+module.exports = { startPolicy, authenticationService, authorMailbox, authenticationCommand };

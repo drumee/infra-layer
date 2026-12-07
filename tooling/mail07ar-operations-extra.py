@@ -364,24 +364,12 @@ def final_logs():
 
 def lock_folder_integrity():
     check('final-snapshot-integrity-runtime-upgrade',maintenance('upgrade','runtime')['ok'])
-    code="import json;from client import IMAP,ctx\nwith IMAP('dovecot',993,ssl_context=ctx) as s:\n s.login('snapshot@oxymot.fr',open('/keys/backup-password').read());assert s.create('Archive/lock')[0]=='OK';assert s.append('Archive/lock','(\\\\Seen)',None,b'From: fixture@example.test\\r\\nSubject: retained lock suffix folder\\r\\n\\r\\nIntegrity fixture')[0]=='OK'\nprint(json.dumps({'created':True}))"
-    check('ordinary-imap-folder-with-lock-suffix',json.loads(probe(code).stdout)['created'])
-    good=maintenance('backup-mailbox','snapshot@oxymot.fr')['data']['id'];bad=maintenance('backup-mailbox','snapshot@oxymot.fr')['data']['id'];p=current();root=pathlib.Path(p['backup_storage']['root']);manifest=json.loads((root/'metadata'/(good+'.json')).read_text())
-    check('lock-suffix-folder-message-in-sealed-manifest',any(name.startswith('.Archive.lock/cur/') for name in manifest['files']))
-    bad_data=pathlib.Path(p['backup_storage']['data'])/bad
-    code="const fs=require('node:fs');const d='/snapshot/.Archive.lock/cur';fs.appendFileSync(d+'/'+fs.readdirSync(d)[0],'controlled corruption');"
-    d('run','--rm','--network','none','--read-only','--user','5000:5000','--cap-drop','ALL','--mount',f'type=bind,source={bad_data},target=/snapshot','--entrypoint','node',p['compose']['services']['policy']['image'],'-e',code)
-    admin('mailbox','disable','recovery@oxymot.fr',extra=['--scope','all'])
-    args=['mail','restore-mailbox','recovery@oxymot.fr','--backup-id',bad,'--confirm-mailbox',state['backup_target'],'--if-revision',current()['revision'],'--request-id',str(uuid.uuid4()),'--execute','--json','--config',base/'config.json']
-    value=json.loads(run(['bash',deb/'bin/drumee-ctl','--profile','mail',*args],ok=False).stdout);check('modified-message-in-lock-suffix-folder-refused',not value['ok'] and value['code']=='MAIL_BACKUP_INTEGRITY_FAILURE',value)
-    bad_file=root/'metadata'/(bad+'.json');record=json.loads(bad_file.read_text());record['phase']='rejected-tamper-fixture';write(bad_file,record)
-    check('untampered-lock-suffix-folder-restores',maintenance('restore-mailbox','recovery@oxymot.fr','--backup-id',good,'--confirm-mailbox',state['backup_target'])['ok'])
-    admin('mailbox','enable','recovery@oxymot.fr',extra=['--scope','all'])
-    code="import json;from client import IMAP,ctx\nwith IMAP('dovecot',993,ssl_context=ctx) as s:\n s.login('recovery@oxymot.fr',open('/keys/backup-password').read());assert s.select('Archive/lock')[0]=='OK';ids=s.search(None,'ALL')[1][0].split();assert len(ids)==1;assert b'Integrity fixture' in s.fetch(ids[0],'(BODY.PEEK[])')[1][0][1]\nprint(json.dumps({'messages':len(ids)}))"
-    check('restored-lock-suffix-folder-message-readable',json.loads(probe(code).stdout)['messages']==1)
-    state['final_good_backup']=good;state['tamper_fixture']=bad;save()
+    _check_lock_folder_integrity()
 
 def lock_folder_integrity_resume():
+    _check_lock_folder_integrity()
+
+def _check_lock_folder_integrity():
     code="import json;from client import IMAP,ctx\nwith IMAP('dovecot',993,ssl_context=ctx) as s:\n s.login('snapshot@oxymot.fr',open('/keys/backup-password').read());assert s.create('Archive/lock')[0]=='OK';assert s.append('Archive/lock','(\\\\Seen)',None,b'From: fixture@example.test\\r\\nSubject: retained lock suffix folder\\r\\n\\r\\nIntegrity fixture')[0]=='OK'\nprint(json.dumps({'created':True}))"
     check('ordinary-imap-folder-with-lock-suffix',json.loads(probe(code).stdout)['created'])
     good=maintenance('backup-mailbox','snapshot@oxymot.fr')['data']['id'];bad=maintenance('backup-mailbox','snapshot@oxymot.fr')['data']['id'];p=current();root=pathlib.Path(p['backup_storage']['root']);manifest=json.loads((root/'metadata'/(good+'.json')).read_text())

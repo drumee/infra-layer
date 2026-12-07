@@ -25,3 +25,15 @@ test("professional profiles require the complete security contract and exact sou
  assert.throws(()=>M.composeMailService(p,{professional:{...receipt,target_hostname:"production"}}),{code:"MAIL_PROFESSIONAL_LAB_HOST_REQUIRED"});
  assert.throws(()=>M.composeMailService(p,{professional:receipt,acceptance:true}),{code:"MAIL_PROFESSIONAL_APPROVAL_MISMATCH"});
 });
+
+test("professional receipts require exactly the approved field set regardless of key order", () => {
+ const spec=M.planMailService(specification()).spec;
+ const receipt={contract:"drumee.mail-professional-activation/1",environment:"production",approval_id:crypto.randomUUID(),target_hostname:"pilot",machine_id:"a".repeat(32),docker_version:"29.9.3",transport_digest:require("../../capabilities/mail-service/validation").digest(spec),root_dev:1,root_ino:2};
+ const professional=require("../../capabilities/mail-service/professional");
+ assert.deepEqual(professional.plan(spec,Object.fromEntries(Object.entries(receipt).reverse())),receipt);
+ for(const field of Object.keys(receipt)) {
+  const missing={...receipt};delete missing[field];
+  assert.throws(()=>professional.plan(spec,missing),{code:"MAIL_PROFESSIONAL_APPROVAL_INVALID"});
+ }
+ assert.throws(()=>professional.plan(spec,{...receipt,extra:true}),{code:"MAIL_PROFESSIONAL_APPROVAL_INVALID"});
+});

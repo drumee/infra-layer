@@ -92,3 +92,13 @@ See [actual report](activation-20261207.md) and
 Private originals and failure receipts remain private. Provider messages sent:0
 at this checkpoint; owner DNS MX/PTR and actual mail/Thunderbird acceptance remain
 external gates. No old qualification run, message or queue was deleted.
+
+## Terminal resumption / corrective-source checks
+
+See [resume-20261207.md](resume-20261207.md). New append-only observations include
+`resume-audit-7f3a933e4c6d426e8aedb288ff80460f.json` and the
+`corrective-checks-7c0c494ee56a4e0bba59ee4aaa93b779/` logs. The deployed archive is
+unchanged; corrective PR source is not declared deployed or cloud-qualified.
+A raw mail-header export was refused by automatic approval review. No such export
+was performed; the receiving observation is limited to provider-level counters and
+validation booleans, with no persisted sender/subject/message-ID/UID/raw headers.

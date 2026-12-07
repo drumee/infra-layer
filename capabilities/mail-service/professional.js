@@ -2,8 +2,9 @@
 // Explicit target binding for the professional profile; never inferred from lab mode.
 const fs=require("node:fs"),os=require("node:os");
 const V=require("./validation"),F=require("../../lib/filesystem-safety");
+const RECEIPT_FIELDS = new Set("approval_id,contract,docker_version,environment,machine_id,root_dev,root_ino,target_hostname,transport_digest".split(","));
 function plan(spec,receipt) {
-  if(!receipt||Object.keys(receipt).sort().join(",")!=="approval_id,contract,docker_version,environment,machine_id,root_dev,root_ino,target_hostname,transport_digest"||receipt.contract!=="drumee.mail-professional-activation/1"||!["controlled","production"].includes(receipt.environment)||!/^[a-f0-9-]{36}$/.test(receipt.approval_id)||!/^[a-f0-9]{32}$/.test(receipt.machine_id)||receipt.transport_digest!==V.digest(spec)||!/^\d+\.\d+\.\d+$/.test(receipt.docker_version)||!Number.isSafeInteger(receipt.root_dev)||!Number.isSafeInteger(receipt.root_ino))V.fail("MAIL_PROFESSIONAL_APPROVAL_INVALID");
+  if(!receipt||Object.keys(receipt).length!==RECEIPT_FIELDS.size||Object.keys(receipt).some(field=>!RECEIPT_FIELDS.has(field))||receipt.contract!=="drumee.mail-professional-activation/1"||!["controlled","production"].includes(receipt.environment)||!/^[a-f0-9-]{36}$/.test(receipt.approval_id)||!/^[a-f0-9]{32}$/.test(receipt.machine_id)||receipt.transport_digest!==V.digest(spec)||!/^\d+\.\d+\.\d+$/.test(receipt.docker_version)||!Number.isSafeInteger(receipt.root_dev)||!Number.isSafeInteger(receipt.root_ino))V.fail("MAIL_PROFESSIONAL_APPROVAL_INVALID");
   if(!spec.filtering||!spec.security||!spec.mailbox_backup)V.fail("MAIL_PROFESSIONAL_SECURITY_REQUIRED");
   if(receipt.environment==="controlled"&&!/^(testbox|mail[a-z0-9-]*qualification)$/.test(receipt.target_hostname))V.fail("MAIL_PROFESSIONAL_LAB_HOST_REQUIRED");
   if(spec.networks.private_submission.allowed_sources.some(x=>!x.endsWith("/32")))V.fail("MAIL_PROFESSIONAL_SOURCE_ALLOCATION_REQUIRED");

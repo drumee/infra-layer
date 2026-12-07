@@ -9,14 +9,15 @@ No further provider resize is requested.
 
 The six-role service is active behind its owned firewall, public TLS is valid,
 renewal and guarded restart were exercised, and SMTP/IMAPS external tests pass.
-**MAIL_07B_BLOCKED** remains the overall completion verdict while pilot MX/PTR,
+**MAIL_07B_BLOCKED** remains the overall completion verdict while matching PTR, hosted quality checks,
 actual Gmail/Yahoo receipt/headers/classification and owner Thunderbird acceptance
 are pending. No Internet-provider message has been sent yet. See the
-[actual activation report](activation-20261207.md) for precise per-area results.
+[actual activation report](activation-20261207.md) and
+[terminal resumption](resume-20261207.md) for precise per-area results.
 
 | Area | Current observed state |
 | --- | --- |
-| Public SMTP reception | Public25 externally reachable, controlled synthetic message delivered through Rspamd; forged results removed; GTUBE554; pilot MX pending |
+| Public SMTP reception | Public25 externally reachable, controlled synthetic message delivered through Rspamd; forged results removed; GTUBE554; pilot MX now published; provider-origin receipt pending |
 | Direct SMTP emission | TCP25 connections to Gmail/Yahoo MX succeeded without MAIL/DATA; provider-message delivery pending PTR |
 | SMTP Submission |465/587 authenticated self-delivery, invalid/no-auth refusal and sender enforcement pass |
 | IMAPS |993 public TLS/login/read/attachments/folders/flags pass; source/recovery restore metadata match |
