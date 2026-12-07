@@ -1,8 +1,10 @@
 # Pilot rollback — preserve messages and existing services
 
 This is the target-specific procedure prepared before public installation. Its
-config-maintenance primitives were qualified in MAIL-07AR; public target rollback
-has not yet occurred. Record a protected baseline before every approved mutation:
+config-maintenance primitives were qualified in MAIL-07AR. On2026-12-07 the
+pilot-only firewall/service stop and guarded restart were exercised on the target,
+preserving message metadata, queue/root identities and the five existing services.
+The queue was empty. DNS/PTR withdrawal and full VPS recovery were not exercised. Record a protected baseline before every approved mutation:
 zone object IDs/values, PTR, firewall rules/handles, new vhost/unit paths, package
 and image hashes, runtime revision, queue IDs and snapshot/export inventory.
 

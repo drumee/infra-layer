@@ -1,4 +1,8 @@
-# Read-only target audit — 5 December 2026
+# Read-only target audit — 5 December 2026 (historical baseline)
+
+The later owner upgrade and approved installation are recorded in
+[activation-20261207.md](activation-20261207.md); retain these original baseline
+facts as history rather than treating4GB as the current capacity.
 
 Target explicitly confirmed by owner: `debian@oxymot.fr`, hostname
 `vps-c5f4cd75`, public IPv4 `15.235.100.230`. Collection used SSH without agent

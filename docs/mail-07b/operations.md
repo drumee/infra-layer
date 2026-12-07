@@ -60,7 +60,7 @@ user to simplify validation. A selective snapshot is not the cold purge contract
 
 ## Admission and routine monitoring
 
-The four-port pilot must not be admitted below 8 GiB RAM or 15 GiB initial free disk.
+The four-port pilot must not be admitted below an8GB-class RAM allocation or 15 GiB initial free disk.
 Monitor six role health states, source restrictions, firewall identity, queue
 count/oldest age, failed auth, scanner errors, snapshot/export age, disk/inodes,
 remaining TLS validity and renewal-hook success. Alert before 30 days to expiry,
@@ -76,3 +76,21 @@ Use new immutable TLS paths and the guarded rotate/reconcile API. Recheck extern
 that all TLS endpoints serve the renewed public leaf. DKIM rotation publishes the
 new selector first, changes it with guarded domain rotate-dkim and retains the old
 public key through queue lifetime plus DNS TTL. No new cryptographic implementation.
+
+## Installed pilot hooks
+
+The actual pilot units are `infra-mail-pilot.service`,
+`infra-mail-pilot-firewall.service`, `infra-mail-pilot-monitor.timer` (every minute)
+and `infra-mail-pilot-backup.timer` (02:15 Europe/Paris). Inspect with `systemctl
+status`/`list-timers` and `journalctl -u UNIT`. Source is in [pilot/](pilot/).
+The monitor allows at most120s for health startup, without permitting stopped,
+paused or OOM-killed containers. No autorestart bypasses a recovery fence.
+
+Daily backup produces a native sealed snapshot and an atomic completed tar export
+under `/srv/infra-mail-pilot-backups/exports/`, with a SHA256 receipt. Pull only
+completed `.tar.gz` plus matching `.json` through an existing trusted SSH path
+into private off-host storage, verify the receipt and sealed archive contents,
+and record the copy. Do not copy `.partial` or an active Maildir. Unattended off-host
+pull is pending; scheduled local backup alone does not protect against VPS loss.
+Do not prune any snapshot/export until retention and required recovery evidence
+are reviewed through the canonical protected mechanism.

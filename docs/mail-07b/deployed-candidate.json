@@ -1,0 +1,102 @@
+{
+  "contract": "drumee.mail07b-deployed-candidate/1",
+  "observed_at": "2026-12-07T19:10:03.877904+00:00",
+  "host": "vps-c5f4cd75",
+  "ipv4": "15.235.100.230",
+  "fqdn": "mail-pilot.oxymot.fr",
+  "core_commit": "61446b0b3e833281752e93309bd138e2d4d7ac16",
+  "debian_commit": "7f3a980f66b3592b9ecd7e8f1afa7334c8e49a58",
+  "package_sha256": "31907437f7ee312ad395e601154499d7e89ceb3704d509820d23ab421c2d1b0f",
+  "config_sha256": "69fd59ee4ab74a931bca5d5c7efc314b85fc5f72eb9b5331e616ca7a3af5c5a8",
+  "runtime_revision": "e50e36ba2c94c4e994c8b0b64dfa45cf48c64e7654712ec20d88b3dc99d0e935",
+  "transport_digest": "9d54f5d1b261ca5c894d5fd4c5866106c7a0d851ce4e2e67cce0628f61d9bf86",
+  "activation_authorized": true,
+  "target_installed": true,
+  "approval_id": "b9a13c64-98aa-47e4-b75c-1c3ddca57604",
+  "operator_uid": 1000,
+  "observed_ram_bytes": 8134717440,
+  "admission_total_minimum_bytes": 8000000000,
+  "admission_available_minimum_bytes": 4000000000,
+  "public_ports_ipv4": [
+    25,
+    465,
+    587,
+    993
+  ],
+  "public_ipv6_mail": false,
+  "root_owned_operational_files": {
+    "/usr/local/sbin/infra-mail-pilot-tls-deploy": {
+      "sha256": "61e6fc78b4e16a861ff8c0f3c6f71559d0aa5e70b6e56375ce1459166651ba77",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755"
+    },
+    "/usr/local/sbin/infra-mail-pilot-firewall": {
+      "sha256": "9382b0347148c66e4f4991160f96b6fd0646faa9a16928612b80b43b87f177dd",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755"
+    },
+    "/usr/local/sbin/infra-mail-pilot-monitor": {
+      "sha256": "e3c35a49b03452731fb3b9ce39b2b0798c785ea36d3e803ae683709b2490d71e",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755"
+    },
+    "/usr/local/sbin/infra-mail-pilot-backup": {
+      "sha256": "bc86f8638a1fe8bd6d5a2170404dec9c5698ff34df6e37d84291d4647487d4b1",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755"
+    },
+    "/etc/infra-mail-pilot/firewall.nft": {
+      "sha256": "8fedd4fd90e152953a921c70f8c4f2fd6bc2b68d3a67a7e6216f293c46ce22d0",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600"
+    },
+    "/etc/systemd/system/infra-mail-pilot.service": {
+      "sha256": "8f1bf69baa4e0344a84aff368dcb899f04b3037c223030e031d1a7d6779c9451",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    "/etc/systemd/system/infra-mail-pilot-firewall.service": {
+      "sha256": "d492e365fdeba528cec794cfc977a983ee7fcdda68fbf011965ab01b359dadfd",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    "/etc/systemd/system/infra-mail-pilot-monitor.service": {
+      "sha256": "98853542d14048c894f08a43368ffb8d1e24d9ed07a523755dbf1cd330021bdb",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    "/etc/systemd/system/infra-mail-pilot-monitor.timer": {
+      "sha256": "1ea35647bb286fd8d31ac07c7f7ba2aa50dc59c034ae96e49f7f4a2166d67e04",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    "/etc/systemd/system/infra-mail-pilot-backup.service": {
+      "sha256": "4c85e5c45df94341d983e916bbbf3b8b552b70b8812dd22c9cd066c9b1edd6ad",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    "/etc/systemd/system/infra-mail-pilot-backup.timer": {
+      "sha256": "ad28363ee9ae341de7c2317023ee957a5e7fbfdea54a24d06b86973ecd0b33e7",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    },
+    "/etc/nginx/sites-available/infra-mail-pilot-acme.conf": {
+      "sha256": "52c008b948a8cc2787e484347c35100ea50ff3d2928ceb232f73966877f4f1eb",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644"
+    }
+  },
+  "provider_test_messages_sent": 0
+}

@@ -1,16 +1,17 @@
 # Pilot installation — after the consolidated approval only
 
-No command in this procedure has been run to install the public pilot. Run as the
+This was the reviewed installation procedure; the actual execution and corrections
+are recorded in [activation-20261207.md](activation-20261207.md). Run as the
 existing administrator through SSH `debian@oxymot.fr`; record commands and results
 in the protected MAIL-07B run on testbox. Do not copy approval placeholders from
 `plan-pilot.cjs`: its output cannot authorize activation.
 
 ## Admission and protected staging
 
-The owner must first provide at least 8GiB RAM on this VPS and approve any provider
+The owner must first provide an8GB-class RAM allocation (at least8000000000 bytes visible) on this VPS and approve any provider
 restart/cost/window. Recheck `free -b`, `df -h /srv`, `df -i /srv`, `findmnt -T /srv`,
 `sudo docker version`, `sudo docker info`, `sudo ss -lntup` and the firewall.
-Require ext4, adequate inodes, 15GiB free disk before admission, the same public IP,
+Set `umask 077` before staging/acquisition. Require ext4, adequate inodes, 15GiB free disk before admission, the same public IP,
 no mail-port collision and an unused 10.77.7.0/24. If Docker version/host identity
 changes, regenerate the real receipt after reviewing that delta; never edit a
 signed-off receipt to force admission. Abort if any existing application is unhealthy.

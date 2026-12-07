@@ -1,33 +1,30 @@
 # MAIL-07B — pilot activation dossier
 
-**Owner authorization received on 2026-12-06. Activation is blocked by capacity.**
-The owner approved the consolidated pilot request associated with dossier commit
-`4dd7f8d25ae365cca8212380847cb39d0b959b75`; reference UUID
-`b9a13c64-98aa-47e4-b75c-1c3ddca57604`. Approval persists for that exact scope;
-no second activation approval is required after its prerequisites are met.
+**Pilot installed on 2026-12-07 under the existing owner authorization.**
+The VPS upgrade provides8134717440 bytes usable RAM (8GB class), with over6GB
+available during admission. The earlier threshold8589934592 confused nominal GB
+with GiB; the corrected admission is8GB total and4GB available before startup,
+with the existing3520MiB mail caps and3072MiB pre-existing container caps retained.
+No further provider resize is requested.
 
-Current status: **MAIL_07B_BLOCKED** (`TARGET_RAM_BELOW_APPROVED_MINIMUM`). A new
-read-only admission check found4012281856 bytes RAM (3.74GiB), below the approved
-minimum8589934592 bytes (8GiB). The owner must arrange the provider capacity change
-and its cost/restart window. The approved dossier does not authorize an automatic
-provider resize or reboot. No public install, port opening, DNS/PTR change or
-Internet test message has occurred. Provider TCP25 status, effective PTR, IP
-reputation, public TLS, real receipt, off-host backup and Thunderbird acceptance
-remain unverified. Resume the already authorized installation after capacity is
-confirmed; preserve the software candidate and all prior qualification evidence.
+The six-role service is active behind its owned firewall, public TLS is valid,
+renewal and guarded restart were exercised, and SMTP/IMAPS external tests pass.
+**MAIL_07B_BLOCKED** remains the overall completion verdict while pilot MX/PTR,
+actual Gmail/Yahoo receipt/headers/classification and owner Thunderbird acceptance
+are pending. No Internet-provider message has been sent yet. See the
+[actual activation report](activation-20261207.md) for precise per-area results.
 
-| Area | Actual state at blocked admission |
+| Area | Current observed state |
 | --- | --- |
-| Public SMTP reception | Not installed; no25 listener; pilot MX not published |
-| Direct SMTP emission | Planned direct-MX; outbound25/provider status not tested |
-| SMTP Submission |465/587 rendered and target Compose syntax accepted; not started |
-| IMAPS |993 rendered; no public account or listener created |
-| Public exposure security | Existing host/Docker rules read; additive pilot rules staged; external tests pending |
-| Gmail deliverability | Controlled recipient supplied privately; zero messages sent |
-| Yahoo deliverability | Controlled independent recipient supplied privately; zero messages sent |
-| Outlook/Hotmail deliverability | No controlled recipient supplied; not tested |
-| Thunderbird | Configuration and ten-step owner recipe prepared; no GUI acceptance claimed |
-| Operations/rollback | Existing qualified mechanisms retained; target-specific procedures staged; no public rollback claim |
+| Public SMTP reception | Public25 externally reachable, controlled synthetic message delivered through Rspamd; forged results removed; GTUBE554; pilot MX pending |
+| Direct SMTP emission | TCP25 connections to Gmail/Yahoo MX succeeded without MAIL/DATA; provider-message delivery pending PTR |
+| SMTP Submission |465/587 authenticated self-delivery, invalid/no-auth refusal and sender enforcement pass |
+| IMAPS |993 public TLS/login/read/attachments/folders/flags pass; source/recovery restore metadata match |
+| Public exposure security | Open relay denied; private/admin/POP/plain IMAP ports unreachable externally; no public IPv6 mail |
+| Gmail/Yahoo deliverability | Controlled accounts supplied privately; real receipt/classification/headers pending |
+| Outlook/Hotmail | No controlled recipient supplied; not tested |
+| Thunderbird | Server parameters ready; actual owner GUI acceptance pending |
+| Operations/rollback | Monitor, daily native backup, coherent off-host snapshot, recovery restore and pilot-only stop/restart exercised; unattended off-host pull still manual |
 
 ## Candidate and scope
 
@@ -46,15 +43,16 @@ confirmed; preserve the software candidate and all prior qualification evidence.
 
 Target is confirmed by the owner: `debian@oxymot.fr`, host `vps-c5f4cd75`,
 public IPv4 `15.235.100.230`. The selected pilot is deliberately isolated:
-`mail-pilot.oxymot.fr`, mailbox `test@pilot.oxymot.fr`. Existing wildcard DNS
-currently synthesizes both IPv4 and IPv6 answers. A new explicit owner with only
-A avoids publishing unqualified IPv6 mail and leaves `mail.oxymot.fr` alone.
+`mail-pilot.oxymot.fr`, mailbox `test@pilot.oxymot.fr`. The baseline wildcard synthesized both IPv4 and IPv6. The owner has now added
+an explicit A for mail-pilot; authoritative AAAA is NODATA. This avoids publishing
+unqualified IPv6 mail and leaves `mail.oxymot.fr` alone.
 Existing root MX remain OVH; no existing mailbox, SMTP provider or application
 relay is switched. The installed form relay still uses `mail.drumee.com:587`.
 
 ## Prepared deliverables
 
 - [Preparation proofs and retained checks](evidence.md).
+- [Deployed candidate and operational file hashes](deployed-candidate.json).
 - [Candidate manifest](candidate-manifest.json) and protected complete bundle.
 - [Read-only target audit and compatibility delta](target-audit.md).
 - [Network, DNS, provider and capacity gates](network-dns.md).
@@ -65,9 +63,11 @@ relay is switched. The installed form relay still uses `mail.drumee.com:587`.
 - [Thunderbird settings and owner acceptance](thunderbird.md).
 - [One consolidated authorization request](activation-request.md).
 
-Authoritative new evidence and the protected deployable bundle are on testbox:
-`/home/somanos/artifacts/infra-layer/MAIL-07B/pilot-preparation-20261205/`.
-Local preparation has the same path on asohka. The MAIL-07AR directory is unchanged.
-Private keys, verifiers, passwords, recipient addresses and raw operational output
-are excluded from Git. No public install, DNS/PTR change, message, provider removal,
-existing-account migration or PR merge has occurred.
+Authoritative activation evidence is on testbox:
+`/home/somanos/artifacts/infra-layer/MAIL-07B/pilot-activation-20261207/`.
+The original protected bundle/preparation remains in sibling
+`pilot-preparation-20261205/`; MAIL-07AR is unchanged. Same-path controller evidence
+is on asohka. Private keys, verifiers, passwords, recipient addresses and raw output
+are excluded from Git. The approved pilot is installed; A and authentication TXT
+records are published by the owner. No provider message, provider removal,
+existing-account migration, application/main-MX cutover or PR merge has occurred.

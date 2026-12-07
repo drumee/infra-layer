@@ -1,14 +1,17 @@
 # Internet qualification worksheet
 
-All rows below are **NOT_EXECUTED_AUTH_REQUIRED** at preparation time, except the
-explicit missing-provider row. Public DNS reads, SSH inventory, dry Compose parsing
-and `nft -c` are preparation evidence, not Internet SMTP/IMAP passes. Preserve raw
-sensitive observations in the pinned MAIL-07B run on testbox and publish only
-redacted results with UTC times, source/vantage, candidate hashes and outcome.
+This is the original acceptance worksheet; current outcomes are in
+[activation-20261207.md](activation-20261207.md). The approved pilot now passes
+26 external transport/security/IMAP observations, controlled receiving/filtering,
+public renewal, coherent selective restore and guarded stop/restart. Actual
+Gmail/Yahoo exchange, placement/authentication and owner Thunderbird acceptance
+remain pending. Public endpoint protocol passes do not establish deliverability.
+Preserve raw sensitive observations in the pinned MAIL-07B activation run on
+testbox and publish only redacted results with UTC times and candidate hashes.
 
 | Area | Required observation / acceptance |
 | --- | --- |
-| Capacity/admission | Owner resize to at least 8 GiB, unchanged existing services, disk/inodes, current receipt identities |
+| Capacity/admission | Owner8GB-class upgrade, admitted at8134717440 usable bytes, unchanged existing services, disk/inodes, current receipt identities |
 | DNS | Both authoritative NS and external recursive resolvers: explicit A; AAAA NODATA after cache expiry; pilot MX/SPF/DKIM/DMARC; forward-confirmed PTR |
 | Connectivity | From an external machine:25/465/587/993 reachable; approved outbound25 to controlled recipient MX; no provider restriction bypass |
 | TLS | Public chain/name/expiry verified on465/587/993 and STARTTLS25; one controlled renewal updates all endpoints and survives guarded restart |

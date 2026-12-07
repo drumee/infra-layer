@@ -2,7 +2,8 @@
 
 This card becomes usable only after the pilot is authorized, installed, public
 DNS/PTR/certificate checks pass and the owner receives the password securely.
-There is no public account or GUI pass at preparation time.
+The pilot account is now installed and protocol access is verified. Internet
+exchange still awaits pilot MX/PTR; actual Thunderbird GUI acceptance is pending.
 
 | Parameter | Value |
 | --- | --- |

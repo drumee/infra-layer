@@ -1,0 +1,9 @@
+[Unit]
+Description=Mail pilot bounded health and resource monitor
+After=infra-mail-pilot.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/infra-mail-pilot-monitor
+MemoryMax=128M
+TimeoutStartSec=240

@@ -1,13 +1,14 @@
-# Single consolidated pilot authorization — received, capacity pending
+# Consolidated pilot authorization — received and exercised
 
-The owner replied “oui, j’autorise” on2026-12-06 to the grouped request for the
-scope below (dossier commit4dd7f8d). Authorization reference:
-`b9a13c64-98aa-47e4-b75c-1c3ddca57604`. The exact scope remains approved; no PR merge
-is included. Installation admission is blocked until the provider capacity
-prerequisite is met: measured4012281856 bytes RAM, required8589934592 bytes.
-Provider resize, cost and any restart remain owner-console actions. No public
-mutation or Internet message was performed. No new approval of the same pilot
-scope is needed once those prerequisites are met.
+The owner replied “oui, j’autorise” on2026-12-06 to the grouped request associated
+with dossier commit4dd7f8d. Authorization reference:
+`b9a13c64-98aa-47e4-b75c-1c3ddca57604`. No PR merge is included. The owner then
+confirmed the server upgrade on2026-12-07; the8GB-class target was admitted and
+the pilot installed. The original8GiB literal was a nominal-GB/GiB documentation
+error; [actual admission and execution](activation-20261207.md) records measured
+RAM, fixed limits and the correction. No further resize/reboot was performed.
+Pilot MX/PTR and real provider/Thunderbird acceptance remain pending; authorization
+for this exact scope persists and is not requested again.
 
 ## Exact candidate and target
 
@@ -57,7 +58,7 @@ Only this pilot is installed; existing web, Ghost, form relay and provider remai
 
 ## Residual risks and execution gates
 
-4GB capacity is insufficient for this proposed shared deployment. Public TCP/25
+The original4GB target was insufficient; the upgraded8GB-class target is installed. Public TCP/25
 policy/reputation, PTR, public TLS renewal, receipt/classification, off-host backup
 and Thunderbird are unverified. Provider console/PTR/DNS credentials or owner actions
 may be required; no account secret was inspected during audit. Do not start mail

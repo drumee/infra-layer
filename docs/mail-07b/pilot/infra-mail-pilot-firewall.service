@@ -1,0 +1,15 @@
+[Unit]
+Description=Isolated mail pilot firewall fence
+Requires=docker.service oxymot-nft-guard.service
+After=docker.service oxymot-nft-guard.service
+PartOf=docker.service oxymot-nft-guard.service
+Before=infra-mail-pilot.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/infra-mail-pilot-firewall start
+ExecStop=/usr/local/sbin/infra-mail-pilot-firewall stop
+
+[Install]
+WantedBy=multi-user.target

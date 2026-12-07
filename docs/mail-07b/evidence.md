@@ -68,3 +68,27 @@ checksum manifest SHA256:
 `bd75e8005dcb2c8c7b51b23763f96c9ba4687685804601463365cbc29f976e4e`.
 This supersedes only the waiting-for-approval resume state, not the qualified
 MAIL-07AR payload or prior preparation results.
+
+## Approved target activation — 2026-12-07
+
+The old run above remains historical/pinned. New authoritative evidence:
+**testbox:/home/somanos/artifacts/infra-layer/MAIL-07B/pilot-activation-20261207/**.
+See [actual report](activation-20261207.md) and
+[deployed manifest](deployed-candidate.json). New receipts include:
+
+- `admission.json`, `bundle-verification.json`, `deployed-candidate.json`.
+- `external-protocols.results.json`:26 successful external observations.
+- `incoming-filtering.results.json`:delivery, forged-result removal and GTUBE554.
+- `public-dkim-dated-verification.json`:native verification of unmodified valid
+  RFC5322 signed mail; earlier invalid-Date diagnostics are preserved separately.
+- `post-renewal-public-tls.json`:all four endpoints match the renewed public leaf.
+- `selective-recovery-run.json`, `offhost-backup-verification.json`:native coherent
+  snapshot/recovery,10 sealed files/2 message timestamps, UID/GID/mode checks.
+- `rollback-target-run.json`:pilot-only stop/restart, unchanged metadata/storage
+  identities; queue empty, no deletion or deferred-message replay claimed.
+- `monitor-v2-run.json`, target receipts:startup-grace correction after safe stop,
+  stable native health, monitoring and scheduled backup/export.
+
+Private originals and failure receipts remain private. Provider messages sent:0
+at this checkpoint; owner DNS MX/PTR and actual mail/Thunderbird acceptance remain
+external gates. No old qualification run, message or queue was deleted.
