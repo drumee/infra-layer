@@ -102,3 +102,10 @@ unchanged; corrective PR source is not declared deployed or cloud-qualified.
 A raw mail-header export was refused by automatic approval review. No such export
 was performed; the receiving observation is limited to provider-level counters and
 validation booleans, with no persisted sender/subject/message-ID/UID/raw headers.
+
+Corrective commit `5fba2b667274d35a63cee4d1be66e73f65f08243` has Quality run
+`47913878558` successful (five jobs) and a successful SonarCloud gate. Security,
+reliability and maintainability are A; duplication1.2%; hotspots reviewed100%.
+Provider receive counters in
+`incoming-provider-aggregate-47ceef5a50cd48998eb9a39d7c886166.json` are zero.
+No external provider message was sent; the PTR guard remains in effect.

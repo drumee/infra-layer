@@ -9,7 +9,7 @@ No further provider resize is requested.
 
 The six-role service is active behind its owned firewall, public TLS is valid,
 renewal and guarded restart were exercised, and SMTP/IMAPS external tests pass.
-**MAIL_07B_BLOCKED** remains the overall completion verdict while matching PTR, hosted quality checks,
+**MAIL_07B_BLOCKED** remains the overall completion verdict while matching PTR,
 actual Gmail/Yahoo receipt/headers/classification and owner Thunderbird acceptance
 are pending. No Internet-provider message has been sent yet. See the
 [actual activation report](activation-20261207.md) and
@@ -72,3 +72,8 @@ is on asohka. Private keys, verifiers, passwords, recipient addresses and raw ou
 are excluded from Git. The approved pilot is installed; A and authentication TXT
 records are published by the owner. No provider message, provider removal,
 existing-account migration, application/main-MX cutover or PR merge has occurred.
+
+The corrective source commit `5fba2b6` passed all five hosted Quality jobs and
+SonarCloud (A/A/A,1.2% new duplication,100% hotspots reviewed). This source is not
+deployed; the approved on-host archive and Debian lock remain unchanged. See
+[resumption details](resume-20261207.md).
