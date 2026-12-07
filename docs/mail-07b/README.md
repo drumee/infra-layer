@@ -1,5 +1,7 @@
 # MAIL-07B — pilot activation dossier
 
+> Latest actual Internet outcomes: [controlled trials, 2026-12-07](internet-trials-20261207.md). Gmail round-trip and authentication PASS, outbound spam placement; Yahoo TSS09 IP rejection. Verdict remains MAIL_07B_BLOCKED. This update supersedes earlier pending PTR/exchange statements below.
+
 **Pilot installed on 2026-12-07 under the existing owner authorization.**
 The VPS upgrade provides8134717440 bytes usable RAM (8GB class), with over6GB
 available during admission. The earlier threshold8589934592 confused nominal GB

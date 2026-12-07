@@ -1,5 +1,7 @@
 # Internet qualification worksheet
 
+> Latest actual Internet outcomes: [controlled trials, 2026-12-07](internet-trials-20261207.md). Gmail round-trip and authentication PASS, outbound spam placement; Yahoo TSS09 IP rejection. Verdict remains MAIL_07B_BLOCKED. This update supersedes earlier pending PTR/exchange statements below.
+
 This is the original acceptance worksheet; current outcomes are in
 [activation-20261207.md](activation-20261207.md). The approved pilot now passes
 26 external transport/security/IMAP observations, controlled receiving/filtering,

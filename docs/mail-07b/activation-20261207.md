@@ -1,5 +1,7 @@
 # Actual pilot activation — 2026-12-07
 
+> Latest actual Internet outcomes: [controlled trials, 2026-12-07](internet-trials-20261207.md). Gmail round-trip and authentication PASS, outbound spam placement; Yahoo TSS09 IP rejection. Verdict remains MAIL_07B_BLOCKED. This update supersedes earlier pending PTR/exchange statements below.
+
 The owner approved the consolidated scope on2026-12-06, reference
 `b9a13c64-98aa-47e4-b75c-1c3ddca57604`. After the owner-reported VPS upgrade,
 read-only admission confirmed the same host/IP, Debian13.8, Docker29.9.2, ext4,
