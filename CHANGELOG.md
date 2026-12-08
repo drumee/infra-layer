@@ -1,4 +1,4 @@
-# 0.1.0-alpha.7-mail07c.2 — unpublished professional production candidate
+# 0.1.0-alpha.7-mail07c.3 — unpublished professional production candidate
 
 - Include the qualified MAIL-07B receipt-field and authentication-query corrections
   from 5fba2b6; retain native images, runtime dependencies and transport policy.

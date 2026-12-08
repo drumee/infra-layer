@@ -27,6 +27,12 @@ function plan(api, previous, input) {
   delete registry.domain_states;delete registry.domains;
   return api.planMailService(spec,{registry,secret_sources:sources});
 }
+function identityPlan(api, previous, hostname) {
+  api.checkedPlan(previous);
+  const registry=structuredClone(previous.registry);
+  delete registry.service_hostname;
+  return api.planMailService({...previous.spec,hostname},{registry,secret_sources:previous.secret_sources});
+}
 function invariant(spec) { const result=structuredClone(spec);for(const field of ["domains","domain_states","dkim"])delete result[field];return result; }
 function transitionScope(spec, identityChange) {
   if (!identityChange) return invariant(spec);
@@ -98,4 +104,4 @@ function recover(api,current,decision,context) {
     commit(current.root,selected,registry);F.atomic(file,JSON.stringify({...j,phase:"completed",recovery:decision}));return selected;
   });
 }
-module.exports={plan,change,recover,transitionScope};
+module.exports={plan,identityPlan,change,recover,transitionScope};

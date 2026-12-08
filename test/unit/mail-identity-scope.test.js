@@ -9,3 +9,11 @@ test("identity transition permits only hostname while preserving domains, keys, 
  assert.equal(spec.hostname,"mail-pilot.example.test");
  assert.notDeepEqual(transitionScope(spec,false),transitionScope(renamed,false));
 });
+test("identity planning regenerates the derived registry hostname without mutating accounts",()=>{
+ const M=require("../../capabilities/mail-service"),example=require("../../docs/mail-01/examples/service.valid.json");
+ const before=M.planMailService(example),after=M.planMailIdentityChange(before,"mail.example.test");
+ assert.equal(after.spec.hostname,"mail.example.test");assert.equal(after.registry.service_hostname,"mail.example.test");
+ assert.deepEqual(after.registry.mailboxes,before.registry.mailboxes);assert.deepEqual(after.registry.accounts,before.registry.accounts);
+ assert.equal(before.registry.service_hostname,before.spec.hostname);
+ assert.throws(()=>M.planMailIdentityChange(before,"not a hostname"));
+});
