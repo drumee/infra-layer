@@ -28,6 +28,10 @@ function plan(api, previous, input) {
   return api.planMailService(spec,{registry,secret_sources:sources});
 }
 function invariant(spec) { const result=structuredClone(spec);for(const field of ["domains","domain_states","dkim"])delete result[field];return result; }
+function transitionScope(spec, identityChange) {
+  if (!identityChange) return invariant(spec);
+  const result = structuredClone(spec); delete result.hostname; return result;
+}
 function candidates(root, revision, api) {
   if (!/^[a-f0-9]{64}$/.test(revision)) V.fail("MAIL_DOMAIN_JOURNAL_INVALID");
   const p=JSON.parse(F.read(root+"/candidates/"+revision+"/prepared.json"));api.verifyPrepared(p);
@@ -45,7 +49,7 @@ function change(api, current, previous, next, context) {
   if(context?.authorized!==true||(!current.professional_activation && context.acceptance!==true)||current.private_activation)V.fail("MAIL_DOMAIN_TARGET_QUALIFICATION_REQUIRED");
   if (current.professional_activation) Professional.prepared(current,context,api.nativeCommand);
   api.checkedPlan(previous);api.checkedPlan(next);api.verifyPrepared(current);api.verifyRuntime(current);
-  if (current.transport_digest!==V.digest(previous.spec)||V.digest(invariant(previous.spec))!==V.digest(invariant(next.spec)))V.fail("MAIL_DOMAIN_SCOPE_MISMATCH");
+  if (current.transport_digest!==V.digest(previous.spec)||V.digest(transitionScope(previous.spec,context.identity_change === true))!==V.digest(transitionScope(next.spec,context.identity_change === true)))V.fail("MAIL_DOMAIN_SCOPE_MISMATCH");
   if (context.runtime_upgrade === true && V.digest(previous.spec) !== V.digest(next.spec)) V.fail("MAIL_DOMAIN_SCOPE_MISMATCH");
   if (context.runtime_upgrade !== true && current.files["policy.js"] !== V.digest(fs.readFileSync(__dirname + "/policy.js","utf8"))) V.fail("MAIL_DOMAIN_RUNTIME_UPGRADE_REQUIRED");
   if (context.runtime_upgrade !== true) for (const [name,content] of Object.entries(previous.artifacts)) if (current.files["config/"+name] !== V.digest(content)) V.fail("MAIL_DOMAIN_RUNTIME_UPGRADE_REQUIRED");
@@ -94,4 +98,4 @@ function recover(api,current,decision,context) {
     commit(current.root,selected,registry);F.atomic(file,JSON.stringify({...j,phase:"completed",recovery:decision}));return selected;
   });
 }
-module.exports={plan,change,recover};
+module.exports={plan,change,recover,transitionScope};
