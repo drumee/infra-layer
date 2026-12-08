@@ -1,10 +1,12 @@
-# 0.1.0-alpha.7-mail07c.4 — unpublished professional production candidate
+# 0.1.0-alpha.7-mail07c.5 — unpublished professional production candidate
 
 - Include the qualified MAIL-07B receipt-field and authentication-query corrections
   from 5fba2b6; retain native images, runtime dependencies and transport policy.
 - Preserve the existing pilot storage and guarded code-only upgrade contract.
 - Permit an explicitly requested hostname-only cold transition through the existing
   sealed domain transition journal; all other specification fields remain fixed.
+- Add a guarded exact-private-source update for authorized existing application
+  containers, without trusting a Docker subnet or changing unrelated settings.
 - Production authorization accepts provider delivery reservations; migration and
   MX activation remain subject to recipient inventory and receive/rollback gates.
 

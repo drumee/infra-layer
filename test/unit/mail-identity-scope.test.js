@@ -17,3 +17,13 @@ test("identity planning regenerates the derived registry hostname without mutati
  assert.equal(before.registry.service_hostname,before.spec.hostname);
  assert.throws(()=>M.planMailIdentityChange(before,"not a hostname"));
 });
+test("private submission source updates accept only bounded exact private allocations",()=>{
+ const M=require("../../capabilities/mail-service"),example=require("../../docs/mail-01/examples/service.valid.json"),before=M.planMailService(example);
+ const after=M.planMailSubmissionSources(before,["172.20.1.4/32"]);
+ assert.deepEqual(after.spec.networks.private_submission.allowed_sources,["172.20.1.4/32"]);
+ assert.deepEqual(after.registry,before.registry);assert.equal(before.spec.hostname,after.spec.hostname);
+ assert.deepEqual(transitionScope(before.spec,false,true),transitionScope(after.spec,false,true));
+ assert.notDeepEqual(transitionScope(before.spec,false),transitionScope(after.spec,false));
+ for(const sources of [[],["172.20.0.0/16"],["0.0.0.0/0"],["8.8.8.8/32"],["172.20.1.4/32","172.20.1.4/32"]])assert.throws(()=>M.planMailSubmissionSources(before,sources),{code:"MAIL_SUBMISSION_SOURCES_INVALID"});
+ const renamed={...after.spec,hostname:"different.example.test"};assert.notDeepEqual(transitionScope(before.spec,false,true),transitionScope(renamed,false,true));
+});

@@ -839,6 +839,7 @@ function backupMailMailbox(prepared,id,context) { return require("./mailbox-back
 function restoreMailMailbox(prepared,backup,id,context) { return require("./mailbox-backup").restore({verifyPrepared,verifyRuntime,docker,lock:mailLock,quotaLockProbe,nativeCommand},prepared,backup,id,context); }
 function domainHooks() { return {checkedPlan,planMailService,verifyPrepared,verifyRuntime,lock:mailLock,docker,prepareMailService,snapshot:outboundRegistrySnapshot,nativeCommand,readTLS}; }
 function planMailDomainChange(previous,input) { return require("./domains").plan(domainHooks(),previous,input); }
+function planMailSubmissionSources(previous,sources) { return require("./domains").submissionSourcesPlan(domainHooks(),previous,sources); }
 function planMailIdentityChange(previous,hostname) { return require("./domains").identityPlan(domainHooks(),previous,hostname); }
 function changeMailDomains(current,previous,next,context) { return require("./domains").change(domainHooks(),current,previous,next,context); }
 function upgradeMailService(current,next,context) { return require("./domains").change(domainHooks(),current,next,next,{...context,runtime_upgrade:true}); }
@@ -900,4 +901,4 @@ function switchMailOutbound(current, previousPlan, nextPlan, context) {
     return next;
   });
 }
-module.exports = { planMailIdentityChange, upgradeMailService, backupMailMailbox, restoreMailMailbox, planMailDomainChange, changeMailDomains, recoverMailDomainChange, switchMailOutbound, rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };
+module.exports = { planMailSubmissionSources, planMailIdentityChange, upgradeMailService, backupMailMailbox, restoreMailMailbox, planMailDomainChange, changeMailDomains, recoverMailDomainChange, switchMailOutbound, rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };
