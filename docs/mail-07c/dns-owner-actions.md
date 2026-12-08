@@ -26,3 +26,43 @@ Wait for the operator's readiness signal before changing PTR to mail.oxymot.fr.
 Do not change MX yet: contact@oxymot.fr must first be provisioned and receiving,
 rollback and backup must be operational. Owner reports no historical mailbox,
 only a contact forwarding address; historical provider data is not deleted.
+
+## Production cutover — gates satisfied, owner console action required
+
+The sole validated professional recipient is contact@oxymot.fr. The owner states
+there are no historical mailboxes, only this forwarding address. No IMAP message
+migration is applicable. Preserve the forwarding configuration and all historical
+provider services during DNS cache convergence.
+
+The account, operational aliases, TLS465/587/993 and STARTTLS25, incoming RCPT,
+unknown-recipient refusal, open-relay refusal, native DKIM verification, coherent
+off-host backup and recovery-mailbox restoration have passed. Identity is now
+mail.oxymot.fr; the previous pilot name remains covered by the same public cert.
+
+Apply in the owner control plane:
+
+| Setting | Production value |
+| --- | --- |
+| Root MX | One MX: priority10, target mail.oxymot.fr. Replace the three OVH MX records; do not retain them as unqualified backup MX |
+| PTR for15.235.100.230 | mail.oxymot.fr |
+| _dmarc TXT | Replace the single current value with `v=DMARC1; p=none; rua=mailto:dmarc@oxymot.fr; adkim=s; aspf=s` |
+
+No duplicate SPF or DMARC record. Do not remove the root SPF include:mx.ovh.com
+while previous authorized sources remain in use. No AAAA mail and no wildcard
+changes. Retain mail-pilot A and pilot MX/DKIM/SPF/DMARC for continuity.
+
+### Immediate DNS rollback
+
+Restore the original root MX set if receiving fails:
+
+```text
+oxymot.fr. MX 1 mx1.mail.ovh.net.
+oxymot.fr. MX 5 mx2.mail.ovh.net.
+oxymot.fr. MX 100 mx3.mail.ovh.net.
+```
+
+Keep both forwarding and the new mailbox available while caches converge.
+Do not delete received messages or flush queues. Root SPF can safely retain the
+new IP during rollback. Restore PTR to mail-pilot.oxymot.fr only when intentionally
+reverting the nominal SMTP identity; align both sides through guarded identity
+maintenance. Keep public TLS SAN coverage for both names. No provider data deleted.
