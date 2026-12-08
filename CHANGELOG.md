@@ -1,3 +1,11 @@
+# 0.1.0-alpha.7-mail07c.1 — unpublished professional production candidate
+
+- Include the qualified MAIL-07B receipt-field and authentication-query corrections
+  from 5fba2b6; retain native images, runtime dependencies and transport policy.
+- Preserve the existing pilot storage and guarded code-only upgrade contract.
+- Production authorization accepts provider delivery reservations; migration and
+  MX activation remain subject to recipient inventory and receive/rollback gates.
+
 # 0.1.0-alpha.7-mail03.8 — unpublished quota-transition packaging correction
 
 - Keep the quota-lock helper's container path distinct from host home paths so

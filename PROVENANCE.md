@@ -1,3 +1,11 @@
+# MAIL-07C production candidate
+
+Production payload builds on qualified MAIL-07AR b09322f and MAIL-07B source
+corrections 5fba2b6. The candidate version is an unpublished prerelease following
+the existing mail-lot convention. No native image or production dependency is
+changed. Exact source revision, archive hashes and consumer inventory are recorded
+in the paired Debian source lock and MAIL-07C candidate manifest.
+
 # Infra Layer IL-1 provenance
 
 MAIL-03 additive source: this repository, branched from qualified MAIL-02 PR38
