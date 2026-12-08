@@ -1,5 +1,10 @@
 # MAIL-07C — Professional production mail
 
+**MAIL_07C_PRODUCTION_ACTIVE_WITH_RESERVATIONS**
+
+[Closure report](closure.md) · [Operational incidents](incidents.md) ·
+[Merge preparation](merge-readiness.md) · [Thunderbird recipe](thunderbird.md)
+
 Owner authorization: deploy production despite Yahoo TSS09, Gmail spam placement,
 untested Outlook, deferred external forwarding and short domain maintenance.
 This authorization does not waive security, data integrity or service continuity.

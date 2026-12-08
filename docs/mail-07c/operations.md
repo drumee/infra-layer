@@ -182,3 +182,35 @@ remain intact. Use its qualified minimal-application operator with the saved con
 and explicit rollback revision. Preserve umask022 for declared public native config
 artifacts; secrets remain0600 and directories0700. Do not chmod sealed candidates.
 No full VPS restore, new live DNS rollback or mailbox migration is claimed.
+
+## Controlled service updates
+
+A PR merge is not a deployment. Do not run git pull, npm install against a floating
+version or an unattended image upgrade in the production service. Keep the current
+package and Debian archive hashes, configuration, prepared revision and latest
+verified off-host backup before maintenance. Review the exact new consumer lock and
+applicable differential checks; stage and verify the corresponding archives separately.
+
+Run the existing operator preflight before switching SDKs. During an explicitly
+approved maintenance, use the code-only `mailctl upgrade runtime --if-revision SHA
+--request-id UUID --execute` contract with the exact staged SDK, retaining the current
+SDK and all persistent stores. Reconcile a failed journal operation before retrying;
+do not force edit prepared.json or a seal. Restart/verify the existing timers and
+role health after maintenance. The production MAIL-07C upgrade receipts illustrate
+the executed sequence; they are not an automatic updater. Further identity/source
+changes use their own guarded contracts, not an unrestricted upgrade.
+
+## Daily operator checklist
+
+On the VPS: inspect service/monitor/backup failed units, SMTP queues and oldest deferred
+messages, storage/quota headroom, certificate expiry and the local export receipt.
+On testbox: inspect the hourly pull timer, last-success source/copy timestamps and
+last-failure timestamp, and failed units. Journal-only alerts require operator review:
+no email/paging escalation is implemented. A stale transfer or failed timer must not
+be dismissed merely because a previous ciphertext still exists. Keep the recovery
+key available on testbox and review retention/capacity monthly.
+
+The domain/account/password/backup/restore commands above are the existing qualified
+interfaces. No new account-creation wrapper or additional feature is introduced by
+MAIL-07C-CLOSE. See closure.md for accepted incidents and merge-readiness.md for the
+stacked integration order.
