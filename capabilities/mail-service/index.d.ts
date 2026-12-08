@@ -59,6 +59,7 @@ export function switchMailOutbound(current:PreparedMail, previous:MailPlan, next
 
 /** Sealed configuration change; native execution is a cold maintenance operation. */
 export function planMailDomainChange(previous:MailPlan,input:{domain:string;action:'create'|'enable'|'disable'|'delete'|'rotate-dkim';selector?:string;key_ref?:string;key_file?:string}):MailPlan;
+export function planMailIdentityChange(previous:MailPlan,hostname:string):MailPlan;
 export function changeMailDomains(current:PreparedMail,previous:MailPlan,next:MailPlan,context:MailMaintenanceContext):PreparedMail;
 export function recoverMailDomainChange(current:PreparedMail,decision:'rollback'|'commit',context:MailMaintenanceContext):PreparedMail;
 
@@ -68,5 +69,5 @@ export function restoreMailMailbox(prepared:PreparedMail,backupId:string,mailbox
 export interface ProfessionalActivationReceipt {
  contract:'drumee.mail-professional-activation/1';environment:'controlled'|'production';approval_id:string;target_hostname:string;machine_id:string;docker_version:string;transport_digest:string;root_dev:number;root_ino:number;
 }
-export interface MailMaintenanceContext {authorized:true;acceptance?:true;professional?:ProfessionalActivationReceipt;next_professional?:ProfessionalActivationReceipt;maintenance_id?:string}
+export interface MailMaintenanceContext {authorized:true;acceptance?:true;professional?:ProfessionalActivationReceipt;next_professional?:ProfessionalActivationReceipt;maintenance_id?:string;identity_change?:boolean}
 export function upgradeMailService(current:PreparedMail,next:MailPlan,context:MailMaintenanceContext):PreparedMail;

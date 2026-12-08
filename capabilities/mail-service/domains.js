@@ -29,6 +29,7 @@ function plan(api, previous, input) {
 }
 function identityPlan(api, previous, hostname) {
   api.checkedPlan(previous);
+  if (!V.hostname(hostname)) V.fail("MAIL_IDENTITY_HOSTNAME_INVALID");
   const registry=structuredClone(previous.registry);
   delete registry.service_hostname;
   return api.planMailService({...previous.spec,hostname},{registry,secret_sources:previous.secret_sources});
