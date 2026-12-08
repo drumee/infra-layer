@@ -21,6 +21,22 @@ fresh UUID for each new intent; preserve it for reconciliation of that intent.
 
 ## Accounts and aliases
 
+Owner-requested post-closure convenience command, installed separately from the pinned SDK:
+
+```sh
+create-mailbox person@oxymot.fr
+create-mailbox person@oxymot.fr --quota-mib 2048
+```
+
+Run as debian on the server. Password entry and confirmation are masked by the
+existing operator; no password file is needed. Native minimum is 16 UTF-8 bytes.
+Default quota is 1 GiB. Successful creation enables receiving, IMAP and SMTP.
+No mailbox is created by installing the wrapper. Existing-account conflicts are
+refused; interrupted/partial operations require status/reconciliation, not blind retry.
+The wrapper is maintained in Debian `profiles/mail/create-mailbox`; see
+[its usage](https://github.com/drumee/debian/blob/feature/mail-07-internal-relay/docs/mail-07c/create-mailbox.md).
+The lower-level commands below remain available.
+
 Examples require approved real addresses; they do not authorize invented accounts.
 
 ```sh
@@ -211,6 +227,6 @@ be dismissed merely because a previous ciphertext still exists. Keep the recover
 key available on testbox and review retention/capacity monthly.
 
 The domain/account/password/backup/restore commands above are the existing qualified
-interfaces. No new account-creation wrapper or additional feature is introduced by
-MAIL-07C-CLOSE. See closure.md for accepted incidents and merge-readiness.md for the
+interfaces. MAIL-07C-CLOSE itself introduced no new feature. The owner subsequently requested
+the standalone create-mailbox convenience wrapper documented above. See closure.md for accepted incidents and merge-readiness.md for the
 stacked integration order.
