@@ -4,7 +4,8 @@
 
 Development is complete for the authorized production scope. External delivery
 incidents move to the [operational register](incidents.md); they do not hold development
-open. The manual [Thunderbird recipe](thunderbird.md) awaits owner confirmation.
+open. The manual [Thunderbird recipe](thunderbird.md) is complete: the owner confirms all
+five production checks passed on 2026-12-08.
 No merge, new deployment, DNS change or provider message is performed by this closure.
 
 ## Installed candidate and traceability
@@ -32,6 +33,7 @@ retain archive, integrity and dependency provenance. Native images are unchanged
 | Certificate | Public SAN covers mail and pilot names; chain/name verified on mail ports; erroneous HTTPS identity certificate corrected without changing the root site certificate; owner confirms correction |
 | Account | contact@oxymot.fr active for receiving, IMAP and submission; quota 1 GiB |
 | Internet receiving | Actual Gmail reply retrieved in production IMAPS; trusted local SPF/DKIM/DMARC PASS |
+| Thunderbird | Owner confirms all five production manual checks passed on 2026-12-08; no client version or OS inferred |
 | Submission / IMAPS | Production authentication, attachment bytes and one DKIM signature pass; no protocol result is presented as a GUI recipe |
 | Outgoing | Direct destination MX acceptance observed for Gmail and Drumee/Zoho; owner reports receipt in spam and SPF/DKIM/DMARC PASS for both |
 | Form | Actual Oxymot HTTPS route returns 200, uses private authenticated TLS SMTP and delivers exactly one message to IMAPS; duplicate suppressed and invalid input rejected with 400 |
@@ -81,7 +83,7 @@ absent from the qualified nominal contact-form path.
 
 ## Transfer and remaining owner actions
 
-- Confirm only the five manual Thunderbird checks; do not resend automated trials.
+- Thunderbird acceptance is complete by owner attestation; no repeated trial is required.
 - Authorize the separately documented [merge sequence](merge-readiness.md) when desired.
 - Submit the [copy-ready Yahoo request](yahoo-request.md) personally; no ticket or retry
   was made by the agent. Delivery incidents remain operational work, not development gates.

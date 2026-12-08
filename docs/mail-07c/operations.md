@@ -64,8 +64,8 @@ ssh debian@oxymot.fr 'cat /srv/infra-mail-pilot/secrets/contact-production-passw
 
 Do not paste it into chat. Rotate through the mailbox CLI if required; update all
 clients through the existing secret mechanism. The owner confirmed resolution of
-the HTTPS identity warning; record production send/receive acceptance separately
-from the retained successful pilot Thunderbird recipe.
+the HTTPS identity warning and, on 2026-12-08, all five production Thunderbird
+checks. This owner attestation is recorded separately from the pilot recipe.
 
 ## Queues, rejected messages and security
 

@@ -22,7 +22,11 @@ Owner-only recipe (one normal conversation is sufficient):
 4. Include an attachment in each direction and open both received files.
 5. Confirm the sent message is present in Sent/Envoyés and persists in IMAP.
 
-**Status: awaiting owner confirmation of the five production checks.**
+**Status: PASS — owner-confirmed production manual acceptance, 2026-12-08.**
+
+The owner reports completing all five checks successfully: IMAPS connection, send,
+reply receipt, attachments in both directions and the Sent folder. This is an owner
+attestation of the actual Thunderbird recipe, not an agent-observed GUI test.
 The owner confirmed the production certificate warning is corrected. The earlier
 pilot Thunderbird recipe passed; neither that result nor SMTP/IMAP scripts substitute
 for this production manual recipe. No client version or operating system is invented.

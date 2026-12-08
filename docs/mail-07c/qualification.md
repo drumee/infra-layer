@@ -22,7 +22,7 @@ DNS, backup export and application integration against the actual target.
 | Public inbound | Gmail reply present in production IMAPS; local trusted SPF/DKIM/DMARC PASS; only aggregate authentication results exported |
 | Yahoo | Three historical controlled rejections retained; no new attempt; incident accepted as nonblocking |
 | DSN | Three matching historical Yahoo DSNs observed, permanent5.7.2 and null reverse path; no retry or loop observed; unknown recipients rejected before DATA |
-| Thunderbird | Owner reported production certificate warning, now corrected; full production send/receive acceptance to be recorded separately from pilot recipe |
+| Thunderbird | PASS by owner attestation on 2026-12-08: all five production Thunderbird checks completed successfully, separately from the retained pilot recipe |
 | Backup | Final three-mailbox export sealed and copied off-host with SHA256 verification; nine-message off-host recovery passed with flags/dates/permissions |
 | Backup failure | Isolated network-denial probe fails, alerts in journal, preserves backups; normal pull recovers |
 | Form | PASS: real HTTPS200 → authenticated private SMTP → one IMAPS message; duplicate suppressed; invalid input400; no external relay |

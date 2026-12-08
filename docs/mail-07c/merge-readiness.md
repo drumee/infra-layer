@@ -32,7 +32,7 @@ closure/operations documentation does not replace the package payload reference.
 
 Parent stacks were identified, not re-audited or merged in this task. There is no
 new feature or general qualification campaign. No merge is performed without explicit
-owner authorization. Full production Thunderbird acceptance remains owner-only;
+owner authorization. Full production Thunderbird acceptance is confirmed by the owner on 2026-12-08;
 accepted delivery incidents do not hold development closure open.
 
 ## Production deployment isolation
