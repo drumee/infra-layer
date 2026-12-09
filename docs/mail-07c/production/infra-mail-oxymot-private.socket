@@ -1,0 +1,15 @@
+[Unit]
+Description=Private-only contact form SMTP socket
+Requires=infra-mail-pilot-firewall.service
+Requires=infra-mail-private-client.service
+BindsTo=infra-mail-private-client.service
+After=infra-mail-private-client.service docker.service infra-mail-pilot-firewall.service
+BindsTo=infra-mail-pilot-firewall.service
+
+[Socket]
+ListenStream=172.21.0.1:1587
+Backlog=64
+NoDelay=true
+
+[Install]
+WantedBy=sockets.target

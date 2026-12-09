@@ -1,0 +1,14 @@
+[Unit]
+Description=Dedicated private network identity for the SMTP socket proxy
+Requires=docker.service infra-mail-pilot.service
+After=docker.service infra-mail-pilot.service
+Before=infra-mail-oxymot-private.socket infra-mail-oxymot-private.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+UMask=0077
+ExecStart=/usr/local/sbin/infra-mail-private-netns start
+ExecStop=/usr/local/sbin/infra-mail-private-netns stop
+TimeoutStartSec=90
+TimeoutStopSec=30

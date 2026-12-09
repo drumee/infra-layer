@@ -1,0 +1,6 @@
+[Unit]
+Description=Report production mail backup failure
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/logger -p daemon.err -t infra-mail-production-backup BACKUP_FAILED: inspect failed unit and last-success age; prior backups preserved

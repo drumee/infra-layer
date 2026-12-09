@@ -1,0 +1,21 @@
+[Unit]
+Description=Private TLS-transparent SMTP transport for Oxymot contact form
+BindsTo=infra-mail-oxymot-private.socket
+Requires=infra-mail-oxymot-private.socket infra-mail-pilot-firewall.service
+Requires=infra-mail-private-client.service
+BindsTo=infra-mail-private-client.service
+After=infra-mail-private-client.service infra-mail-pilot-firewall.service
+BindsTo=infra-mail-pilot-firewall.service
+
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --connections-max=64 10.77.7.254:1587
+NetworkNamespacePath=/run/infra-mail-private-client/netns
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+MemoryMax=64M
+TasksMax=16
+LimitNOFILE=256

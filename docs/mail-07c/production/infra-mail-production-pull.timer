@@ -1,0 +1,12 @@
+[Unit]
+Description=Hourly off-host production mail backup pull
+
+[Timer]
+OnCalendar=hourly
+OnBootSec=5min
+Persistent=true
+RandomizedDelaySec=120
+Unit=infra-mail-production-pull.service
+
+[Install]
+WantedBy=timers.target

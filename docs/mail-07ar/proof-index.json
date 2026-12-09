@@ -1,0 +1,277 @@
+{
+  "contract": "drumee.mail07ar-proof-index/1",
+  "host": "testbox",
+  "root": "/home/somanos/artifacts/infra-layer/MAIL-07AR/finalization-20261205",
+  "baseline_commit": "05171d1b5a0f9f42ab24138fd20353942907c674",
+  "archive": {
+    "path": "evidence/professional13/drumee-infra-layer-0.1.0-alpha.7-mail07ar.1.tgz",
+    "sha256": "31907437f7ee312ad395e601154499d7e89ceb3704d509820d23ab421c2d1b0f"
+  },
+  "prior_evidence": {
+    "root": "/home/somanos/artifacts/infra-layer/MAIL-07A/qualification-20261205",
+    "files_verified": 28,
+    "checksums_sha256": "226c86bb39b20f7f223a4ae418de7772593722f3d5faf57a6d14a684aa3b45f0"
+  },
+  "proofs": {
+    "N": {
+      "path": "evidence/command-d403a6c1d9f045b2a4d338cfb7593c8c.log",
+      "sha256": "db3a381588edad96bbeb33b8678990de888034f335d216a7599ea6755fdb2905",
+      "aggregate": "SUCCEEDED",
+      "observations": [
+        "latest-cold-runtime-upgrade",
+        "only-controlled-loopback-public-bindings",
+        "admin-cache-filter-have-no-host-bindings",
+        "loopback-starttls-25",
+        "loopback-starttls-587",
+        "loopback-implicit-tls-465",
+        "loopback-implicit-tls-993",
+        "closed-host-port-110",
+        "closed-host-port-143",
+        "closed-host-port-995",
+        "unallocated-source-private-relay-and-open-relay-denied",
+        "mx-no-auth-starttls-offered",
+        "anonymous-relay-denied",
+        "unknown-local-recipient-denied-at-rcpt",
+        "auth-before-tls-refused",
+        "account-envelope-grant-enforced",
+        "account-header-grant-enforced",
+        "smtp-account-denied-imap",
+        "imap-cross-mailbox-path-denied",
+        "wrong-peer-name-refused",
+        "untrusted-issuer-refused",
+        "submission-requires-authentication",
+        "465-requires-tls-first-byte",
+        "unauthorized-header-variant-denied",
+        "unauthorized-header-variant-denied",
+        "unauthorized-header-variant-denied"
+      ]
+    },
+    "R": {
+      "path": "evidence/command-e9635bdacffa4a4294621b3142091b17.log",
+      "sha256": "5c721db353474f9adc303238c090a24d9a2ef1a632af94851744a64559d66c43",
+      "aggregate": "SUCCEEDED",
+      "observations": [
+        "spf-aligned-dmarc-pass",
+        "spf-aligned-dmarc-pass-authentication-results",
+        "spf-aligned-dmarc-pass-forged-results-stripped",
+        "spf-failure-alone-not-rejected",
+        "spf-failure-alone-not-rejected-authentication-results",
+        "spf-failure-alone-not-rejected-forged-results-stripped",
+        "dmarc-none-unaligned-accepted",
+        "dmarc-none-unaligned-accepted-authentication-results",
+        "dmarc-none-unaligned-accepted-forged-results-stripped",
+        "dmarc-quarantine-marked",
+        "dmarc-quarantine-marked-authentication-results",
+        "dmarc-quarantine-marked-forged-results-stripped",
+        "dmarc-reject-unaligned",
+        "spf-temporary-dns-failure",
+        "hosted-domain-spoof-with-dmarc-none-refused",
+        "gtube-detected",
+        "aligned-dkim-dmarc-pass-despite-spf-fail",
+        "invalid-dkim-dmarc-rejected",
+        "native-dkim-reject-and-hosted-spoof-symbols-observed",
+        "rspamd-redis-script-or-eval-operations-observed",
+        "scanner-outage-temporary-rejection"
+      ]
+    },
+    "U": {
+      "path": "evidence/command-362351b581c446148f406f74b1bc2ee4.log",
+      "sha256": "313d5076b348d97d7f265597e76b173af1e7799abd0d00d5780a5f8631c5e45f",
+      "aggregate": "SUCCEEDED",
+      "observations": [
+        "latest-cold-runtime-upgrade",
+        "baseline-valid-smtp-and-imap",
+        "parallel-invalid-credentials-refused",
+        "smtp465-correct-credential-temporarily-restricted",
+        "smtp587-shares-bounded-auth-restriction",
+        "imaps-correct-credential-temporarily-restricted",
+        "other-smtp-account-remains-usable",
+        "other-imap-account-remains-usable",
+        "smtp-restriction-expires",
+        "imaps-restriction-expires"
+      ]
+    },
+    "DOM": {
+      "path": "evidence/command-38a2f055b6194f7faa7c8476a3a00acc.log",
+      "sha256": "47dc89ee9f2305c50f9f3d9690a24cd756a6af5ff09720e8e42534f1540162fb",
+      "aggregate": "FAILED_WITH_SCOPED_OBSERVATIONS",
+      "observations": [
+        "dynamic-domain-create-no-image-rebuild",
+        "dynamic-domain-real-account-create",
+        "dynamic-domain-local-alias-create",
+        "dynamic-domain-disable",
+        "disabled-domain-direct-and-cross-domain-alias-rejected",
+        "dynamic-domain-enable",
+        "reenabled-domain-and-alias-accepted",
+        "dynamic-domain-key-rotation",
+        "dynamic-domain-logical-delete",
+        "deleted-domain-mailbox-retained"
+      ]
+    },
+    "ADM": {
+      "path": "evidence/command-81a3ff04ce7849978029e63222f1e188.log",
+      "sha256": "29e2c24f3cc4cd8d2aa779152f22708810c9f6af833c8a3f433ec21732b4ec93",
+      "aggregate": "SUCCEEDED",
+      "observations": [
+        "real-cli-disables-connected-account",
+        "session-observer-exits-successfully",
+        "disabled-imap-session-revoked",
+        "disabled-smtp-session-denied-new-envelope",
+        "unrelated-existing-imap-session-survives",
+        "unrelated-existing-smtp-session-survives",
+        "real-cli-reactivates-connected-account",
+        "purge-proof-mailbox-seeded",
+        "logical-delete-retains-uuid",
+        "cold-purge-backup-independent-byte-and-metadata-verification",
+        "real-cli-explicit-purge",
+        "purge-preserves-independent-backup",
+        "purge-only-retains-canonical-uuid-inodes"
+      ]
+    },
+    "ADM_ROTATE": {
+      "path": "evidence/command-700422d455504f0cb3fa2f5ae0798824.log",
+      "sha256": "904745613e69c754d0b4d87f10379d2a5b8488b8547d271430fbe9cef40c9458",
+      "aggregate": "FAILED_WITH_SCOPED_OBSERVATIONS",
+      "observations": [
+        "real-cli-rotates-restored-account-password",
+        "old-password-refused",
+        "new-password-accepted",
+        "other-account-password-unaffected"
+      ]
+    },
+    "G": {
+      "path": "evidence/command-e240d25924eb49c2996210eec3830133.log",
+      "sha256": "6ecaa3851c86dde29324615bd9fef93ed99c1b1634156d4181ee3397cbc15421",
+      "aggregate": "SUCCEEDED",
+      "observations": []
+    },
+    "G_READ": {
+      "path": "evidence/command-700422d455504f0cb3fa2f5ae0798824.log",
+      "sha256": "904745613e69c754d0b4d87f10379d2a5b8488b8547d271430fbe9cef40c9458",
+      "aggregate": "FAILED_WITH_SCOPED_OBSERVATIONS",
+      "observations": [
+        "actual-ghost-reset-received-in-imaps-with-single-dkim"
+      ]
+    },
+    "RB": {
+      "path": "evidence/command-fb3c6e2dd2cd4fcab6ae5d82d4fa4e5d.log",
+      "sha256": "29765c272af00aafdd4921395e75cbb39184205a09abf64ae3c4058f389d43b2",
+      "aggregate": "SUCCEEDED",
+      "observations": [
+        "latest-cold-runtime-upgrade",
+        "invalid-native-key-prevents-activation",
+        "failed-domain-candidate-keeps-previous-storage",
+        "real-cli-controlled-config-rollback",
+        "rollback-selects-previous-configuration",
+        "rollback-restores-protocol-access"
+      ]
+    },
+    "TLS": {
+      "path": "evidence/command-1f67470c00514484a1437a40d073d729.log",
+      "sha256": "ed8cce1e04ed59cd3a2d6e00d50f06b00b4c0a18c2408992088699991598d104",
+      "aggregate": "SUCCEEDED",
+      "observations": [
+        "latest-cold-runtime-upgrade",
+        "real-cli-tls-renewal-and-native-endpoint-probes",
+        "tls-secret-references-follow-renewal",
+        "code-maintenance-after-tls-renewal-preserves-live-tls"
+      ]
+    },
+    "BK": {
+      "path": "evidence/command-8b6a4a02d3574955a5f7ea18e15dc481.log",
+      "sha256": "a4c9af59b938182f854c17cf2de3f676a0fd0f5653ac920292385fded25b0c19",
+      "aggregate": "SUCCEEDED",
+      "observations": [
+        "latest-cold-runtime-upgrade",
+        "backup-seed-folders-attachment-flags-internaldate",
+        "native-dsync-selective-backup",
+        "restore-target-disabled-recovery",
+        "native-dsync-restore-recovery",
+        "restore-target-reactivated-recovery",
+        "restore-target-disabled-snapshot",
+        "native-dsync-restore-snapshot",
+        "restore-target-reactivated-snapshot",
+        "restored-folders-bytes-attachment-flags-dates-identical"
+      ]
+    },
+    "P": {
+      "path": "evidence/command-371bc4e7d8c842629dfb6a76039a5ea7.log",
+      "sha256": "391f9a98a73587e168025f1b12e7ab9b1783a64e0fe89a4bce9b79b9b6d79586",
+      "aggregate": "SUCCEEDED",
+      "observations": [
+        "capacity-synthetic-maildir-seed",
+        "native-dsync-6000-message-backup",
+        "backup-inventory-exceeds-previous-one-mib-buffer",
+        "final-existing-snapshot-restore",
+        "final-sealed-snapshot-restores-after-renewal-and-upgrade",
+        "final-recovery-account-reactivated",
+        "authenticated-submission-body-465",
+        "controlled-mx25-received-465",
+        "outgoing-single-dkim-465",
+        "native-outgoing-dkim-verification-465",
+        "submission-delivered-imaps-once-465",
+        "authenticated-submission-body-587",
+        "controlled-mx25-received-587",
+        "outgoing-single-dkim-587",
+        "native-outgoing-dkim-verification-587",
+        "submission-delivered-imaps-once-587",
+        "received-messages-persist-after-config-recreations-and-renewal",
+        "final-controlled-queue-drained"
+      ]
+    },
+    "S": {
+      "path": "evidence/command-78941321f42b4581be6c494a7d446f3d.log",
+      "sha256": "87d0a2eb55b207808eae9285002b46007818e7096f519972db35a4ffbdca34f0",
+      "aggregate": "SUCCEEDED",
+      "observations": [
+        "selected-rspamd-package-version",
+        "staged-ipv4-ipv6-firewall-native-syntax-check",
+        "receiving-proof-configurations-byte-identical-final-source",
+        "controlled-queue-drained",
+        "final-all-service-logs-exclude-all-fixture-credentials-and-private-keys",
+        "final-package-excludes-actual-fixture-credentials"
+      ]
+    },
+    "UPGRADE": {
+      "path": "evidence/command-2f92bdbf28cc4fe7acb3aeeba92f4764.log",
+      "sha256": "0c8af5ea9cc8e176f63753eb0b0de66c227d4f370e46cbb3fec6f82d1109f09c",
+      "aggregate": "SUCCEEDED",
+      "observations": [
+        "real-cli-cold-runtime-upgrade",
+        "upgrade-retains-durable-storage-identities",
+        "original-accepted-message-delivered-once-after-upgrade",
+        "baseline-valid-smtp-and-imap",
+        "parallel-invalid-credentials-refused",
+        "smtp465-correct-credential-temporarily-restricted",
+        "smtp587-shares-bounded-auth-restriction",
+        "imaps-correct-credential-temporarily-restricted",
+        "other-smtp-account-remains-usable",
+        "other-imap-account-remains-usable",
+        "smtp-restriction-expires",
+        "imaps-restriction-expires",
+        "cli-mailbox-create-and-quota",
+        "cli-alias-create",
+        "cli-alias-delete",
+        "cli-mailbox-disable",
+        "cli-mailbox-reactivate",
+        "cli-password-rotation",
+        "cli-mailbox-logical-delete"
+      ]
+    },
+    "BK_INTEGRITY": {
+      "path": "evidence/command-f8ac7fecf7f94d38b6d9930aa4328732.log",
+      "sha256": "d073d64dac4d2b0dc8d040c3bc6e36f44c118c9798beca06aeff9f844d2af271",
+      "aggregate": "SUCCEEDED",
+      "observations": [
+        "ordinary-imap-folder-with-lock-suffix",
+        "lock-suffix-folder-message-in-sealed-manifest",
+        "modified-message-in-lock-suffix-folder-refused",
+        "untampered-lock-suffix-folder-restores",
+        "restored-lock-suffix-folder-message-readable"
+      ]
+    }
+  },
+  "public_exposure": false,
+  "Internet_messages": false,
+  "production_changes": false
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=Fetch and verify encrypted Infra Layer production mail backup
+Wants=network-online.target
+After=network-online.target
+OnFailure=infra-mail-production-backup-alert.service
+
+[Service]
+Type=oneshot
+User=somanos
+Group=somanos
+UMask=0077
+ExecStart=/usr/bin/python3 /usr/local/lib/infra-mail-production/pull.py
+TimeoutStartSec=900

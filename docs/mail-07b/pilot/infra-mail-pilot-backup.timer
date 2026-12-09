@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily consistent pilot mailbox backup
+
+[Timer]
+OnCalendar=*-*-* 02:15:00 Europe/Paris
+Persistent=true
+Unit=infra-mail-pilot-backup.service
+
+[Install]
+WantedBy=timers.target

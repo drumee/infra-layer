@@ -1,0 +1,26 @@
+[Unit]
+Description=Drumee independent mail infra-mail-pilot
+Requires=docker.service
+After=docker.service local-fs.target
+RequiresMountsFor="/srv/infra-mail-pilot/service/durable/spool" "/srv/infra-mail-pilot/service/durable/mailboxes" "/srv/infra-mail-pilot/service/durable/registry" "/srv/infra-mail-pilot/service/durable/operator-state" "/srv/infra-mail-pilot/service/durable/policy-state" "/srv/infra-mail-pilot/service/durable/tls" "/srv/infra-mail-pilot-backups"
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=1000
+Group=1000
+SupplementaryGroups=docker
+ExecStartPre="/usr/bin/node" "/opt/infra-mail-pilot/debian/profiles/mail/operator.js" "preflight" "--config" "/srv/infra-mail-pilot/config.json" "--execute"
+ExecStart="/usr/bin/node" "/opt/infra-mail-pilot/debian/profiles/mail/operator.js" "start" "--config" "/srv/infra-mail-pilot/config.json" "--execute"
+ExecStop="/usr/bin/node" "/opt/infra-mail-pilot/debian/profiles/mail/operator.js" "stop" "--config" "/srv/infra-mail-pilot/config.json" "--execute"
+TimeoutStartSec=180
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target
+
+[Unit]
+Requires=infra-mail-pilot-firewall.service
+After=infra-mail-pilot-firewall.service
+BindsTo=infra-mail-pilot-firewall.service
+PartOf=infra-mail-pilot-firewall.service
