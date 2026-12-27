@@ -1,0 +1,159 @@
+{
+  "payload": {
+    "filesChecked": 58,
+    "mismatches": []
+  },
+  "debian": {
+    "filesChecked": 1027,
+    "mismatches": []
+  },
+  "observedAt": "2026-12-27T23:42:37.401584+00:00",
+  "units": {
+    "infra-mail-pilot-backup.service": {
+      "Result": "exit-code",
+      "ExecMainStatus": "1",
+      "Id": "infra-mail-pilot-backup.service",
+      "Requires": "sysinit.target system.slice",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target",
+      "After": "basic.target infra-mail-pilot.service infra-mail-pilot-backup.timer sysinit.target systemd-journald.socket system.slice",
+      "OnFailure": "infra-mail-production-backup-alert.service",
+      "ActiveState": "failed",
+      "SubState": "failed",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot-backup.service",
+      "DropInPaths": "/etc/systemd/system/infra-mail-pilot-backup.service.d/production.conf",
+      "UnitFileState": "static"
+    },
+    "infra-mail-pilot-backup.timer": {
+      "NextElapseUSecRealtime": "Mon 2026-12-28 01:15:00 UTC",
+      "LastTriggerUSec": "Sun 2026-12-27 01:15:16 UTC",
+      "Result": "success",
+      "Id": "infra-mail-pilot-backup.timer",
+      "Requires": "sysinit.target -.mount",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target infra-mail-pilot-backup.service timers.target",
+      "After": "time-sync.target time-set.target sysinit.target -.mount",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot-backup.timer",
+      "DropInPaths": "",
+      "UnitFileState": "enabled"
+    },
+    "infra-mail-pilot-monitor.service": {
+      "Result": "exit-code",
+      "ExecMainStatus": "1",
+      "Id": "infra-mail-pilot-monitor.service",
+      "Requires": "sysinit.target system.slice",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target",
+      "After": "system.slice basic.target systemd-journald.socket sysinit.target infra-mail-pilot.service infra-mail-pilot-monitor.timer",
+      "OnFailure": "",
+      "ActiveState": "failed",
+      "SubState": "failed",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot-monitor.service",
+      "DropInPaths": "",
+      "UnitFileState": "static"
+    },
+    "infra-mail-pilot-monitor.timer": {
+      "NextElapseUSecRealtime": "",
+      "LastTriggerUSec": "Sun 2026-12-27 23:42:33 UTC",
+      "Result": "success",
+      "Id": "infra-mail-pilot-monitor.timer",
+      "Requires": "sysinit.target",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target timers.target infra-mail-pilot-monitor.service",
+      "After": "sysinit.target",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot-monitor.timer",
+      "DropInPaths": "",
+      "UnitFileState": "enabled"
+    },
+    "infra-mail-pilot.service": {
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "Id": "infra-mail-pilot.service",
+      "Requires": "sysinit.target infra-mail-pilot-firewall.service system.slice -.mount docker.service",
+      "Wants": "",
+      "BindsTo": "infra-mail-pilot-firewall.service",
+      "PartOf": "infra-mail-pilot-firewall.service",
+      "Before": "infra-mail-pilot-monitor.service shutdown.target infra-mail-pilot-backup.service infra-mail-private-client.service multi-user.target",
+      "After": "local-fs.target sysinit.target docker.service systemd-journald.socket basic.target infra-mail-pilot-firewall.service system.slice -.mount",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot.service",
+      "DropInPaths": "",
+      "UnitFileState": "enabled"
+    },
+    "infra-mail-pilot-firewall.service": {
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "Id": "infra-mail-pilot-firewall.service",
+      "Requires": "docker.service oxymot-nft-guard.service system.slice sysinit.target",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "docker.service oxymot-nft-guard.service",
+      "Before": "infra-mail-oxymot-private.service infra-mail-pilot.service infra-mail-oxymot-private.socket multi-user.target shutdown.target",
+      "After": "docker.service oxymot-nft-guard.service systemd-journald.socket system.slice basic.target sysinit.target",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot-firewall.service",
+      "DropInPaths": "",
+      "UnitFileState": "enabled"
+    },
+    "infra-mail-production-backup-alert.service": {
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "Id": "infra-mail-production-backup-alert.service",
+      "Requires": "sysinit.target system.slice",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target",
+      "After": "sysinit.target system.slice systemd-journald.socket basic.target",
+      "OnFailure": "",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "FragmentPath": "/etc/systemd/system/infra-mail-production-backup-alert.service",
+      "DropInPaths": "",
+      "UnitFileState": "static"
+    }
+  },
+  "orderingEdges": [
+    [
+      "infra-mail-pilot-backup.timer",
+      "infra-mail-pilot-backup.service"
+    ],
+    [
+      "infra-mail-pilot-firewall.service",
+      "infra-mail-pilot.service"
+    ],
+    [
+      "infra-mail-pilot-monitor.timer",
+      "infra-mail-pilot-monitor.service"
+    ],
+    [
+      "infra-mail-pilot.service",
+      "infra-mail-pilot-backup.service"
+    ],
+    [
+      "infra-mail-pilot.service",
+      "infra-mail-pilot-monitor.service"
+    ]
+  ],
+  "orderingCycleDetected": false,
+  "staticHostname": "vps-c5f4cd75",
+  "transientHostname": "oxymot-fr"
+}

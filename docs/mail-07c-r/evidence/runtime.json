@@ -1,0 +1,97 @@
+{
+  "at": "2026-12-27T23:44:32.001114+00:00",
+  "containers": [
+    {
+      "name": "/infra-mail-pilot-postfix-1",
+      "id": "ac7a94e53a6862fff59fd24308c5159087d468d6331540a084aeb38d24ec8170",
+      "image": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+      "imageId": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+      "startedAt": "2026-12-08T09:20:46.083657872Z",
+      "running": true,
+      "paused": false,
+      "oomKilled": false,
+      "health": "healthy",
+      "restartCount": 0
+    },
+    {
+      "name": "/infra-mail-pilot-dovecot-1",
+      "id": "9f7b0d65e68aea2757ee96593b76c9dca5b60f8683cdea5a779b251ec9c80182",
+      "image": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+      "imageId": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+      "startedAt": "2026-12-08T09:20:46.509392629Z",
+      "running": true,
+      "paused": false,
+      "oomKilled": false,
+      "health": null,
+      "restartCount": 0
+    },
+    {
+      "name": "/infra-mail-pilot-opendkim-1",
+      "id": "02faa15663f7513ad97dafedd1c42c660218c3aa9d087499b27227d9980e3bd5",
+      "image": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+      "imageId": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+      "startedAt": "2026-12-08T09:20:46.706229978Z",
+      "running": true,
+      "paused": false,
+      "oomKilled": false,
+      "health": null,
+      "restartCount": 0
+    },
+    {
+      "name": "/infra-mail-pilot-policy-1",
+      "id": "2a4ad9f2fd53d716a81e11a1697c3220553cbd41329fc018e8e66e0b5de3f69b",
+      "image": "sha256:290d34cd5ff096381fc83f3995cd9e0df7731a284c2198e0181790806b898b36",
+      "imageId": "sha256:290d34cd5ff096381fc83f3995cd9e0df7731a284c2198e0181790806b898b36",
+      "startedAt": "2026-12-08T09:20:45.789653596Z",
+      "running": true,
+      "paused": false,
+      "oomKilled": false,
+      "health": null,
+      "restartCount": 0
+    },
+    {
+      "name": "/infra-mail-pilot-rspamd-1",
+      "id": "8addbeb60ff935a04022a2936d6d5bf00c0fdd0c9c9380dd60d8b39da54f0bdf",
+      "image": "sha256:6e42aca6db6336a43b3241925d7e9e680ffd8e76cefa3f6ebbf4c3ba3007411c",
+      "imageId": "sha256:6e42aca6db6336a43b3241925d7e9e680ffd8e76cefa3f6ebbf4c3ba3007411c",
+      "startedAt": "2026-12-08T09:20:46.305485049Z",
+      "running": true,
+      "paused": false,
+      "oomKilled": false,
+      "health": "healthy",
+      "restartCount": 0
+    },
+    {
+      "name": "/infra-mail-pilot-filter-cache-1",
+      "id": "f5e539cc1a48442f7ab0d630788c7a6658e9f18ba4c9cdcc60b27a82c998dedd",
+      "image": "sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf",
+      "imageId": "sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf",
+      "startedAt": "2026-12-08T09:20:45.935829996Z",
+      "running": true,
+      "paused": false,
+      "oomKilled": false,
+      "health": "healthy",
+      "restartCount": 0
+    }
+  ],
+  "queueCount": 0,
+  "dataRootIdentity": {
+    "/srv/infra-mail-pilot/service/durable/spool": {
+      "dev": 2049,
+      "ino": 1058175,
+      "mode": "0o755"
+    },
+    "/srv/infra-mail-pilot/service/durable/mailboxes": {
+      "dev": 2049,
+      "ino": 1058176,
+      "mode": "0o755"
+    }
+  },
+  "units": {
+    "infra-mail-pilot.service": "active",
+    "infra-mail-pilot-firewall.service": "active",
+    "infra-mail-pilot-backup.timer": "active",
+    "infra-mail-pilot-monitor.timer": "active",
+    "nginx.service": "active"
+  }
+}
