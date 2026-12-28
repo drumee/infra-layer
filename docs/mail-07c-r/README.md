@@ -1,6 +1,6 @@
 # MAIL-07C-R — Diagnosis and approval dossier
 
-Current production phase: [R5A preparation and R6 status](MAIL-07C-R-Production-Qualification.md), with [the exact independent administrative reception request](MAIL-07C-R5A-Administrative-Reception.md). Preparation is complete; no migration grant has been issued or applied. Production reception is blocked at that mandatory gate. The accepted isolated candidate and its hashes are unchanged.
+Current production phase: [R5B applied and R6 reception](MAIL-07C-R-Production-Qualification.md). Independent approval was received and consumed by the accepted capsule. Native backup, off-host integrity and actual isolated restoration of the new production export pass; scheduled monitoring recovered. R6 closure remains blocked pending real scheduled backup/off-host-copy evidence. The production capsule remains unchanged.
 
 Status: **`MAIL_07C_R_HOST_IDENTITY_MIGRATION_QUALIFIED`** in isolation. The owner accepted the revised R4 design and authorized isolated engineering/qualification only. The exact candidate, results and production/rollback procedure are now ready for reception. **No production installation or new production authorization.**
 

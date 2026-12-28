@@ -1,6 +1,6 @@
 # MAIL-07C-R5A — Independent administrative reception
 
-**Preparation is complete. This document is a review request, not an authorization. No grant, successor receipt, active migration or wrapper installation has been emitted/applied.** The author's permission to prepare the accepted candidate does not replace the independently issued, exact-plan authorization required by the qualified contract.
+**Historical R5A review request; independently approved and executed during R5B on 28 December 2026.** The owner confirmed the actual descriptor path and SHA-256 `eab86be698af3e25a960eda441f67d676136860f92d0d582810824d85d574f87`. The assistant did not issue that grant. It was validated and consumed by the exact qualified capsule. See [current production reception](MAIL-07C-R-Production-Qualification.md); the request below is retained for traceability and must not be used to mint or reuse an approval.
 
 ## Exact production plan
 

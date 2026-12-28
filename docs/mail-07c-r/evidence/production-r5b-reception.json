@@ -1,0 +1,119 @@
+{
+  "scope": "actual production R5B and partial R6",
+  "host": "oxymot-fr",
+  "at": "2026-12-28T14:14:17.339571+00:00",
+  "qualified_apply": {
+    "ok": true,
+    "contract": "drumee.host-identity/1",
+    "operation_id": "1f936944-59bf-45c1-b54d-d1a54dd22c1a",
+    "phase": "completed",
+    "from": "vps-c5f4cd75",
+    "to": "oxymot-fr",
+    "servicesRestarted": false
+  },
+  "checks": {
+    "effective_cloud_preserves_hostname": true,
+    "existing_containers_unchanged": true,
+    "no_existing_container_lifecycle_events": true,
+    "only_known_preflight_helper_image": true,
+    "original_authorization_preserved": true,
+    "preflight_helpers_removed": true,
+    "registry_unchanged": true,
+    "six_mail_roles_healthy": true,
+    "source_debian": true,
+    "source_sdk": true,
+    "static_effective_hostname": true,
+    "storage_identity_mailboxes": true,
+    "storage_identity_spool": true,
+    "unchanged_native_preflight_accepts": true,
+    "wrapper_backup": true,
+    "wrapper_monitor": true
+  },
+  "all_existing_secret_sources_unchanged": true,
+  "sources": {
+    "debian": 1027,
+    "sdk": 58
+  },
+  "queue_count": 0,
+  "production_reboot_observed": false,
+  "historical_exports_verified": 10,
+  "preserved_file_count": 11,
+  "wrapper_attributes_preserved": true,
+  "new_export": {
+    "at": "2026-12-28T14:13:22.192023+00:00",
+    "bytes": 24530163,
+    "contract": "drumee.mail-production-export/1",
+    "file": "20261228T141253Z-549df09d54b749f58bc47878c7ae3a66.gpg",
+    "mailboxes": 10,
+    "sha256": "602c94b5c23c04ebeb073c46160204ebfca21ffced5300c1c11c3d05796eb51f"
+  },
+  "migration_recovery": {
+    "bytes": 145136,
+    "contains_mailbox_data": false,
+    "file": "migration-recovery.gpg",
+    "recipient_existing": true,
+    "sha256": "b1ba29229dbca05d96e0cb464d81ea003de6a51221802ecb18e51922bbacba03",
+    "state_included": true
+  },
+  "timer_observations": [
+    {
+      "at": "2026-12-28T14:19:37.816688+00:00",
+      "host": "oxymot-fr",
+      "read_only": true,
+      "jobs": {
+        "infra-mail-pilot-backup": {
+          "scheduled_success_after_migration": false,
+          "timer": {
+            "LastTriggerUSec": "Mon 2026-12-28 01:15:12 UTC",
+            "Result": "success",
+            "OnFailure": "",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "LastTriggerUSec_raw": 1798420512205672,
+            "LastTriggerUSecMonotonic_raw": 1783525665378
+          },
+          "service": {
+            "Result": "success",
+            "ExecMainStartTimestamp": "Mon 2026-12-28 14:12:53 UTC",
+            "ExecMainExitTimestamp": "Mon 2026-12-28 14:13:23 UTC",
+            "ExecMainStatus": "0",
+            "OnFailure": "infra-mail-production-backup-alert.service",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "ExecMainStartTimestamp_raw": 1798467173148365,
+            "ExecMainStartTimestampMonotonic_raw": 1830186608069
+          }
+        },
+        "infra-mail-pilot-monitor": {
+          "scheduled_success_after_migration": true,
+          "timer": {
+            "LastTriggerUSec": "Mon 2026-12-28 14:18:56 UTC",
+            "Result": "success",
+            "OnFailure": "",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "LastTriggerUSec_raw": 1798467536028962,
+            "LastTriggerUSecMonotonic_raw": 1830549488666
+          },
+          "service": {
+            "Result": "success",
+            "ExecMainStartTimestamp": "Mon 2026-12-28 14:18:56 UTC",
+            "ExecMainExitTimestamp": "Mon 2026-12-28 14:18:56 UTC",
+            "ExecMainStatus": "0",
+            "OnFailure": "",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "ExecMainStartTimestamp_raw": 1798467536030997,
+            "ExecMainStartTimestampMonotonic_raw": 1830549490701
+          }
+        }
+      },
+      "all_scheduled_success": false
+    }
+  ],
+  "final_r6_closed": false,
+  "pending_controls": [
+    "T11 actual scheduled backup",
+    "T20 actual scheduled offhost copy"
+  ]
+}

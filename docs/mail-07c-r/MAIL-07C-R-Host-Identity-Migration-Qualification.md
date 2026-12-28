@@ -1,5 +1,7 @@
 # MAIL-07C-R — Host identity migration candidate reception
 
+Historical isolated reception. The owner subsequently approved production preparation and the independently approved plan was applied; see [current production reception](MAIL-07C-R-Production-Qualification.md). The results below retain their original isolated scope.
+
 **Verdict: `MAIL_07C_R_HOST_IDENTITY_MIGRATION_QUALIFIED`.** Qualification is limited to the isolated candidate. Nothing was installed or changed on production during this phase. A new explicit production authorization is required; this is not a production R6 PASS.
 
 ## Exact deliverable and state distinctions
