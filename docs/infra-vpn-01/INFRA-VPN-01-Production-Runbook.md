@@ -1,5 +1,7 @@
 # INFRA-VPN-01 — Production runbook and mandatory gate
 
+The owner has accepted the exact candidate and conditionally authorized this runbook. See [the current production report](INFRA-VPN-01-Production-Qualification.md): candidate reception is complete; the real scheduled MAIL backup/copy gate is still pending.
+
 **STOP before any production change.** Obtain explicit reception of the exact candidate commit/delivery hashes and per-host public profiles and the documented local key-generation/exchange workflow. Confirm successful closure/review of the MAIL-07C-R scheduled backup/monitor/off-host-copy observation, not merely an enabled timer or manual success. The pending 29 December 2026 collectors are at 02:10/02:12 UTC. This VPN lot does not close or modify MAIL qualification.
 
 ## Preconditions and rescue

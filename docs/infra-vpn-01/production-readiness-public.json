@@ -1,0 +1,224 @@
+{
+  "verdict": "INFRA_VPN_01_BLOCKED",
+  "reason": "real post-migration scheduled backup is not yet proven; no production action is permitted",
+  "accepted_candidate": {
+    "source": "2fe594a041756129aeb50baee223335c5df35d61",
+    "qualification": "f0bed93",
+    "branch": "feat/infra-vpn-01",
+    "archive_sha256": "4bd6859e50f630897f7b49448a65f72e894c234d65c1722c1ba1666e8277bc15",
+    "runtime_sha256": "749179f6f6c3e43efddf5aa03b969696d43b42a9f889113958511bc2c97b0034"
+  },
+  "conditional_authorization_received": true,
+  "additional_candidate_approval_required": false,
+  "production_changes": false,
+  "keys_generated": false,
+  "deployed": false,
+  "host_preparation": [
+    {
+      "host": "oxymot-fr",
+      "at": "2026-12-28T20:39:08.605604+00:00",
+      "public_ipv4": "15.235.100.230",
+      "preconditions": {
+        "public_ipv4_matches": true,
+        "peer_public_route_matches": true,
+        "no_private_route_conflict": true,
+        "no_tunnel_interface": true,
+        "no_owned_table_collision": true,
+        "no_anchor_collision": true,
+        "ports_available": true,
+        "new_paths_absent": true
+      },
+      "accepted_baseline_preserved": {
+        "hostname": true,
+        "network_files": true,
+        "containers": true,
+        "docker_networks": true,
+        "default4": true,
+        "default6": true,
+        "rules4": true,
+        "rules6": true,
+        "forwarding": true,
+        "firewall_policy": true,
+        "nss": true,
+        "resolver": true
+      },
+      "apt_simulation_only": true,
+      "apt_single_exact_package": true,
+      "container_count": 12,
+      "private_audit_sha256": "eda78dba2f9151c7dfc9adcdec94b1e198904d9e9d2b489b41b1be8b33848027"
+    },
+    {
+      "host": "somanos-com",
+      "at": "2026-12-28T20:39:07.794897+00:00",
+      "public_ipv4": "159.173.81.93",
+      "preconditions": {
+        "public_ipv4_matches": true,
+        "peer_public_route_matches": true,
+        "no_private_route_conflict": true,
+        "no_tunnel_interface": true,
+        "no_owned_table_collision": true,
+        "no_anchor_collision": true,
+        "ports_available": true,
+        "new_paths_absent": true
+      },
+      "accepted_baseline_preserved": {
+        "hostname": true,
+        "network_files": true,
+        "containers": true,
+        "docker_networks": true,
+        "default4": true,
+        "default6": true,
+        "rules4": true,
+        "rules6": true,
+        "forwarding": true,
+        "firewall_policy": true,
+        "nss": true,
+        "resolver": true
+      },
+      "apt_simulation_only": true,
+      "apt_single_exact_package": true,
+      "container_count": 2,
+      "private_audit_sha256": "7fc5823985865f586185d82021f0351810b01d58948aced64d19d2b9a6ad89e7"
+    }
+  ],
+  "rescue": {
+    "kvm_both_available": true,
+    "provider_firewall_inactive": true,
+    "source": "owner confirmation during candidate reception; no provider-console login performed"
+  },
+  "accepted_archive_reverified": true,
+  "mail_gate": {
+    "real_scheduled_backup": false,
+    "export_conforms_to_recorded_run": true,
+    "real_scheduled_copy": true,
+    "source_and_offhost_ciphertext_match": true,
+    "monitor_nominal": true,
+    "smtp_imaps_available": true,
+    "new_scheduled_payload_inner_integrity": "PENDING: validate the new scheduled export, not the earlier manually generated one",
+    "pass": false
+  },
+  "mail_source_export": {
+    "contract": "drumee.mail-production-export/1",
+    "file": "20261228T141253Z-549df09d54b749f58bc47878c7ae3a66.gpg",
+    "sha256": "602c94b5c23c04ebeb073c46160204ebfca21ffced5300c1c11c3d05796eb51f",
+    "bytes": 24530163,
+    "mailboxes": 10,
+    "at": "2026-12-28T14:13:22.192023+00:00"
+  },
+  "mail_backup_timer": {
+    "NextElapseUSecRealtime": "Tue 2026-12-29 01:15:00 UTC",
+    "LastTriggerUSec": "Mon 2026-12-28 01:15:12 UTC",
+    "Result": "success",
+    "Id": "infra-mail-pilot-backup.timer",
+    "TriggeredBy": "",
+    "ActiveState": "active",
+    "UnitFileState": "enabled",
+    "InvocationID": "4db5a8dcbc714b00825fc591266353b8",
+    "LastTriggerUSec_raw": 1798420512205672
+  },
+  "mail_backup_service": {
+    "Result": "success",
+    "ExecMainStartTimestamp": "Mon 2026-12-28 14:12:53 UTC",
+    "ExecMainExitTimestamp": "Mon 2026-12-28 14:13:23 UTC",
+    "ExecMainStatus": "0",
+    "Id": "infra-mail-pilot-backup.service",
+    "TriggeredBy": "infra-mail-pilot-backup.timer",
+    "ActiveState": "inactive",
+    "UnitFileState": "static",
+    "InvocationID": "dc47008496e941a8a2f1abca72344507",
+    "ExecMainStartTimestamp_raw": 1798467173148365,
+    "ExecMainExitTimestamp_raw": 1798467203063593
+  },
+  "mail_offhost": {
+    "pull": {
+      "timer": {
+        "NextElapseUSecRealtime": "Mon 2026-12-28 22:00:15 CET",
+        "LastTriggerUSec": "Mon 2026-12-28 21:01:09 CET",
+        "Result": "success",
+        "Id": "infra-mail-production-pull.timer",
+        "TriggeredBy": "",
+        "ActiveState": "active",
+        "UnitFileState": "enabled",
+        "InvocationID": "b58fe3e406ad411ba97e1c106064db7b",
+        "LastTriggerUSec_raw": 1798488069931041
+      },
+      "service": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Mon 2026-12-28 21:01:09 CET",
+        "ExecMainExitTimestamp": "Mon 2026-12-28 21:01:57 CET",
+        "ExecMainStatus": "0",
+        "Id": "infra-mail-production-pull.service",
+        "TriggeredBy": "infra-mail-production-pull.timer",
+        "ActiveState": "inactive",
+        "UnitFileState": "static",
+        "InvocationID": "fc203ab091fc46b0908eb53dac77c73b",
+        "ExecMainStartTimestamp_raw": 1798488069933880,
+        "ExecMainExitTimestamp_raw": 1798488117414529
+      },
+      "scheduled_success_after_migration": true
+    },
+    "offhost_export": {
+      "contract": "drumee.mail-production-export/1",
+      "file": "20261228T141253Z-549df09d54b749f58bc47878c7ae3a66.gpg",
+      "sha256": "602c94b5c23c04ebeb073c46160204ebfca21ffced5300c1c11c3d05796eb51f",
+      "bytes": 24530163,
+      "mailboxes": 10,
+      "at": "2026-12-28T14:13:22.192023+00:00",
+      "copied_at": "2026-12-28T20:01:57.404672+00:00",
+      "integrity_verified": true
+    },
+    "offhost_hash_verified": true,
+    "copy_matches_scheduled_service_window": true,
+    "inner_payload_integrity": "must verify the new scheduled export after source/copy correlation; ciphertext hashing alone is insufficient"
+  },
+  "mail_monitor_report": {
+    "at": "2026-12-28T20:39:58.157555+00:00",
+    "critical": [],
+    "warnings": [],
+    "pilot_only_stop": false
+  },
+  "public_observation": {
+    "at": "2026-12-28T20:40:34.366870+00:00",
+    "sites": {
+      "https://oxymot.fr/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/"
+      },
+      "https://oxymot.fr/blog/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/blog/"
+      },
+      "https://somanos.com/": {
+        "status": 200,
+        "final_url": "https://somanos.com/"
+      },
+      "https://somanos.com/blog/": {
+        "status": 200,
+        "final_url": "https://somanos.com/blog/"
+      }
+    },
+    "smtp": {
+      "ehlo": 250,
+      "ehlo_name": "mail.oxymot.fr",
+      "starttls": 220,
+      "ehlo_after_tls": 250,
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "imaps": {
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "unauthenticated_noop": "OK",
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "ptr": "mail.oxymot.fr",
+    "messages_sent": 0,
+    "smtp_auth_attempts": 0
+  },
+  "next_collections_utc": {
+    "scheduled_backup": "2026-12-29 01:15 UTC",
+    "mail_observer": "2026-12-29 02:10 UTC",
+    "offhost_observer": "2026-12-29 02:12 UTC"
+  }
+}

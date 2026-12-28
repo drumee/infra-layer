@@ -1,6 +1,6 @@
 # INFRA-VPN-01
 
-**Isolated candidate qualified; production deployment awaits explicit reception and the MAIL-07C-R observation gate.**
+**Candidate accepted and conditionally authorized. Production is blocked only at the unfulfilled MAIL-07C-R gate; no VPN is installed.** See [current production qualification status](INFRA-VPN-01-Production-Qualification.md).
 
 - [Audit](INFRA-VPN-01-Audit.md)
 - [Architecture and addressing](INFRA-VPN-01-Architecture.md)
