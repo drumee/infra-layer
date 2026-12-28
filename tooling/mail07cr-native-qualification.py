@@ -101,6 +101,26 @@ elif sys.argv[1]=='drain-queue':
   if not rows.strip():break
   time.sleep(.5)
  check('preserved-controlled-queue-drains-after-independent-receiver-recovery',not rows.strip());tag=E.decode(E.file_bytes(R/'work/queue-fixture.json'))['tag'].encode();copies=sum(tag in f.read_bytes() for f in (BASE/'witness').glob('message-*.eml'));check('accepted-controlled-message-delivered-exactly-once',copies==1)
+elif sys.argv[1]=='cli-negatives':
+ import shlex
+ p=state();m=E.Migration(p);original=m._journal();f=pathlib.Path(E.decode(E.file_bytes(R/'work/active-grant.json'))['file']);h=E.digest(f.read_bytes());args=['/usr/bin/python3','-I','-B',str(CAP/'cli.py'),'apply','--plan',str(R/'work/active-plan.json'),'--approval-file',str(f),'--approval-sha256',h]
+ # A mount/UTS namespace supplies an unauthorized machine-id to the real binding
+ # reader. No machine-id, hostname, mount or service in the parent VM is changed.
+ foreign=R/'work/foreign-machine-id';E.atomic(foreign,('f'*32+'\n').encode(),mode=0o400);binding=E.System().binding(p['inputs']['root']);command='/usr/bin/mount --bind '+shlex.quote(str(foreign))+' /etc/machine-id && '+shlex.join(args)
+ z=run(['/usr/bin/unshare','--mount','--uts','--propagation','private','/bin/sh','-c',command],ok=False);check('real-binding-reader-rejects-foreign-machine-with-same-name',z.returncode!=0 and json.loads(z.stdout)['code']=='HOST_IDENTITY_MACHINE_MISMATCH');check('namespace-negative-left-parent-machine-unchanged',binding==E.System().binding(p['inputs']['root']))
+ z=run(args,ok=False);check('actual-cli-refuses-consumed-apply',z.returncode!=0 and json.loads(z.stdout)['code']=='HOST_IDENTITY_APPROVAL_CONSUMED')
+ bad=R/'work/tampered-grant.json';E.atomic(bad,f.read_bytes()+b' ',mode=0o400);badargs=args.copy();badargs[badargs.index('--approval-file')+1]=str(bad);z=run(badargs,ok=False);check('actual-cli-refuses-altered-descriptor',z.returncode!=0 and json.loads(z.stdout)['code']=='HOST_IDENTITY_AUTHORITY_TAMPERED');check('negative-tests-left-operation-journal-unchanged',m._journal()==original)
+elif sys.argv[1]=='events-proof':
+ before=snapshot();start=datetime.datetime.now(datetime.timezone.utc).isoformat();p=E.plan(profile(),'mail-alternate-qualification',str(uuid.uuid4()));f=grant(p);invoke(p,'apply',f);preflight();m=E.Migration(p);rollback_grant=grant(p,'rollback',m._journal());invoke(p,'rollback',rollback_grant);end=datetime.datetime.now(datetime.timezone.utc).isoformat();check('second-independent-name-migration-and-rollback',snapshot()==before)
+ project=json.loads((BASE/'professional-state.json').read_text())['project'];z=run(['docker','events','--since',start,'--until',end,'--filter','type=container','--filter','label=com.docker.compose.project='+project,'--format','{{json .}}']);E.atomic(R/'evidence/docker-identity-window.jsonl',z.stdout);rows=[json.loads(line) for line in z.stdout.splitlines()];forbidden={'create','start','restart','die','destroy','kill','update','pause','unpause'};actions=[v.get('Action') or v.get('status') for v in rows];check('actual-docker-events-no-provider-lifecycle-action',not forbidden.intersection(actions),{'events':len(rows),'actions':sorted(set(actions))})
+elif sys.argv[1]=='fixture-renew-and-rearm':
+ # The legacy fixture generated a two-day leaf. Preserve its renewal alert, then
+ # renew only this synthetic leaf through the unchanged native TLS maintenance API.
+ E.atomic(R/'evidence/monitor-pre-renewal.log',run(['journalctl','-u','infra-mail-pilot-monitor.service','--no-pager','-o','cat']).stdout)
+ leaf=BASE/'keys/fixture-renewed.pem';lab(['openssl','x509','-req','-in',BASE/'keys/mail.csr','-CA',BASE/'keys/ca.pem','-CAkey',BASE/'keys/ca.key','-set_serial','2026122801','-days','60','-extfile',BASE/'keys/mail.ext','-out',leaf]);leaf.chmod(0o600)
+ before=snapshot();rev=json.loads((BASE/'service/durable/operator-state/prepared.json').read_text())['revision'];z=ctl(['mail','tls','rotate','mail.oxymot.fr','--certificate-file',str(leaf),'--key-file',str(BASE/'keys/key.pem'),'--ca-file',str(BASE/'keys/ca.pem'),'--if-revision',rev,'--request-id',str(uuid.uuid4()),'--execute']);check('legacy-tls-maintenance-consumes-successor-authorization',json.loads(z.stdout)['data']['changed'])
+ after=snapshot();check('separate-fixture-tls-renewal-keeps-containers',before['containers']==after['containers'])
+ E.record(R/'work/timer-expected.json',{'armed_monotonic_us':int(time.monotonic()*1000000)});run(['systemctl','restart','infra-mail-pilot-backup.timer','infra-mail-pilot-monitor.timer']);check('independent-lab-timers-rearmed-with-fresh-observation-gate',True)
 elif sys.argv[1]=='boot-unit':
  prepared=json.loads((BASE/'service/durable/operator-state/prepared.json').read_text());project=prepared['project']
  text='[Unit]\nAfter=docker.service\nRequires=docker.service\n[Service]\nType=oneshot\nUser=lab\nSupplementaryGroups=docker\nRemainAfterExit=yes\nExecStart=/usr/bin/docker compose -p '+project+' -f '+prepared['compose_file']+' up -d --no-recreate --pull never\n[Install]\nWantedBy=multi-user.target\n'

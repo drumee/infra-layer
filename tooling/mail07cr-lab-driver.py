@@ -26,7 +26,7 @@ def mirror(tag):
  assert identity()==before
  receipt={**before,'file':p.name,'sha256':h,'bytes':p.stat().st_size,'host_verified':True}
  (r/'evidence'/('mirror-'+tag+'.json')).write_text(json.dumps(receipt,indent=2));return receipt
-p=argparse.ArgumentParser();p.add_argument('action',choices=['setup','qualification','post-reboot','rollback','reapply','mirror','reboot','restore-test','ops-setup','boot-unit','qualification-crash','resume-after-reboot','verify-rollback-reboot','seed-queue','drain-queue','timers','sealed-restore']);p.add_argument('--tag');a=p.parse_args();identity()
+p=argparse.ArgumentParser();p.add_argument('action',choices=['setup','qualification','post-reboot','rollback','reapply','mirror','reboot','restore-test','ops-setup','boot-unit','qualification-crash','resume-after-reboot','verify-rollback-reboot','seed-queue','drain-queue','timers','sealed-restore','cli-negatives','events-proof','fixture-renew-and-rearm']);p.add_argument('--tag');a=p.parse_args();identity()
 if a.action in ['mirror','reboot']:
  assert a.tag and a.tag.replace('-','').isalnum();receipt=mirror(a.tag)
  if a.action=='reboot':

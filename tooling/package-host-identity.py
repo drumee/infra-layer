@@ -9,7 +9,7 @@ def build(source,revision,out):
  if not re.fullmatch('[a-f0-9]{40}',revision):raise ValueError('FULL_GIT_REVISION_REQUIRED')
  root=pathlib.Path(source).resolve();runtime=root/'capabilities/host-identity'
  if {p.name for p in runtime.iterdir()}!=FILES:raise ValueError('RUNTIME_INVENTORY_MISMATCH')
- inputs={**{'runtime/'+n:runtime/n for n in FILES},'LICENSE':root/'LICENSE','backup-patch/backup-native-error.diff':root/'docs/mail-07c-r/proposals/backup-native-error.diff','backup-patch/mail07cr-patch-backup.py':root/'tooling/mail07cr-patch-backup.py'}
+ inputs={**{'runtime/'+n:runtime/n for n in FILES},'LICENSE':root/'LICENSE','docs/mail-07c-r/proposals/backup-native-error.diff':root/'docs/mail-07c-r/proposals/backup-native-error.diff','backup-patch/mail07cr-patch-backup.py':root/'tooling/mail07cr-patch-backup.py'}
  for p in inputs.values():
   if p.is_symlink() or not p.is_file() or p.stat().st_nlink!=1:raise ValueError('PACKAGE_SOURCE_UNSAFE')
  payload={n:p.read_bytes() for n,p in inputs.items()};capsule=sha(canonical({n:sha(payload['runtime/'+n]) for n in sorted(FILES)}))

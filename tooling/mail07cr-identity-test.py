@@ -63,6 +63,8 @@ class Transactions(unittest.TestCase):
   old=f.p['inputs']['receipt'];j=f.m._journal();new=E.decode(base64.b64decode(j['new']['successor']['bytes']))
   self.assertEqual({k:v for k,v in old.items() if k not in ['approval_id','target_hostname']},{k:v for k,v in new.items() if k not in ['approval_id','target_hostname']})
   a,fd,h=f.grant('rollback');self.assertEqual(f.m.rollback(fd,h)['phase'],'rolled-back');f.original();f.m.reconcile(fd,h)
+ def test_authorization_rollback_keeps_initial_already_renamed_host(self):
+  f=Fixture();f.system.set_hostname('mail-new-qualification');f.p=E.plan(f.profile,'mail-new-qualification',str(uuid.uuid4()),f.system);f.m=E.Migration(f.p,f.system);f.a,f.fd,f.h=f.grant();f.applied();a,fd,h=f.grant('rollback');f.m.rollback(fd,h);f.original();self.refusal('MAIL_PROFESSIONAL_HOST_MISMATCH',lambda:f.system.preflight(f.profile,'unused'))
  def test_binding_divergence_each_anchor(self):
   for field in ['machine_id','docker_version','root_dev','root_ino','filesystem_uuid','provider_id','dmi_uuid']:
    with self.subTest(field=field):

@@ -16,14 +16,18 @@ def run(a,ok=True,**kw):
 def lab(a,**kw):return run(['/usr/bin/setpriv','--reuid=1000','--regid=1000','--init-groups',*a],**kw)
 def ctl(*args):return json.loads(lab(['node',P/'operator.js',*args,'--config',BASE/'config.json','--json']).stdout)
 def unit(name):
- x=run(['systemctl','show',name,'--property=Result,ExecMainStatus,ExecMainStartTimestamp,LastTriggerUSec,ActiveState']).stdout.decode().splitlines();return dict(line.split('=',1) for line in x)
+ x=run(['systemctl','show',name,'--property=Result,ExecMainStatus,ExecMainStartTimestamp,LastTriggerUSec,ActiveState']).stdout.decode().splitlines();result=dict(line.split('=',1) for line in x)
+ # Read raw uint64 values through D-Bus; systemctl renders monotonic times as
+ # human durations, which must not be interpreted as integer microseconds.
+ field='LastTriggerUSecMonotonic' if name.endswith('.timer') else 'ExecMainStartTimestampMonotonic';interface='Timer' if name.endswith('.timer') else 'Service';path='/org/freedesktop/systemd1/unit/'+name.replace('-','_2d').replace('.','_2e');value=run(['busctl','get-property','org.freedesktop.systemd1',path,'org.freedesktop.systemd1.'+interface,field]).stdout.decode().split();assert len(value)==2 and value[0]=='t';result[field]=int(value[1]);return result
 if sys.argv[1]=='timers':
+ expected=E.decode(E.file_bytes(R/'work/timer-expected.json'))['armed_monotonic_us']
  for name in ['backup','monitor']:
   for _ in range(90):
    t=unit('infra-mail-pilot-'+name+'.timer');s=unit('infra-mail-pilot-'+name+'.service')
-   if t.get('LastTriggerUSec') and s.get('ExecMainStartTimestamp') and s.get('ActiveState')!='activating':break
+   if int(t.get('LastTriggerUSecMonotonic','0'))>=expected and int(s.get('ExecMainStartTimestampMonotonic','0'))>=int(t.get('LastTriggerUSecMonotonic','0')) and s.get('ActiveState')!='activating':break
    time.sleep(1)
-  check('actual-'+name+'-timer-trigger-and-success',bool(t.get('LastTriggerUSec')) and s.get('Result')=='success' and s.get('ExecMainStatus')=='0',{'timer':t,'service':s})
+  check('actual-'+name+'-timer-trigger-and-success',int(t.get('LastTriggerUSecMonotonic','0'))>=expected and int(s.get('ExecMainStartTimestampMonotonic','0'))>=int(t.get('LastTriggerUSecMonotonic','0')) and s.get('Result')=='success' and s.get('ExecMainStatus')=='0',{'timer':t,'service':s})
   E.atomic(R/'evidence'/('scheduled-'+name+'.log'),run(['journalctl','-u','infra-mail-pilot-'+name+'.service','--no-pager','-o','cat']).stdout)
  # Deliberate isolated drift must propagate the actual guard code, and be recoverable.
  before=E.System().hostname();assert before=='mail-renamed-qualification'
