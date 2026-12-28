@@ -16,3 +16,22 @@ The controlling rule is the owner's explicit instruction: a dependency is a cons
 | LC-10 SMTP outage does not block an independent app operation | Proposed repair introduces no application dependency or shared lifecycle call | Positive application-only transition remains a proposed witness in OX-05A, not a qualified global correction |
 
 A future Ghost attachment must remain an SMTP client relationship with its own identity and From grants. Ghost must not trigger SMTP backup, restore, restart or image replacement; SMTP maintenance must not require Ghost. This lot creates no Ghost account, Somanos key or inter-VPS network.
+
+## Isolated implementation qualification
+
+The delivered [candidate reception](MAIL-07C-R-Host-Identity-Migration-Qualification.md) adds evidence to this task-based mapping without claiming global platform correction:
+
+| Task invariant | Candidate result |
+|---|---|
+| LC-01 | Independent one-shot coordinator and provider-owned state; no application lifecycle entrypoint |
+| LC-02 | Migration invokes no monitoring/application lifecycle action; normal and alerting provider supervision tested separately |
+| LC-03 | Native encrypted backup and selective restoration succeed with no consumer application installed |
+| LC-04 | No consumer-triggered provider backup API is introduced; production Ghost credentials/network remain absent |
+| LC-05 | Existing graph unchanged; no recursive operation or new systemd application/provider edge |
+| LC-06 | Competing-process/native-lock refusals and 40 systematic interruption boundaries pass; same-operation recovery is bounded |
+| LC-07 | Full metadata/system rollback causes no provider recreation/restart/data restore; Docker event window confirms this |
+| LC-08 | Recovery snapshot contains the operation's own metadata/system settings; no global VERIFIED_BACKUP_REQUIRED invocation |
+| LC-09 | No Oxy-form/Ghost readiness requirement; real provider maintenance succeeds independently |
+| LC-10 | No application operation or new support lifecycle dependency is introduced; wider platform positive transitions remain out of scope |
+
+Provider backup/restore/TLS maintenance/timer tests are separate from the migration transaction. No generic Ox-OS migration, unestablished source redistribution, DNS/MX/PTR change or production modification is included.

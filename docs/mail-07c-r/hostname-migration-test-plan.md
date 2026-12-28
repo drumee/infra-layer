@@ -1,5 +1,9 @@
 # Host-identity migration qualification plan
 
+> Historical R4 checkpoint/design below, preserved for traceability. The owner subsequently approved isolated development and qualification. The delivered candidate is now qualified **only in isolation**; see [the exact candidate reception](MAIL-07C-R-Host-Identity-Migration-Qualification.md) and [current operating contract](host-identity-operations.md). No production installation is authorized. The final candidate preserves `/etc/hosts` and validates existing NSS resolution, instead of adding an alias that cloud user-data could overwrite.
+
+## Historical pre-implementation record
+
 **Planned tests, not executed migration results.** Only the existing diagnosis and the ten isolated error-propagation proposal tests have been run. A new host-migration capability must be implemented and qualified before a production installation decision.
 
 Use a dedicated VM/project on testbox, pinned legacy source/SDK, disposable service identities, controlled data and its own canonical private artifact run. Never simulate hostname drift, lock contention, partial writes, foreign identities or reboots on production. Do not invoke application lifecycle or submit external emails as part of this qualification.

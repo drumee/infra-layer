@@ -1,5 +1,9 @@
 # MAIL-07C-R — Qualification status at the R4 approval gate
 
+> Historical R4 checkpoint/design below, preserved for traceability. The owner subsequently approved isolated development and qualification. The delivered candidate is now qualified **only in isolation**; see [the exact candidate reception](MAIL-07C-R-Host-Identity-Migration-Qualification.md) and [current operating contract](host-identity-operations.md). No production installation is authorized. The final candidate preserves `/etc/hosts` and validates existing NSS resolution, instead of adding an alias that cloud user-data could overwrite.
+
+## Historical pre-implementation record
+
 **Revision 2:** the owner accepted the diagnosis and rejected restoring the old hostname. The new [host-migration test plan](hostname-migration-test-plan.md) adds legitimate/foreign-host admission, protected authorization, legacy compatibility, persistence and rollback tests. They are planned, not passed. A review-only backup error patch has ten isolated testbox tests passing; nothing is installed in production.
 
 **`MAIL_07C_R_DIAGNOSIS_COMPLETE`, not a production PASS.** Diagnosis and read-only guard counterfactual are complete. No production remediation, new backup, restore or concurrency fault injection has been executed in this lot. MAIL-07C's historical restoration is retained as a reference and is not relabelled as a new R6 result.

@@ -1,5 +1,9 @@
 # MAIL-07C-R4 — Revised host-identity migration plan
 
+> Historical R4 checkpoint/design below, preserved for traceability. The owner subsequently approved isolated development and qualification. The delivered candidate is now qualified **only in isolation**; see [the exact candidate reception](MAIL-07C-R-Host-Identity-Migration-Qualification.md) and [current operating contract](host-identity-operations.md). No production installation is authorized. The final candidate preserves `/etc/hosts` and validates existing NSS resolution, instead of adding an alias that cloud user-data could overwrite.
+
+## Historical pre-implementation record
+
 **Revision 2, 28 December 2026. Awaiting validation; no production modification applied.** The owner validated the diagnosis and rejected restoring the old OS hostname. The intended hostname is **`oxymot-fr`**. The previous transient-name rollback proposal is superseded and must not be executed.
 
 ## 1. Decision and implementation status

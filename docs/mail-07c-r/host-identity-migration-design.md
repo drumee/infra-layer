@@ -1,5 +1,9 @@
 # Proposed native host-identity migration contract
 
+> Historical R4 checkpoint/design below, preserved for traceability. The owner subsequently approved isolated development and qualification. The delivered candidate is now qualified **only in isolation**; see [the exact candidate reception](MAIL-07C-R-Host-Identity-Migration-Qualification.md) and [current operating contract](host-identity-operations.md). No production installation is authorized. The final candidate preserves `/etc/hosts` and validates existing NSS resolution, instead of adding an alias that cloud user-data could overwrite.
+
+## Historical pre-implementation record
+
 **Design only. No migration API, launcher or production authorization has been implemented or deployed by this revision.** The current installed guard is intentionally still refusing the unamended authorization. This document makes the new capability reviewable before engineering/production approval.
 
 ## Existing authorization and exact checks
