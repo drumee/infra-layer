@@ -1,0 +1,391 @@
+{
+  "verdict": "INFRA_VPN_01_CANDIDATE_QUALIFIED",
+  "production_deployed": false,
+  "laboratory": {
+    "checks": [
+      {
+        "name": "locally-generated-independent-keys",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "default-allowed-ip-schema-refused",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "unowned-firewall-table-refused",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "key-generation-does-not-overwrite",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "unsafe-private-key-mode-refused",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "b-initiates-and-bidirectional-ping",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "health-a",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "health-b",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "exact-peer-routes",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "default-routes-and-rules-unchanged",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "forwarding-not-modified",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "docker-public-path-preserved",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "firewall-drift-detected",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "docker-dnat-private-path-blocked",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "application-port-blocked-22",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "application-port-blocked-25",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "application-port-blocked-465",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "application-port-blocked-587",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "application-port-blocked-993",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "application-port-blocked-2368",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "application-port-blocked-3306",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "application-port-blocked-6379",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "application-port-blocked-18081",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "outer-wireguard-capture-no-plaintext-marker",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "unapproved-source-peer-rejected",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "unapproved-key-at-approved-source-rejected",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "authorized-key-recovery",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "third-network-and-internet-transit-blocked",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "ipv6-not-in-allowed-ips",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "idle-test-timeouts-are-namespace-local",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "idle-established-only-client-needs-refresh",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "keepalive-preserves-stateful-return-path",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "down-killswitch-no-public-fallback",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "independent-restart-reconnects",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "revoked-key-not-listed",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "rotated-key-admitted",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "docker-containers-and-networks-unchanged",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "rollback-removes-only-owned-networking",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "rollback-default-routes-and-rules",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "actual-systemd-health",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "systemd-restart-keeps-docker",
+        "pass": true,
+        "detail": {
+          "reconnect_seconds": 16.119755512999973
+        }
+      }
+    ],
+    "candidate_sha256": "749179f6f6c3e43efddf5aa03b969696d43b42a9f889113958511bc2c97b0034",
+    "production_modified": false,
+    "real_vm_reboot_observed": false,
+    "wireguard_version": "wireguard-tools v1.0.20210914 - https://git.zx2c4.com/wireguard-tools/",
+    "docker_version": "29.10.2"
+  },
+  "supplement": {
+    "completed": true,
+    "checks": [
+      {
+        "name": "actual-revoked-old-key-refused-at-approved-source",
+        "pass": true
+      },
+      {
+        "name": "replacement-key-admitted-after-revocation",
+        "pass": true
+      },
+      {
+        "name": "ipv6-underlay-diagnostics-preserved",
+        "pass": true
+      },
+      {
+        "name": "physical-underlay-interruption-detected",
+        "pass": true
+      },
+      {
+        "name": "physical-underlay-reconnection",
+        "pass": true
+      },
+      {
+        "name": "conservative-mtu-no-fragmentation",
+        "pass": true
+      },
+      {
+        "name": "owned-forward-fence-observably-drops-docker-and-internet-transit",
+        "pass": true
+      },
+      {
+        "name": "concurrent-operation-refused",
+        "pass": true
+      },
+      {
+        "name": "unowned-anchor-refused-and-preserved",
+        "pass": true
+      },
+      {
+        "name": "monitor-health-nominal-after-experiments",
+        "pass": true
+      },
+      {
+        "name": "docker-preserved-during-supplement",
+        "pass": true
+      }
+    ],
+    "private_keys_transferred": false,
+    "production_modified": false
+  },
+  "persistence": {
+    "at": "2026-12-28T19:14:38.024547+00:00",
+    "real_vm_reboot_observed": true,
+    "production_reboot_observed": false,
+    "public_key_identity_preserved": true,
+    "profiles_and_modes_preserved": true,
+    "default_route_preserved": true,
+    "both_peers_health": true,
+    "actual_health_timer": {
+      "LastTriggerUSec": "Mon 2026-12-28 19:14:35 UTC",
+      "ActiveState": "active"
+    },
+    "actual_health_service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Mon 2026-12-28 19:14:35 UTC",
+      "ExecMainStatus": "0"
+    },
+    "lab_only_underlay_units": true
+  },
+  "production_preservation": [
+    {
+      "host": "oxymot-fr",
+      "before": "2026-12-28T18:48:14.321055+00:00",
+      "after": "2026-12-28T19:15:26.074359+00:00",
+      "before_sha256": "bc5a72a87f5ce243a0d2c4cc017033011bc5cbc4535312ad8de6fa08d3c8fc7d",
+      "after_sha256": "4066a6f914bf95c555aa41ab0918cd62d7b473d9225b730a96dad66762ba0c27",
+      "checks": {
+        "hostname": true,
+        "network_configuration_files": true,
+        "containers": true,
+        "docker_networks": true,
+        "default4": true,
+        "default6": true,
+        "rules4": true,
+        "rules6": true,
+        "forwarding": true,
+        "firewall_policy": true,
+        "nss": true,
+        "resolver": true,
+        "no_vpn_config_created": true,
+        "no_vpn_packages_installed": true,
+        "public_peer_route": true
+      },
+      "mail_observation_closed": false
+    },
+    {
+      "host": "somanos-com",
+      "before": "2026-12-28T18:48:13.864305+00:00",
+      "after": "2026-12-28T19:15:25.576847+00:00",
+      "before_sha256": "8d2fbefe5bbc752e8dff3b7189d4db6b090f5ed279da8c9bf83886bc5f3a7516",
+      "after_sha256": "a34d887444517772de88b77805f917ac650057bedf616053f06a454bce07b433",
+      "checks": {
+        "hostname": true,
+        "network_configuration_files": true,
+        "containers": true,
+        "docker_networks": true,
+        "default4": true,
+        "default6": true,
+        "rules4": true,
+        "rules6": true,
+        "forwarding": true,
+        "firewall_policy": true,
+        "nss": true,
+        "resolver": true,
+        "no_vpn_config_created": true,
+        "no_vpn_packages_installed": true,
+        "public_peer_route": true
+      },
+      "mail_observation_closed": null
+    }
+  ],
+  "production_gates": [
+    "independent candidate and deployment approval",
+    "MAIL-07C-R scheduled observation collected and reviewed before any change"
+  ],
+  "provider_confirmation": {
+    "source": "owner response in this task",
+    "kvm_both_available": true,
+    "provider_firewall_inactive": true,
+    "provider_changes_proposed": false
+  },
+  "external_after": {
+    "at": "2026-12-28T19:19:31.986160+00:00",
+    "sites": {
+      "https://oxymot.fr/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/"
+      },
+      "https://oxymot.fr/blog/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/blog/"
+      },
+      "https://somanos.com/": {
+        "status": 200,
+        "final_url": "https://somanos.com/"
+      },
+      "https://somanos.com/blog/": {
+        "status": 200,
+        "final_url": "https://somanos.com/blog/"
+      }
+    },
+    "smtp": {
+      "ehlo": 250,
+      "ehlo_name": "mail.oxymot.fr",
+      "starttls": 220,
+      "ehlo_after_tls": 250,
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "imaps": {
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "unauthenticated_noop": "OK",
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "ptr": "mail.oxymot.fr",
+    "messages_sent": 0,
+    "smtp_auth_attempts": 0
+  }
+}

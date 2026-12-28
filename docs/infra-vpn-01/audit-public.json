@@ -1,0 +1,481 @@
+{
+  "scope": "read-only production baseline; no WireGuard deployed",
+  "hosts": [
+    {
+      "at": "2026-12-28T18:48:14.321055+00:00",
+      "host": "oxymot-fr",
+      "public_ipv4": "15.235.100.230",
+      "audit_sha256": "bc5a72a87f5ce243a0d2c4cc017033011bc5cbc4535312ad8de6fa08d3c8fc7d",
+      "os": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+      "kernel": "Linux oxymot-fr 6.12.118+deb13-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.118-1 (2026-11-20) x86_64 GNU/Linux\n",
+      "wireguard_module_available": true,
+      "wireguard_tools_installed": false,
+      "package_candidates": "wireguard-tools:\n  Installed: (none)\n  Candidate: 1.0.20210914-3\n  Version table:\n     1.0.20250521-1~bpo13+1 100\n        100 mirror+file:/etc/apt/mirrors/debian.list trixie-backports/main amd64 Packages\n     1.0.20210914-3 500\n        500 mirror+file:/etc/apt/mirrors/debian.list trixie/main amd64 Packages\nwireguard:\n  Installed: (none)\n  Candidate: 1.0.20210914-3\n  Version table:\n     1.0.20250521-1~bpo13+1 100\n        100 mirror+file:/etc/apt/mirrors/debian.list trixie-backports/main amd64 Packages\n     1.0.20210914-3 500\n        500 mirror+file:/etc/apt/mirrors/debian.list trixie/main amd64 Packages\niproute2:\n  Installed: 6.15.0-1\n  Candidate: 6.15.0-1\n  Version table:\n *** 6.15.0-1 500\n        500 mirror+file:/etc/apt/mirrors/debian.list trixie/main amd64 Packages\n        100 /var/lib/dpkg/status\nnftables:\n  Installed: 1.1.3-1\n  Candidate: 1.1.3-1\n  Version table:\n *** 1.1.3-1 500\n        500 mirror+file:/etc/apt/mirrors/debian.list trixie/main amd64 Packages\n        100 /var/lib/dpkg/status\n",
+      "public_interfaces": [
+        {
+          "interface": "ens3",
+          "mtu": 1500,
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "15.235.100.230",
+              "prefixlen": 32,
+              "scope": "global",
+              "dynamic": true
+            },
+            {
+              "family": "inet6",
+              "local": "2607:5300:205:200::d222",
+              "prefixlen": 128,
+              "scope": "global"
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::f816:3eff:fe04:3908",
+              "prefixlen": 64,
+              "scope": "link"
+            }
+          ]
+        }
+      ],
+      "default4": [
+        {
+          "dst": "default",
+          "gateway": "15.235.100.1",
+          "dev": "ens3",
+          "protocol": "dhcp",
+          "metric": 100
+        }
+      ],
+      "default6": [
+        {
+          "dst": "default",
+          "gateway": "2607:5300:205:200::1",
+          "dev": "ens3",
+          "protocol": "static",
+          "metric": 1024
+        }
+      ],
+      "forwarding": "net.ipv4.ip_forward = 1\nnet.ipv6.conf.all.forwarding = 0\nnet.ipv4.conf.all.rp_filter = 0\n",
+      "docker_networks": [
+        {
+          "name": "bridge",
+          "id": "9bc71fd68d270cd984784f80fc4bfa9470e89e8229efc6dcb1a021388b187723",
+          "subnets": [
+            {
+              "Subnet": "172.17.0.0/16",
+              "Gateway": "172.17.0.1"
+            }
+          ]
+        },
+        {
+          "name": "host",
+          "id": "0f857ef9a5a54f173457eb85cf01768a74661b08b5a4133ad50dd4eb6649783c",
+          "subnets": null
+        },
+        {
+          "name": "infra-mail-pilot-control",
+          "id": "e95cab2c783a01a20a358128b713876ad5303380575e550471d6c664050e68ed",
+          "subnets": [
+            {
+              "Subnet": "172.22.0.0/16",
+              "Gateway": "172.22.0.1"
+            }
+          ]
+        },
+        {
+          "name": "infra-mail-pilot-edge",
+          "id": "2ba4acd85227a02987b558af049a699edda99d5329c98f3e2e3015cf0bdf9ff5",
+          "subnets": [
+            {
+              "Subnet": "10.77.7.0/24",
+              "Gateway": "10.77.7.1"
+            }
+          ]
+        },
+        {
+          "name": "none",
+          "id": "5fb1f24e812f056bc2fd84e9e9e91c3ce660c95eac797276109d2d7e36222e58",
+          "subnets": null
+        },
+        {
+          "name": "oxy-form-oxymot-application",
+          "id": "de3573ace48f3d7d4422f593ae50070b15b109327c205aba4838f65e10859e74",
+          "subnets": [
+            {
+              "Subnet": "172.21.0.0/16",
+              "Gateway": "172.21.0.1"
+            }
+          ]
+        },
+        {
+          "name": "oxy-form-oxymot-application-mail-control",
+          "id": "a98f940f798ea234601ecc3f910ac7587477a00b826d66fe8c610fe6c4536733",
+          "subnets": [
+            {
+              "Subnet": "172.20.0.0/16",
+              "Gateway": "172.20.0.1"
+            }
+          ]
+        },
+        {
+          "name": "oxymot-blog_backend",
+          "id": "ad96940955972005bb66f827b59b3baaf1c98c7d4f6dda393bea05667ea7a5c3",
+          "subnets": [
+            {
+              "Subnet": "172.18.0.0/16",
+              "Gateway": "172.18.0.1"
+            }
+          ]
+        },
+        {
+          "name": "oxymot-blog_egress",
+          "id": "9f157059dd2d5c2f8e0a9f2be62e7c51a82be819c861e29c53ebb5c9e743b30c",
+          "subnets": [
+            {
+              "Subnet": "172.19.0.0/16",
+              "Gateway": "172.19.0.1"
+            }
+          ]
+        }
+      ],
+      "addressing_conflicts": [],
+      "containers": [
+        {
+          "id": "46162697947bb8c5aaa75ec19f10d04e24bf700ed76368e5742bbbd73671e915",
+          "name": "/oxy-form-oxymot-application-1",
+          "image": "sha256:cacd8333accebb96ad8d08d206fc92852af5a1f0d986519dd38c023f9aa9333d",
+          "started": "2026-12-08T10:04:24.56890523Z",
+          "running": true,
+          "health": "healthy",
+          "network_ids": {
+            "oxy-form-oxymot-application": "de3573ace48f3d7d4422f593ae50070b15b109327c205aba4838f65e10859e74"
+          }
+        },
+        {
+          "id": "8c5f86dca5a93c429c2b459acc25e5275181c45d15ce7ee40d7c94aafd25ff3a",
+          "name": "/oxy-form-oxymot-mail-1",
+          "image": "sha256:c9d6b4d5a69d7c53272ff13a4b90679422d61428a6f868a0463e3bdcfbe58236",
+          "started": "2026-12-08T10:04:18.648657561Z",
+          "running": true,
+          "health": "healthy",
+          "network_ids": {
+            "oxy-form-oxymot-application": "de3573ace48f3d7d4422f593ae50070b15b109327c205aba4838f65e10859e74",
+            "oxy-form-oxymot-application-mail-control": "a98f940f798ea234601ecc3f910ac7587477a00b826d66fe8c610fe6c4536733"
+          }
+        },
+        {
+          "id": "158f442f0f277e20528184b17abd9a5a22de88027c233504e7daca48e5407bc0",
+          "name": "/oxy-form-oxymot-dkim-1",
+          "image": "sha256:c9d6b4d5a69d7c53272ff13a4b90679422d61428a6f868a0463e3bdcfbe58236",
+          "started": "2026-12-08T10:04:14.658081762Z",
+          "running": true,
+          "health": "healthy",
+          "network_ids": {
+            "oxy-form-oxymot-application-mail-control": "a98f940f798ea234601ecc3f910ac7587477a00b826d66fe8c610fe6c4536733"
+          }
+        },
+        {
+          "id": "f5e539cc1a48442f7ab0d630788c7a6658e9f18ba4c9cdcc60b27a82c998dedd",
+          "name": "/infra-mail-pilot-filter-cache-1",
+          "image": "sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf",
+          "started": "2026-12-08T09:20:45.935829996Z",
+          "running": true,
+          "health": "healthy",
+          "network_ids": {
+            "infra-mail-pilot-control": "e95cab2c783a01a20a358128b713876ad5303380575e550471d6c664050e68ed"
+          }
+        },
+        {
+          "id": "8addbeb60ff935a04022a2936d6d5bf00c0fdd0c9c9380dd60d8b39da54f0bdf",
+          "name": "/infra-mail-pilot-rspamd-1",
+          "image": "sha256:6e42aca6db6336a43b3241925d7e9e680ffd8e76cefa3f6ebbf4c3ba3007411c",
+          "started": "2026-12-08T09:20:46.305485049Z",
+          "running": true,
+          "health": "healthy",
+          "network_ids": {
+            "infra-mail-pilot-control": "e95cab2c783a01a20a358128b713876ad5303380575e550471d6c664050e68ed",
+            "infra-mail-pilot-edge": "2ba4acd85227a02987b558af049a699edda99d5329c98f3e2e3015cf0bdf9ff5"
+          }
+        },
+        {
+          "id": "9f7b0d65e68aea2757ee96593b76c9dca5b60f8683cdea5a779b251ec9c80182",
+          "name": "/infra-mail-pilot-dovecot-1",
+          "image": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+          "started": "2026-12-08T09:20:46.509392629Z",
+          "running": true,
+          "health": null,
+          "network_ids": {
+            "infra-mail-pilot-control": "e95cab2c783a01a20a358128b713876ad5303380575e550471d6c664050e68ed",
+            "infra-mail-pilot-edge": "2ba4acd85227a02987b558af049a699edda99d5329c98f3e2e3015cf0bdf9ff5"
+          }
+        },
+        {
+          "id": "ac7a94e53a6862fff59fd24308c5159087d468d6331540a084aeb38d24ec8170",
+          "name": "/infra-mail-pilot-postfix-1",
+          "image": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+          "started": "2026-12-08T09:20:46.083657872Z",
+          "running": true,
+          "health": "healthy",
+          "network_ids": {
+            "infra-mail-pilot-control": "e95cab2c783a01a20a358128b713876ad5303380575e550471d6c664050e68ed",
+            "infra-mail-pilot-edge": "2ba4acd85227a02987b558af049a699edda99d5329c98f3e2e3015cf0bdf9ff5"
+          }
+        },
+        {
+          "id": "2a4ad9f2fd53d716a81e11a1697c3220553cbd41329fc018e8e66e0b5de3f69b",
+          "name": "/infra-mail-pilot-policy-1",
+          "image": "sha256:290d34cd5ff096381fc83f3995cd9e0df7731a284c2198e0181790806b898b36",
+          "started": "2026-12-08T09:20:45.789653596Z",
+          "running": true,
+          "health": null,
+          "network_ids": {
+            "infra-mail-pilot-control": "e95cab2c783a01a20a358128b713876ad5303380575e550471d6c664050e68ed"
+          }
+        },
+        {
+          "id": "02faa15663f7513ad97dafedd1c42c660218c3aa9d087499b27227d9980e3bd5",
+          "name": "/infra-mail-pilot-opendkim-1",
+          "image": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+          "started": "2026-12-08T09:20:46.706229978Z",
+          "running": true,
+          "health": null,
+          "network_ids": {
+            "infra-mail-pilot-control": "e95cab2c783a01a20a358128b713876ad5303380575e550471d6c664050e68ed"
+          }
+        },
+        {
+          "id": "65f17e97876349ef616755502b22b42077c10f7a1e5ccfa72135b00f6f0c0d5f",
+          "name": "/infra-mail-private-client",
+          "image": "sha256:290d34cd5ff096381fc83f3995cd9e0df7731a284c2198e0181790806b898b36",
+          "started": "2026-12-08T09:19:18.420975098Z",
+          "running": true,
+          "health": null,
+          "network_ids": {
+            "infra-mail-pilot-edge": "2ba4acd85227a02987b558af049a699edda99d5329c98f3e2e3015cf0bdf9ff5"
+          }
+        },
+        {
+          "id": "d4311300c2bbba859a2573f408d4595d9109257f5670af1a0a4295bc277d9f08",
+          "name": "/oxymot-blog-ghost-1",
+          "image": "sha256:3656324ad804308b9ef39571b15b41465cdee64f6a78d1807719b5ea379688fd",
+          "started": "2026-12-07T09:49:55.522166047Z",
+          "running": true,
+          "health": "healthy",
+          "network_ids": {
+            "oxymot-blog_backend": "ad96940955972005bb66f827b59b3baaf1c98c7d4f6dda393bea05667ea7a5c3",
+            "oxymot-blog_egress": "9f157059dd2d5c2f8e0a9f2be62e7c51a82be819c861e29c53ebb5c9e743b30c"
+          }
+        },
+        {
+          "id": "3683a81734ac04ddddef7c7cb0023f58ebfc6dc1b6359465a23dd2bf57ba5920",
+          "name": "/oxymot-blog-db-1",
+          "image": "sha256:5cf1e1293ea42e077e6a22114e6773b9aae3bb8f9933a2acd5a9721518ff8f5b",
+          "started": "2026-12-07T09:49:55.523844375Z",
+          "running": true,
+          "health": "healthy",
+          "network_ids": {
+            "oxymot-blog_backend": "ad96940955972005bb66f827b59b3baaf1c98c7d4f6dda393bea05667ea7a5c3"
+          }
+        }
+      ],
+      "failed_units": "UNIT                   LOAD   ACTIVE SUB    DESCRIPTION\noxymot-v2-pull.service loaded failed failed Oxymot v2 isolated qualified artifact pull\n\nLegend: LOAD   \u2192 Reflects whether the unit definition was properly loaded.\n        ACTIVE \u2192 The high-level unit activation state, i.e. generalization of SUB.\n        SUB    \u2192 The low-level unit activation state, values depend on unit type.\n\n1 loaded units listed.\n",
+      "timers": "NEXT                            LEFT LAST                               PASSED UNIT                                       ACTIVATES\nMon 2026-12-28 18:48:14 UTC    333ms Mon 2026-12-28 18:43:14 UTC  4min 59s ago oxymot-blog-monitor.timer                  oxymot-blog-monitor.service\nMon 2026-12-28 18:48:16 UTC       1s Mon 2026-12-28 18:47:16 UTC       58s ago infra-mail-pilot-monitor.timer             infra-mail-pilot-monitor.service\nMon 2026-12-28 18:50:07 UTC 1min 52s Mon 2026-12-28 18:44:44 UTC  3min 29s ago oxymot-pull.timer                          oxymot-pull.service\nMon 2026-12-28 18:50:37 UTC 2min 23s Mon 2026-12-28 18:45:29 UTC  2min 44s ago oxymot-v2-pull.timer                       oxymot-v2-pull.service\nMon 2026-12-28 21:03:30 UTC 2h 15min Mon 2026-12-28 11:04:36 UTC        7h ago apt-daily.timer                            apt-daily.service\nTue 2026-12-29 00:00:00 UTC 5h 11min Mon 2026-12-28 00:00:11 UTC       18h ago dpkg-db-backup.timer                       dpkg-db-backup.service\nTue 2026-12-29 00:26:26 UTC 5h 38min Mon 2026-12-28 09:27:06 UTC        9h ago man-db.timer                               man-db.service\nTue 2026-12-29 00:46:48 UTC 5h 58min Mon 2026-12-28 00:42:11 UTC       18h ago oxymot-acme-renew.timer                    oxymot-acme-renew.service\nTue 2026-12-29 01:15:00 UTC       6h Mon 2026-12-28 01:15:12 UTC       17h ago infra-mail-pilot-backup.timer              infra-mail-pilot-backup.service\nTue 2026-12-29 02:10:00 UTC       7h -                                       - mail07cr-reception-observer-20261229.timer mail07cr-reception-observer-20261229.service\nTue 2026-12-29 06:10:07 UTC      11h Mon 2026-12-28 06:05:16 UTC       12h ago apt-daily-upgrade.timer                    apt-daily-upgrade.service\nTue 2026-12-29 10:10:06 UTC      15h Mon 2026-12-28 10:10:06 UTC        8h ago systemd-tmpfiles-clean.timer               systemd-tmpfiles-clean.service\nSun 2027-01-03 03:10:47 UTC   5 days Sun 2026-12-27 03:10:56 UTC 1 day 15h ago e2scrub_all.timer                          e2scrub_all.service\nMon 2027-01-04 00:41:09 UTC   6 days Mon 2026-12-28 00:34:41 UTC       18h ago fstrim.timer                               fstrim.service\n\n14 timers listed.\n",
+      "memory": "               total        used        free      shared  buff/cache   available\nMem:      8134717440  2361180160   234545152   289112064  6140018688  5773537280\nSwap:              0           0           0\n",
+      "disk": "Filesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/sda1      79048540160 17925734400 57859440640  24% /\n/dev/sda1      79048540160 17925734400 57859440640  24% /\n/dev/sda1      79048540160 17925734400 57859440640  24% /\n",
+      "provider_firewall": "not inspected: no provider firewall read API access established; ACME/DNS credentials are not reused",
+      "vpn_config_presence": {
+        "/etc/wireguard": false,
+        "/etc/openvpn": false,
+        "/etc/tailscale": false
+      }
+    },
+    {
+      "at": "2026-12-28T18:48:13.864305+00:00",
+      "host": "somanos-com",
+      "public_ipv4": "159.173.81.93",
+      "audit_sha256": "8d2fbefe5bbc752e8dff3b7189d4db6b090f5ed279da8c9bf83886bc5f3a7516",
+      "os": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+      "kernel": "Linux somanos-com 6.12.86+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.86-1 (2026-05-08) x86_64 GNU/Linux\n",
+      "wireguard_module_available": true,
+      "wireguard_tools_installed": false,
+      "package_candidates": "wireguard-tools:\n  Installed: (none)\n  Candidate: 1.0.20210914-3\n  Version table:\n     1.0.20250521-1~bpo13+1 100\n        100 mirror+file:/etc/apt/mirrors/debian.list trixie-backports/main amd64 Packages\n     1.0.20210914-3 500\n        500 mirror+file:/etc/apt/mirrors/debian.list trixie/main amd64 Packages\nwireguard:\n  Installed: (none)\n  Candidate: 1.0.20210914-3\n  Version table:\n     1.0.20250521-1~bpo13+1 100\n        100 mirror+file:/etc/apt/mirrors/debian.list trixie-backports/main amd64 Packages\n     1.0.20210914-3 500\n        500 mirror+file:/etc/apt/mirrors/debian.list trixie/main amd64 Packages\niproute2:\n  Installed: 6.15.0-1\n  Candidate: 6.15.0-1\n  Version table:\n *** 6.15.0-1 500\n        500 mirror+file:/etc/apt/mirrors/debian.list trixie/main amd64 Packages\n        100 /var/lib/dpkg/status\nnftables:\n  Installed: 1.1.3-1\n  Candidate: 1.1.3-1\n  Version table:\n *** 1.1.3-1 500\n        500 mirror+file:/etc/apt/mirrors/debian.list trixie/main amd64 Packages\n        100 /var/lib/dpkg/status\n",
+      "public_interfaces": [
+        {
+          "interface": "ens16",
+          "mtu": 1500,
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "159.173.81.93",
+              "prefixlen": 21,
+              "scope": "global",
+              "dynamic": true
+            },
+            {
+              "family": "inet6",
+              "local": "2001:41d0:ab00::4:0:24a",
+              "prefixlen": 128,
+              "scope": "global",
+              "dynamic": true
+            },
+            {
+              "family": "inet6",
+              "local": "2001:41d0:ab00:0:f816:3eff:fe74:bf9a",
+              "prefixlen": 64,
+              "scope": "global",
+              "dynamic": true
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::f816:3eff:fe74:bf9a",
+              "prefixlen": 64,
+              "scope": "link"
+            }
+          ]
+        }
+      ],
+      "default4": [
+        {
+          "dst": "default",
+          "gateway": "159.173.80.1",
+          "dev": "ens16",
+          "protocol": "dhcp",
+          "metric": 100
+        }
+      ],
+      "default6": [
+        {
+          "dst": "default",
+          "gateway": "fe80::2dc:ff:fe00:1",
+          "dev": "ens16",
+          "protocol": "ra",
+          "metric": 100
+        }
+      ],
+      "forwarding": "net.ipv4.ip_forward = 1\nnet.ipv6.conf.all.forwarding = 0\nnet.ipv4.conf.all.rp_filter = 0\n",
+      "docker_networks": [
+        {
+          "name": "bridge",
+          "id": "412c8287e33cd6088adc3a2503daa8273ab56bc7ffc55a824ba20f7957ce6813",
+          "subnets": [
+            {
+              "Subnet": "172.17.0.0/16",
+              "Gateway": "172.17.0.1"
+            }
+          ]
+        },
+        {
+          "name": "host",
+          "id": "f09ef54d94459ef362b07fedb0b95e981b049d92437404513e4e88c6e2b58442",
+          "subnets": null
+        },
+        {
+          "name": "none",
+          "id": "396895539ebc77438056e1375a81b50938ee9815393795dca681c21af4b1816f",
+          "subnets": null
+        },
+        {
+          "name": "somanos-blog_backend",
+          "id": "e316f116aec0e61f2b0fe7f6c9206f7920f4eab17968459ad0b949419d04a9bf",
+          "subnets": [
+            {
+              "Subnet": "172.18.0.0/16",
+              "Gateway": "172.18.0.1"
+            }
+          ]
+        },
+        {
+          "name": "somanos-blog_frontend",
+          "id": "b6b649d54ba9b964b159c6a659ca0fd47aec8207eb3f2830853f7c8e39e9d8e4",
+          "subnets": [
+            {
+              "Subnet": "172.19.0.0/16",
+              "Gateway": "172.19.0.1"
+            }
+          ]
+        }
+      ],
+      "addressing_conflicts": [],
+      "containers": [
+        {
+          "id": "7607c067e33fcb5a135c6e1fcb61c9efa8939ddf133ead66863079574623aaa6",
+          "name": "/somanos-blog-ghost-1",
+          "image": "sha256:ed828750b117c82aa6d35fcb65e8581df2ac68a1820bc4cd10a0d81df1449295",
+          "started": "2026-12-27T19:12:27.861279946Z",
+          "running": true,
+          "health": "healthy",
+          "network_ids": {
+            "somanos-blog_backend": "e316f116aec0e61f2b0fe7f6c9206f7920f4eab17968459ad0b949419d04a9bf",
+            "somanos-blog_frontend": "b6b649d54ba9b964b159c6a659ca0fd47aec8207eb3f2830853f7c8e39e9d8e4"
+          }
+        },
+        {
+          "id": "6383e95e7fc2d2cadd3773b117d5f7fc99c1d6cc34d846127e6cc848074620c6",
+          "name": "/somanos-blog-db-1",
+          "image": "sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea",
+          "started": "2026-12-27T18:58:22.021123765Z",
+          "running": true,
+          "health": "healthy",
+          "network_ids": {
+            "somanos-blog_backend": "e316f116aec0e61f2b0fe7f6c9206f7920f4eab17968459ad0b949419d04a9bf"
+          }
+        }
+      ],
+      "failed_units": "UNIT LOAD ACTIVE SUB DESCRIPTION\n\n0 loaded units listed.\n",
+      "timers": "NEXT                            LEFT LAST                               PASSED UNIT                         ACTIVATES\nMon 2026-12-28 22:06:10 UTC 3h 17min Mon 2026-12-28 08:38:37 UTC       10h ago apt-daily.timer              apt-daily.service\nTue 2026-12-29 00:00:00 UTC 5h 11min Mon 2026-12-28 00:00:28 UTC       18h ago dpkg-db-backup.timer         dpkg-db-backup.service\nTue 2026-12-29 00:20:01 UTC 5h 31min Mon 2026-12-28 00:00:30 UTC       18h ago somanos-acme-renew.timer     somanos-acme-renew.service\nTue 2026-12-29 03:23:29 UTC       8h Mon 2026-12-28 03:34:48 UTC       15h ago somanos-blog-backup.timer    somanos-blog-backup.service\nTue 2026-12-29 06:14:11 UTC      11h Mon 2026-12-28 06:43:22 UTC       12h ago apt-daily-upgrade.timer      apt-daily-upgrade.service\nTue 2026-12-29 10:10:03 UTC      15h Mon 2026-12-28 10:59:12 UTC        7h ago man-db.timer                 man-db.service\nTue 2026-12-29 17:07:18 UTC      22h Mon 2026-12-28 17:07:18 UTC  1h 40min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service\nSun 2027-01-03 03:10:37 UTC   5 days Sun 2026-12-27 03:10:37 UTC 1 day 15h ago e2scrub_all.timer            e2scrub_all.service\nMon 2027-01-04 00:15:26 UTC   6 days Mon 2026-12-28 00:56:36 UTC       17h ago fstrim.timer                 fstrim.service\n\n9 timers listed.\n",
+      "memory": "               total        used        free      shared  buff/cache   available\nMem:      4112338944  1160691712   127926272     2662400  3126771712  2951647232\nSwap:              0           0           0\n",
+      "disk": "Filesystem       1B-blocks       Used   Available Use% Mounted on\n/dev/sda1      42058584064 4384169984 35914244096  11% /\n/dev/sda1      42058584064 4384169984 35914244096  11% /\n/dev/sda1      42058584064 4384169984 35914244096  11% /\n",
+      "provider_firewall": "not inspected: no provider firewall read API access established; ACME/DNS credentials are not reused",
+      "vpn_config_presence": {
+        "/etc/wireguard": false,
+        "/etc/openvpn": false,
+        "/etc/tailscale": false
+      }
+    }
+  ],
+  "external": {
+    "at": "2026-12-28T19:12:38.580418+00:00",
+    "phase": "preparation",
+    "messages_sent": 0,
+    "smtp_auth_attempts": 0,
+    "http": {
+      "status": 200,
+      "final_url": "https://oxymot.fr/"
+    },
+    "smtp": {
+      "ehlo": 250,
+      "ehlo_name": "mail.oxymot.fr",
+      "starttls": 220,
+      "ehlo_after_tls": 250,
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "imaps": {
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "unauthenticated_noop": "OK",
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "ptr": "mail.oxymot.fr",
+    "sites": {
+      "https://oxymot.fr/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/"
+      },
+      "https://oxymot.fr/blog/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/blog/"
+      },
+      "https://somanos.com/": {
+        "status": 200,
+        "final_url": "https://somanos.com/"
+      },
+      "https://somanos.com/blog/": {
+        "status": 200,
+        "final_url": "https://somanos.com/blog/"
+      }
+    }
+  }
+}

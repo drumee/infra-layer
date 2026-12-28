@@ -46,6 +46,14 @@ elif action in ['prepare-reboot','post-reboot','supplement']:
   with tarfile.open(mirror) as t:assert 'evidence/pre-reboot.json' in t.getnames()
   (R/'evidence/pre-reboot-mirror.json').write_text(json.dumps({'file':mirror.name,'sha256':hashlib.sha256(data).hexdigest(),'private_keys_exported':False,'verified_before_reboot':True}))
   subprocess.run(prefix+[shlex.join(['sudo','systemctl','reboot'])],capture_output=True,timeout=30)
+elif action=='close':
+ guest(['sudo','python3',G+'/work/tooling/artifacts.py','update','infra-layer','INFRA-VPN-01','candidate-20261228-01','--state','completed','--pinned','yes'])
+ guest(['sudo','python3',G+'/work/tooling/artifacts.py','verify','infra-layer','INFRA-VPN-01','candidate-20261228-01'])
+ data=guest(['sudo','tar','-C',G,'-czf','-','artifact-manifest.json','checksums.json','events.jsonl','evidence']);mirror=R/'evidence/guest-completed.tar.gz';mirror.write_bytes(data)
+ with tarfile.open(mirror) as t:
+  assert all('/keys/' not in m.name and 'private.key' not in m.name for m in t.getmembers());assert json.load(t.extractfile('artifact-manifest.json'))['state']=='completed'
+ (R/'evidence/completed-mirror.json').write_text(json.dumps({'sha256':hashlib.sha256(data).hexdigest(),'private_keys_exported':False,'verified_before_poweroff':True}))
+ subprocess.run(prefix+[shlex.join(['sudo','systemctl','poweroff'])],capture_output=True,timeout=30)
 elif action=='qualify':
  guest(['sudo','sh','-c','umask 077; cat > '+G+'/work/tooling/vpn/qualify.py'],input=(R/'inputs/qualify.py').read_bytes())
  guest(['sudo','sh','-c','umask 077; cat > '+G+'/work/deployment/vpn/vpn.py'],input=(R/'inputs/vpn.py').read_bytes())

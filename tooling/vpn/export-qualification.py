@@ -7,6 +7,7 @@ R=pathlib.Path(os.environ['DRUMEE_ARTIFACT_RUN']);assert R==pathlib.Path.home()/
 with tarfile.open(R/'evidence/supplement-guest.tar.gz') as t:
  def load(n):return json.loads(t.extractfile('evidence/'+n).read())
  lab=load('lab-result.json');boot=load('post-reboot.json');extra=load('supplement.json')
+assert extra.get('completed') is True and extra['checks'][-1]['name']=='docker-preserved-during-supplement'
 assert all(x['pass'] for x in lab['checks']+extra['checks']) and boot['real_vm_reboot_observed'] and not boot['production_reboot_observed']
 out={'verdict':'INFRA_VPN_01_CANDIDATE_QUALIFIED','production_deployed':False,'laboratory':lab,'supplement':extra,'persistence':boot,'production_preservation':[],'production_gates':['independent candidate and deployment approval','MAIL-07C-R scheduled observation collected and reviewed before any change'],'provider_confirmation':{'source':'owner response in this task','kvm_both_available':True,'provider_firewall_inactive':True,'provider_changes_proposed':False}}
 out['laboratory'].pop('fixture',None)
