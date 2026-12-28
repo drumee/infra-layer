@@ -1,0 +1,75 @@
+{
+  "scope": "R5A preparation; independent administrative grant pending",
+  "verdict": "MAIL_07C_R_BLOCKED",
+  "operation_id": "1f936944-59bf-45c1-b54d-d1a54dd22c1a",
+  "from": "vps-c5f4cd75",
+  "to": "oxymot-fr",
+  "plan_canonical_sha256": "5bb798e1396432815b81cbd13126e4850a18422419b6bd6cc7817523a56f91b5",
+  "plan_file_sha256": "4a1a91d0f200fb4d9293d3e1bb19196a21c5f5d583cf79570543637ae46da823",
+  "binding_sha256": "3e09287068516e00a96576eba2c2bed7c56a0270492f9868804bfd908108b359",
+  "capsule_sha256": "e64257fc37fd7765a6207171a78d73ee8ca66c8af6d5f7ccfb16ca6cfff7a083",
+  "archive_sha256": "71d98b6f4e2e40270bf006668317e9f9377eeb14cd1d17b79c70d9daebefadc9",
+  "profile_file_sha256": "406c6dcbfaf71228b637f45dfda15c943bc5dad41c6977d41bf1af622f1ba5f7",
+  "scoped_preimage_sha256": "ac58f7392e92452def3879c4e02417d5752537808100597ddc4ea24ac7d96c43",
+  "review_bundle_sha256": "d3237c215a3dccc73aa97fd1d350633b6df0f9d14787b6df5e946a23aff9175b",
+  "sdk": {
+    "files_checked": 58,
+    "mismatches": []
+  },
+  "producer": {
+    "files_checked": 1027,
+    "mismatches": []
+  },
+  "checks": {
+    "sdk_unchanged": true,
+    "debian_unchanged": true,
+    "sdk_exact_inventory": true,
+    "authorized_archive": true,
+    "original_binding": true,
+    "original_receipt": true,
+    "original_receipt_protected": true,
+    "root_qualified_storage": true,
+    "corroborating_anchors": true,
+    "nss_target": true,
+    "cloud_expected_config_directory": true,
+    "cloud_prospective_preservation": true,
+    "cloud_inputs_unchanged": true,
+    "cloud_target_unmanaged_conflict_absent": true,
+    "artifact_persistent_storage": true,
+    "state-parent_persistent_storage": true,
+    "data_plane_unit_active": true,
+    "six_mail_roles_healthy": true,
+    "wrapper_preimage_exact": true,
+    "monitor_unchanged": true
+  },
+  "cloud": {
+    "current": {
+      "preserve_hostname": false,
+      "manage_etc_hosts": "localhost",
+      "hostname": "<absent>",
+      "fqdn": "<absent>"
+    },
+    "prospective": {
+      "preserve_hostname": true,
+      "manage_etc_hosts": "localhost",
+      "hostname": "<absent>",
+      "fqdn": "<absent>"
+    },
+    "cached_previous_hostname": "vps-c5f4cd75",
+    "datasource_class": "DataSourceOpenStackLocal",
+    "no_modules_run": true,
+    "live_configuration_unchanged": true
+  },
+  "existing_container_count": 12,
+  "all_existing_containers_preserved": true,
+  "queue_count": 0,
+  "historical_ciphertext_exports": 10,
+  "grant_created": false,
+  "successor_receipt_created": false,
+  "migration_applied": false,
+  "wrapper_patch_installed": false,
+  "hostname_or_cloud_configuration_modified": false,
+  "reboot_performed": false,
+  "offhost_review_bundle_verified": true,
+  "scoped_preimage_extraction_verified_on_both_hosts": true
+}

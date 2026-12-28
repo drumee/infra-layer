@@ -1,5 +1,7 @@
 # MAIL-07C-R — Diagnosis and approval dossier
 
+Current production phase: [R5A preparation and R6 status](MAIL-07C-R-Production-Qualification.md), with [the exact independent administrative reception request](MAIL-07C-R5A-Administrative-Reception.md). Preparation is complete; no migration grant has been issued or applied. Production reception is blocked at that mandatory gate. The accepted isolated candidate and its hashes are unchanged.
+
 Status: **`MAIL_07C_R_HOST_IDENTITY_MIGRATION_QUALIFIED`** in isolation. The owner accepted the revised R4 design and authorized isolated engineering/qualification only. The exact candidate, results and production/rollback procedure are now ready for reception. **No production installation or new production authorization.**
 
 - [Exact isolated candidate reception and evidence](MAIL-07C-R-Host-Identity-Migration-Qualification.md)
