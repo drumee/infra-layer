@@ -1,5 +1,7 @@
 # MAIL-07C-R — Diagnosis
 
+**Owner decision, 28 December 2026:** diagnosis validated; the original remediation was rejected. The rename to `oxymot-fr` is deliberate and must be retained. The fault is the absence of an authorized host-identity migration, not an unwanted hostname change. The [revised R4 plan](MAIL-07C-R-Remediation-Plan.md) supersedes the earlier restoration proposal. No production remediation has been performed.
+
 **Verdict: `MAIL_07C_R_DIAGNOSIS_COMPLETE`. Production remediation has not been authorized or applied.** Scope completed: R1–R4, with the reference limitations recorded below. This verdict is not a production recovery PASS.
 
 ## Root cause and consequence
@@ -47,7 +49,7 @@ The initial source comparison used an incorrect assumption about an archive dire
 
 The MAIL-07C source-lock explicitly records acquisition as **`local-unpublished-archive`**. The retained `.tgz` is an immutable delivery artifact, not proof of npm registry publication. That exact payload is deployed and now verified by file hashes. The original selective restore remains a historical qualification result, not a new successful recovery on 28 December.
 
-At inspection, Infra Layer PR #45 is open and unmerged, head `6fa30c61a486e294e4ec7abbe1da0e5b8d3c771d`; Debian PR #20 is open and unmerged, head `b87a10eedffb2e80f82175d5aed3dff6bbc95360`. Those source/documentation heads must not be substituted for the frozen runtime payload and distribution revisions above. No merge, package upgrade or global migration is needed for the proposed hostname restoration.
+At inspection, Infra Layer PR #45 is open and unmerged, head `6fa30c61a486e294e4ec7abbe1da0e5b8d3c771d`; Debian PR #20 is open and unmerged, head `b87a10eedffb2e80f82175d5aed3dff6bbc95360`. Those source/documentation heads must not be substituted for the frozen runtime payload and distribution revisions above. These source and merge facts do not authorize a migration. The old name-restoration proposal was rejected; the revised native transition needs its own implementation, qualification and exact frozen maintenance capsule.
 
 ## Systemd and script analysis
 
@@ -74,7 +76,7 @@ The standalone OX-LC-01 specification with canonical LC-01–LC-10 numbering was
 | Circular systemd dependency | Not found in the focused graph; real timers continue to trigger |
 | Lock conflict/deadlock | Not the reproduced cause; no evidence of recursion or reverse lock order in the examined paths |
 | Scheduling defect | No: scheduled jobs run and fail; monitor alerts correctly |
-| Configuration error | **Transient hostname diverges from static and approved hostname** |
+| Configuration error | **Intentional runtime rename without a corresponding supported authorization migration** |
 | Qualified correction missing from deployment | No drift in the 1,085 frozen source files; no corrective package installation proposed |
 
 ## Preserved production and evidence

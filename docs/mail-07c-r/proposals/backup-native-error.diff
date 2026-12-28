@@ -1,0 +1,33 @@
+--- MAIL-07C/production/backup.py
++++ MAIL-07C-R/proposed/backup.py
+@@ -1,6 +1,19 @@
+ #!/usr/bin/python3
+ """Native mailbox snapshots, locked configuration export and public-key sealing."""
+ import datetime,fcntl,hashlib,json,os,pathlib,sqlite3,subprocess,sys,uuid
++SAFE_NATIVE_ERRORS=frozenset({
++ "MAIL_PROFESSIONAL_HOST_MISMATCH","MAIL_PROFESSIONAL_STORAGE_MISMATCH",
++ "MAIL_PROFESSIONAL_APPROVAL_INVALID","MAIL_PROFESSIONAL_APPROVAL_MISMATCH",
++ "MAIL_PROFESSIONAL_APPROVAL_UNSAFE","MAIL_RECOVERY_REQUIRED",
++ "MAIL_RUNTIME_IDENTITY_MISMATCH","MAIL_PREPARED_TAMPERED",
++ "MAIL_REVISION_CONFLICT","MAIL_LOCK_BUSY","RESOURCE_LOCKED",
++ "MAIL_CERTIFICATE_INVALID","MAIL_MAINTENANCE_FAILED"})
++def native_error_code(output):
++ if not isinstance(output,bytes) or len(output)>65536:return "MAIL_BACKUP_CHILD_FAILED"
++ try:value=json.loads(output.decode("utf-8"))
++ except (ValueError,UnicodeError):return "MAIL_BACKUP_CHILD_FAILED"
++ code=value.get("code") if isinstance(value,dict) and value.get("ok") is False else None
++ return code if isinstance(code,str) and code in SAFE_NATIVE_ERRORS else "MAIL_BACKUP_CHILD_FAILED"
+ os.umask(0o077)
+ BASE=pathlib.Path('/srv/infra-mail-pilot')
+ ROOT=BASE/'service'
+@@ -10,7 +23,9 @@
+ CFG=['--config',str(BASE/'config.json'),'--json']
+ def call(args,**kw):
+  p=subprocess.run(args,capture_output=True,timeout=600,**kw)
+- if p.returncode:raise RuntimeError('backup command failed: '+args[0])
++ if p.returncode:
++  code=native_error_code(p.stdout) if args[:len(CLI)]==CLI else 'MAIL_BACKUP_CHILD_FAILED'
++  raise RuntimeError('backup command failed: '+os.path.basename(args[0])+'; code='+code+'; exit='+str(p.returncode))
+  return p.stdout
+ def ctl(args):
+  v=json.loads(call(CLI+args+CFG))
