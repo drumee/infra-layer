@@ -1,0 +1,11 @@
+[Unit]
+Description=Observe infrastructure tunnel without operating consumers
+
+[Timer]
+OnBootSec=120
+OnUnitInactiveSec=60
+AccuracySec=5
+Unit=infra-vpn-health.service
+
+[Install]
+WantedBy=timers.target
