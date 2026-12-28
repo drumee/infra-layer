@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-28T08:33:32.005621+00:00",
+  "hostname": {
+    "static": "vps-c5f4cd75",
+    "transient": "oxymot-fr",
+    "approved": "vps-c5f4cd75"
+  },
+  "originalBindings": {
+    "machineIdMatches": true,
+    "dockerVersionMatches": true,
+    "rootDeviceMatches": true,
+    "rootInodeMatches": true,
+    "originalApprovalDigestMatches": true,
+    "filesystem": "ext4",
+    "writableMount": true
+  },
+  "additionalCorroborationNotInOriginalReceipt": {
+    "providerInstanceIdSHA256": "0288c1aca7603bf8fd3cc458aeb4cbe4cc9dda9303d0c6f4b5b0711015c5a947",
+    "dmiProductUUIDSHA256": "0288c1aca7603bf8fd3cc458aeb4cbe4cc9dda9303d0c6f4b5b0711015c5a947",
+    "providerAndDMIMatch": true,
+    "rootFilesystemUUIDSHA256": "fa73b8ca9dc1c8ba33a10fb59f2cec8c6619dabe03a9de6f2fcaef977c30e48c"
+  },
+  "installedPayload": {
+    "revision": "f2d6f5dc2536f8a9c5079a64f4322d948443adf3",
+    "version": "0.1.0-alpha.7-mail07c.5",
+    "sha256": "a1252edb95a984c97c2f6e40937aadd1e27eb964e58b30f639b686ba39f140fe",
+    "acquisition": "local-unpublished-archive"
+  },
+  "cloudHostnameState": {
+    "effectivePreserveHostname": false,
+    "cloudInitVersion": "/usr/bin/cloud-init 25.1.4",
+    "basePreserveHostnameFalse": true,
+    "setHostnameModulePresent": true,
+    "updateHostnameModulePresent": true,
+    "cachedPreviousHostname": "vps-c5f4cd75",
+    "cachedSetHostname": {
+      "fqdn": "vps-c5f4cd75.vps.ovh.ca",
+      "hostname": "vps-c5f4cd75"
+    }
+  },
+  "originalReceipt": {
+    "path": "/srv/infra-mail-pilot/service/durable/operator-state/professional-approval-8225b0265164b12680e08fb5488543c1cee73e791b0330ff31ae70172b8ee621.json",
+    "mode": "0o400",
+    "ownerUID": 1000,
+    "fields": [
+      "approval_id",
+      "contract",
+      "docker_version",
+      "environment",
+      "machine_id",
+      "root_dev",
+      "root_ino",
+      "target_hostname",
+      "transport_digest"
+    ]
+  },
+  "productionParametersChanged": false
+}

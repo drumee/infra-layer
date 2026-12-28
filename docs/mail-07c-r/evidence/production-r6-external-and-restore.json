@@ -1,0 +1,135 @@
+{
+  "scope": "external reception and actual isolated restore of new production ciphertext",
+  "host": "testbox",
+  "external": {
+    "at": "2026-12-28T14:14:17.590749+00:00",
+    "http": {
+      "status": 200,
+      "final_url": "https://oxymot.fr/"
+    },
+    "smtp": {
+      "ehlo": 250,
+      "ehlo_name": "mail.oxymot.fr",
+      "starttls": 220,
+      "ehlo_after_tls": 250,
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "imaps": {
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "unauthenticated_noop": "OK",
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "ptr": "mail.oxymot.fr",
+    "messages_sent": 0,
+    "smtp_auth_attempts": 0
+  },
+  "dns_records_unchanged": {
+    "mail.oxymot.fr A": true,
+    "mail.oxymot.fr AAAA": true,
+    "oxymot.fr A": true,
+    "oxymot.fr MX": true,
+    "oxymot.fr TXT": true,
+    "_dmarc.oxymot.fr TXT": true,
+    "pilot.oxymot.fr MX": true,
+    "pilot.oxymot.fr TXT": true,
+    "prod20261208._domainkey.oxymot.fr TXT": true,
+    "pilot20261205._domainkey.pilot.oxymot.fr TXT": true
+  },
+  "backup_integrity_and_restore": {
+    "at": "2026-12-28T14:19:57.825277+00:00",
+    "receipt": {
+      "contract": "drumee.mail-production-export/1",
+      "file": "20261228T141253Z-549df09d54b749f58bc47878c7ae3a66.gpg",
+      "sha256": "602c94b5c23c04ebeb073c46160204ebfca21ffced5300c1c11c3d05796eb51f",
+      "bytes": 24530163,
+      "mailboxes": 10,
+      "at": "2026-12-28T14:13:22.192023+00:00",
+      "copied_at": "2026-12-28T14:15:17.098810+00:00",
+      "integrity_verified": true
+    },
+    "all_inner_hashes_pass": true,
+    "snapshots_verified": 10,
+    "files_verified": 359,
+    "selective_restore": {
+      "at": "2026-12-28T14:19:57.050063+00:00",
+      "ciphertext_sha256": "602c94b5c23c04ebeb073c46160204ebfca21ffced5300c1c11c3d05796eb51f",
+      "selected_sha256": "333bbd4fd00eede0abc66ef25f6b7ae1c5a6ae6e7ce22e488b75f2c8822999fb",
+      "selected_snapshot": "7374e202-36bd-44ba-ad5d-956a7eb19932",
+      "sealed_file_integrity": true,
+      "sealed_file_owners_modes_mtimes": true,
+      "actual_dovecot_dsync_restore": true,
+      "messages": 44,
+      "folders_bytes_flags_internaldates_match": true,
+      "network": "none",
+      "public_ports": false,
+      "existing_vm_containers_preserved": true,
+      "production_modified": false,
+      "image": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d"
+    },
+    "private_key_exported": false,
+    "plaintext_configuration_not_deployed": true
+  },
+  "migration_recovery_offhost": {
+    "ciphertext_sha256": "b1ba29229dbca05d96e0cb464d81ea003de6a51221802ecb18e51922bbacba03",
+    "bytes": 145136,
+    "offhost_decryption_verified": true,
+    "exact_plan_grant_and_scoped_preimage": true,
+    "journal_completed": true,
+    "consumption_record_preserved": true,
+    "all_successor_files_verified": true,
+    "production_rollback_executed": false,
+    "private_key_exported": false
+  },
+  "timer_observations": [
+    {
+      "at": "2026-12-28T14:20:11.072553+00:00",
+      "host": "testbox",
+      "read_only": true,
+      "jobs": {
+        "infra-mail-production-pull": {
+          "scheduled_success_after_migration": false,
+          "timer": {
+            "LastTriggerUSec": "Mon 2026-12-28 15:00:09 CET",
+            "Result": "success",
+            "OnFailure": "",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "LastTriggerUSec_raw": 1798466409934161,
+            "LastTriggerUSecMonotonic_raw": 4594281723996
+          },
+          "service": {
+            "Result": "success",
+            "ExecMainStartTimestamp": "Mon 2026-12-28 15:14:32 CET",
+            "ExecMainExitTimestamp": "Mon 2026-12-28 15:15:17 CET",
+            "ExecMainStatus": "0",
+            "OnFailure": "infra-mail-production-backup-alert.service",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "ExecMainStartTimestamp_raw": 1798467272054842,
+            "ExecMainStartTimestampMonotonic_raw": 4595143844677
+          }
+        }
+      },
+      "offhost_receipt": {
+        "contract": "drumee.mail-production-export/1",
+        "file": "20261228T141253Z-549df09d54b749f58bc47878c7ae3a66.gpg",
+        "sha256": "602c94b5c23c04ebeb073c46160204ebfca21ffced5300c1c11c3d05796eb51f",
+        "bytes": 24530163,
+        "mailboxes": 10,
+        "at": "2026-12-28T14:13:22.192023+00:00",
+        "copied_at": "2026-12-28T14:15:17.098810+00:00",
+        "integrity_verified": true
+      },
+      "offhost_integrity": true,
+      "all_scheduled_success": false
+    }
+  ],
+  "final_r6_closed": false,
+  "pending_controls": [
+    "T11 actual scheduled backup",
+    "T20 actual scheduled offhost copy"
+  ]
+}
