@@ -74,11 +74,12 @@ function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.
       if (stat.bavail * stat.bsize < 67108864 || stat.bavail / stat.blocks < 0.1) throw Error("disk pressure");
     }
   }
-  function accountRate(token) {
+  function accountRate(token, limits) {
     token = token.replace(/-g[0-9]+$/, "");
     const now = Date.now();
-    for (const key of Object.keys(counters.accounts)) if (!counters.accounts[key].some(at => at > now - 60000)) delete counters.accounts[key];
-    const attempts = (counters.accounts[token] || []).filter(at => at > now - 60000), permitted = attempts.length < 60;
+    for (const key of Object.keys(counters.accounts)) if (!counters.accounts[key].some(at => at > now - 86400000)) delete counters.accounts[key];
+    const horizon=limits ? 86400000 : 60000;
+    const attempts=(counters.accounts[token] || []).filter(at => at > now-horizon), permitted=attempts.filter(at=>at>now-60000).length < (limits?.per_minute || 60) && (!limits || attempts.length < limits.per_day);
     if (permitted) attempts.push(now); else counters.rate_limited++;
     counters.accounts[token] = attempts;
     if (stateDirectory) {
@@ -97,7 +98,7 @@ function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.
   const mailbox = (r, value) => r.mailboxes.find(b => b.address === value) || r.mailboxes.find(b => b.id === r.aliases.find(a => a.address === value && a.receive_enabled)?.mailbox_id);
   const domainActive = (r,address) => !r.domain_states || r.domain_states.some(d => d.domain === address.split("@")[1] && d.enabled && !d.deleted);
   function principals(r) {
-    const values = [...r.accounts.filter(a => a.enabled).map(a => ({ token: `acct-${a.id}-g${a.credential_generation}`, envelope: a.envelope_from, header: a.header_from, unhealthy: a.envelope_from.some(value => (!mailbox(r, value)?.receive_enabled || !domainActive(r,mailbox(r,value).address))) || (a.dsn_mailbox_id !== undefined && !r.mailboxes.some(b => b.id === a.dsn_mailbox_id && b.receive_enabled)) })), ...r.mailboxes.filter(b => b.submission_enabled).map(b => ({ token: `mbx-${b.id}-g${b.credential_generation || r.generation}`, envelope: [b.address], header: [b.address] }))];
+    const values = [...r.accounts.filter(a => a.enabled).map(a => ({ token: `acct-${a.id}-g${a.credential_generation}`, envelope: a.envelope_from, header: a.header_from, limits:a.submission_limits, unhealthy: a.envelope_from.some(value => (r.sender_domains || []).includes(value.split("@")[1]) ? !domainActive(r,value) : (!mailbox(r, value)?.receive_enabled || !domainActive(r,mailbox(r,value).address))) || (a.dsn_mailbox_id !== undefined && !r.mailboxes.some(b => b.id === a.dsn_mailbox_id && b.receive_enabled)) })), ...r.mailboxes.filter(b => b.submission_enabled).map(b => ({ token: `mbx-${b.id}-g${b.credential_generation || r.generation}`, envelope: [b.address], header: [b.address] }))];
     const active = address => !r.domain_states || r.domain_states.some(d => d.domain === address.split("@")[1] && d.enabled && !d.deleted);
     return values.map(p => ({...p,envelope:p.envelope.filter(active),header:p.header.filter(active)})).filter(p => p.envelope.length && p.header.length);
   }
@@ -138,7 +139,7 @@ function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.
     }); socket.on("error", () => {});
   });
   const milter = net.createServer(socket => {
-    let buffer = Buffer.alloc(0), macros = {}, envelope = "", headers = [], headerSize = 0;
+    let buffer = Buffer.alloc(0), macros = {}, envelope = "", headers = [], headerSize = 0, recipientCount = 0;
     const reply = (command, data = Buffer.alloc(0)) => { const b = Buffer.concat([Buffer.from(command), data]), n = Buffer.alloc(4); n.writeUInt32BE(b.length); socket.write(Buffer.concat([n, b])); };
     const reject = text => reply("y", Buffer.from(text + "\0"));
     const current = () => principals(registry()).find(x => x.token === (macros["{auth_authen}"] || macros.auth_authen));
@@ -152,8 +153,9 @@ function startPolicy(directory, ports = [10001, 10002, 10003, 10004], host = "0.
           if (cmd === "D") { const fields = data.subarray(1).toString().split("\0"); for (let i = 0; i < fields.length - 1; i += 2) macros[fields[i]] = fields[i + 1]; continue; }
           if (cmd === "O") { const opts = Buffer.alloc(12); opts.writeUInt32BE(6); if (!(data.readUInt32BE(4) & 0x10)) { socket.destroy(); continue; } opts.writeUInt32BE(0x10, 4); reply("O", opts); continue; }
           if (cmd === "Q") { socket.end(); continue; }
-          if (cmd === "A") { envelope = ""; headers = []; headerSize = 0; continue; }
-          if (cmd === "M") { envelope = data.toString().split("\0")[0].replace(/^<|>$/g, "").toLowerCase(); headers = []; headerSize = 0; const a = current(); if (!a) { reject((macros["{auth_authen}"] || macros.auth_authen) ? "421 4.7.0 Credential generation revoked" : "530 5.7.0 Authentication required"); continue; } if (a.unhealthy) { reject("451 4.3.0 DSN mailbox unavailable"); continue; } if (!envelope || !a.envelope.includes(envelope)) { reject("550 5.7.1 Envelope sender unauthorized"); continue; } if (!accountRate(a.token)) { reject("451 4.7.0 Account submission rate exceeded"); continue; } }
+          if (cmd === "A") { envelope = ""; headers = []; headerSize = 0; recipientCount = 0; continue; }
+          if (cmd === "M") { envelope = data.toString().split("\0")[0].replace(/^<|>$/g, "").toLowerCase(); headers = []; headerSize = 0; recipientCount = 0; const a = current(); if (!a) { reject((macros["{auth_authen}"] || macros.auth_authen) ? "421 4.7.0 Credential generation revoked" : "530 5.7.0 Authentication required"); continue; } if (a.unhealthy) { reject("451 4.3.0 DSN mailbox unavailable"); continue; } if (!envelope || !a.envelope.includes(envelope)) { reject("550 5.7.1 Envelope sender unauthorized"); continue; } if (!accountRate(a.token,a.limits)) { reject("451 4.7.0 Account submission rate exceeded"); continue; } }
+          if (cmd === "R" && ++recipientCount > (current()?.limits?.max_recipients || 1000)) { reject("452 4.5.3 Recipient limit exceeded"); continue; }
           if (cmd === "L") { const [name, value] = data.toString().split("\0"); headerSize += data.length; if (headerSize > 65536 || headers.length >= 128) { reject("550 5.6.0 Header limit"); continue; } headers.push([name.toLowerCase(), value]); }
           if (["T", "N", "E"].includes(cmd) && !current()) { reject("421 4.7.0 Credential generation revoked"); continue; }
           if (["T", "N", "E"].includes(cmd) && current().unhealthy) { reject("451 4.3.0 DSN mailbox unavailable"); continue; }

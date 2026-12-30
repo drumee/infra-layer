@@ -9,6 +9,7 @@ function planMailService(spec, resources = {}) {
   const normalized = checked.normalized;
   const registry = V.validateRegistry(resources.registry || { contract: "drumee.mail-registry/1", generation: 1, mailboxes: [], aliases: [], accounts: [] }, normalized);
   registry.domains = normalized.delivery.local_delivery === false ? [] : normalized.domains.filter(d => !normalized.domain_states || normalized.domain_states.some(x => x.domain === d && x.enabled && !x.deleted));
+  if (normalized.sender_domains) registry.sender_domains = normalized.sender_domains;
   registry.service_hostname = normalized.hostname;
   if (normalized.security) registry.security = normalized.security;
   if (normalized.domain_states) registry.domain_states = normalized.domain_states;
@@ -360,7 +361,7 @@ function activateMailRegistry(prepared, context) {
     const oldSMTP = F.read(priv + "/generation-" + previous.generation + "/smtp.passwd").toString().split("\n"), newSMTP = F.read(priv + "/generation-" + next.generation + "/smtp.passwd").toString().split("\n");
     for (const account of next.accounts) {
       const old = previous.accounts.find(a => a.id === account.id);
-      const changed = old && (V.digest([old.enabled, old.envelope_from, old.header_from, old.dsn_mailbox_id]) !== V.digest([account.enabled, account.envelope_from, account.header_from, account.dsn_mailbox_id]) || oldSMTP.find(x => x.startsWith(account.id + ":")) !== newSMTP.find(x => x.startsWith(account.id + ":")));
+      const changed = old && (V.digest([old.enabled, old.envelope_from, old.header_from, old.dsn_mailbox_id, old.submission_limits]) !== V.digest([account.enabled, account.envelope_from, account.header_from, account.dsn_mailbox_id, account.submission_limits]) || oldSMTP.find(x => x.startsWith(account.id + ":")) !== newSMTP.find(x => x.startsWith(account.id + ":")));
       if (old && account.credential_generation < old.credential_generation || changed && account.credential_generation <= old.credential_generation || !old && !resume && account.credential_generation <= (generations[account.id] || 0)) V.fail("MAIL_CREDENTIAL_GENERATION_REQUIRED");
       generations[account.id] = Math.max(generations[account.id] || 0, account.credential_generation);
     }
@@ -844,6 +845,15 @@ function planMailIdentityChange(previous,hostname) { return require("./domains")
 function changeMailDomains(current,previous,next,context) { return require("./domains").change(domainHooks(),current,previous,next,context); }
 function upgradeMailService(current,next,context) { return require("./domains").change(domainHooks(),current,next,next,{...context,runtime_upgrade:true}); }
 function recoverMailDomainChange(current,decision,context) { return require("./domains").recover(domainHooks(),current,decision,context); }
+// Operator-only snapshot for an explicitly authorized registry projection. Contains
+// credential verifiers: callers must retain it privately and never log it.
+function snapshotMailRegistry(current,context) {
+  if(context?.authorized!==true)V.fail("MAIL_ACTIVATION_UNAUTHORIZED");
+  if(current.professional_activation) Professional.prepared(current,context,nativeCommand);
+  else if(context?.acceptance!==true)V.fail("MAIL_DOMAIN_TARGET_QUALIFICATION_REQUIRED");
+  verifyPrepared(current);verifyRuntime(current);
+  return mailLock(current.root,()=>outboundRegistrySnapshot(current,JSON.parse(F.read(current.root+"/durable/registry/public/current.json"))));
+}
 function outboundRegistrySnapshot(current, registry) {
   const root = current.root, state = root + "/durable/operator-state";
   let active = current;
@@ -901,4 +911,4 @@ function switchMailOutbound(current, previousPlan, nextPlan, context) {
     return next;
   });
 }
-module.exports = { planMailSubmissionSources, planMailIdentityChange, upgradeMailService, backupMailMailbox, restoreMailMailbox, planMailDomainChange, changeMailDomains, recoverMailDomainChange, switchMailOutbound, rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };
+module.exports = { snapshotMailRegistry, planMailSubmissionSources, planMailIdentityChange, upgradeMailService, backupMailMailbox, restoreMailMailbox, planMailDomainChange, changeMailDomains, recoverMailDomainChange, switchMailOutbound, rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };

@@ -1,15 +1,15 @@
 export interface Mailbox { id: string; address: string; quota_bytes: number; receive_enabled: boolean; imap_enabled: boolean; submission_enabled: boolean; credential_generation?: number }
 export interface Alias { address: string; mailbox_id: string; receive_enabled: boolean }
-export interface Account { id: string; enabled: boolean; credential_generation: number; envelope_from: string[]; header_from: string[]; dsn_mailbox_id?: string }
-export interface Registry { contract: 'drumee.mail-registry/1'; generation: number; mailboxes: Mailbox[]; aliases: Alias[]; accounts: Account[]; domains?: string[]; service_hostname?: string; domain_states?: {domain:string;enabled:boolean;deleted:boolean}[]; security?: {auth_attempts:number;auth_window_seconds:number} }
+export interface Account { id: string; enabled: boolean; credential_generation: number; envelope_from: string[]; header_from: string[]; dsn_mailbox_id?: string; submission_limits?: {per_minute:number;per_day:number;max_recipients:number} }
+export interface Registry { contract: 'drumee.mail-registry/1'; generation: number; mailboxes: Mailbox[]; aliases: Alias[]; accounts: Account[]; domains?: string[]; sender_domains?: string[]; service_hostname?: string; domain_states?: {domain:string;enabled:boolean;deleted:boolean}[]; security?: {auth_attempts:number;auth_window_seconds:number} }
 export interface MailServiceSpec {
   contract: 'drumee.mail-service/1';
   deployment: { id: string; project: string; root: string; backup_root: string; owner_uid: number; owner_gid: number; images: Record<'postfix'|'dovecot'|'opendkim'|'helper', string> };
-  hostname: string; domains: string[]; domain_states?: {domain:string;enabled:boolean;deleted:boolean}[]; ip_family?: 'ipv4';
+  hostname: string; domains: string[]; sender_domains?: string[]; domain_states?: {domain:string;enabled:boolean;deleted:boolean}[]; ip_family?: 'ipv4';
   networks: { dns_servers?:string[]; edge_subnet: string; edge_gateway: string; private_submission: { address: string; port: number; allowed_sources: string[] } };
   listeners: Record<'smtp25'|'submission587'|'submissions465'|'imaps993', { enabled?: boolean; address: string }>;
   tls: { provider: 'provided'; certificate_ref: string; key_ref: string; client_ca_ref: string; minimum: 'TLSv1.2'; renew_before_days?: number };
-  outbound: { mode: 'direct-mx'|'smarthost'; smarthost?: {host:string;port:number;user:string;password_ref:string}; tls?: 'opportunistic'|'required-verify'; require_verify_domains?: string[]; maximal_queue_lifetime_seconds?: number; bounce_queue_lifetime_seconds?: number; minimal_backoff_seconds?: number; maximal_backoff_seconds?: number; queue_run_delay_seconds?: number };
+  outbound: { mode: 'direct-mx'|'smarthost'; smarthost?: {host:string;port:number;user:string;password_ref:string}; tls?: 'opportunistic'|'required-verify'; require_verify_domains?: string[]; sender_domains?: string[]; maximal_queue_lifetime_seconds?: number; bounce_queue_lifetime_seconds?: number; minimal_backoff_seconds?: number; maximal_backoff_seconds?: number; queue_run_delay_seconds?: number };
   delivery: { local_delivery?:boolean; transport: 'lmtp-unix'; layout: 'maildir-by-id'; quota_failure: 'temporary'; default_quota_bytes?: number; message_size_bytes?: number };
   dkim: { domain: string; selector: string; key_ref: string }[];
   mailbox_backup?: 'doveadm-dsync';
@@ -58,7 +58,7 @@ export function rebindMailServiceStorage(prepared: PreparedMail, context: {autho
 export function switchMailOutbound(current:PreparedMail, previous:MailPlan, next:MailPlan, context:MailMaintenanceContext):PreparedMail;
 
 /** Sealed configuration change; native execution is a cold maintenance operation. */
-export function planMailDomainChange(previous:MailPlan,input:{domain:string;action:'create'|'enable'|'disable'|'delete'|'rotate-dkim';selector?:string;key_ref?:string;key_file?:string}):MailPlan;
+export function planMailDomainChange(previous:MailPlan,input:{domain:string;action:'create'|'create-sender'|'enable'|'disable'|'delete'|'rotate-dkim';selector?:string;key_ref?:string;key_file?:string}):MailPlan;
 export function planMailSubmissionSources(previous:MailPlan,sources:string[]):MailPlan;
 export function planMailIdentityChange(previous:MailPlan,hostname:string):MailPlan;
 export function changeMailDomains(current:PreparedMail,previous:MailPlan,next:MailPlan,context:MailMaintenanceContext):PreparedMail;
@@ -72,3 +72,6 @@ export interface ProfessionalActivationReceipt {
 }
 export interface MailMaintenanceContext {authorized:true;acceptance?:true;professional?:ProfessionalActivationReceipt;next_professional?:ProfessionalActivationReceipt;maintenance_id?:string;identity_change?:boolean;submission_sources_change?:boolean}
 export function upgradeMailService(current:PreparedMail,next:MailPlan,context:MailMaintenanceContext):PreparedMail;
+
+/** Administrative sensitive snapshot; never log or expose over a network API. */
+export function snapshotMailRegistry(current: PreparedMail, context: unknown): unknown;

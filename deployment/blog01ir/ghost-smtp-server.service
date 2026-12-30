@@ -1,0 +1,30 @@
+[Unit]
+Description=WireGuard to existing authenticated submission byte connector
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=23101
+Group=23101
+UMask=0077
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/ghost-smtp/connector.py --config /etc/ghost-smtp/server.json
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET
+MemoryMax=64M
+CPUQuota=20%
+TasksMax=16
+LimitNOFILE=64
+
+[Install]
+WantedBy=multi-user.target

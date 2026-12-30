@@ -1,0 +1,45 @@
+{
+  "services": {
+    "ghost": {
+      "environment": {
+        "mail__transport": "SMTP",
+        "mail__from": "${SMTP_FROM:?Confirmed real sender required}",
+        "mail__options__host": "127.0.0.1",
+        "mail__options__port": "1588",
+        "mail__options__secure": "false",
+        "mail__options__requireTLS": "true",
+        "mail__options__ignoreTLS": "false",
+        "mail__options__tls__rejectUnauthorized": "true",
+        "mail__options__tls__servername": "mail.oxymot.fr",
+        "mail__options__tls__minVersion": "TLSv1.2",
+        "mail__options__auth__user": "ghost-somanos",
+        "mail__options__auth__pass_FILE": "/run/secrets/smtp_password",
+        "mail__options__connectionTimeout": "10000",
+        "mail__options__greetingTimeout": "10000",
+        "mail__options__socketTimeout": "60000",
+        "mail__options__logger": "false",
+        "mail__options__debug": "false"
+      },
+      "secrets": ["smtp_password"]
+    },
+    "smtp-link": {
+      "image": "ghost:6.85.1-bookworm@sha256:ed828750b117c82aa6d35fcb65e8581df2ac68a1820bc4cd10a0d81df1449295",
+      "entrypoint": ["node", "/connector/loopback.cjs"],
+      "user": "23100:23100",
+      "network_mode": "service:ghost",
+      "read_only": true,
+      "restart": "unless-stopped",
+      "cap_drop": ["ALL"],
+      "security_opt": ["no-new-privileges:true"],
+      "volumes": [
+        {"type":"bind","source":"./relay-candidate/loopback.cjs","target":"/connector/loopback.cjs","read_only":true,"bind":{"create_host_path":false}},
+        {"type":"bind","source":"/run/ghost-smtp","target":"/run/ghost-smtp","read_only":true,"bind":{"create_host_path":false}}
+      ],
+      "mem_limit": "64m",
+      "cpus": 0.1,
+      "pids_limit": 32,
+      "logging": {"driver":"json-file","options":{"max-size":"2m","max-file":"3"}}
+    }
+  },
+  "secrets": {"smtp_password":{"file":"${BLOG_HOME:-.}/secrets/smtp-password"}}
+}

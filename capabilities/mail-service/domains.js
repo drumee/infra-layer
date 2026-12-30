@@ -5,15 +5,15 @@ const F = require("../../lib/filesystem-safety"), V = require("./validation"), P
 function plan(api, previous, input) {
   api.checkedPlan(previous);
   if (!previous.spec.security) V.fail("MAIL_DOMAIN_SECURITY_REQUIRED");
-  if (!input || Object.keys(input).some(k => !["domain","action","selector","key_ref","key_file"].includes(k)) || !V.hostname(input.domain) || !["create","enable","disable","delete","rotate-dkim"].includes(input.action)) V.fail("MAIL_DOMAIN_OPERATION_INVALID");
+  if (!input || Object.keys(input).some(k => !["domain","action","selector","key_ref","key_file"].includes(k)) || !V.hostname(input.domain) || !["create","create-sender","enable","disable","delete","rotate-dkim"].includes(input.action)) V.fail("MAIL_DOMAIN_OPERATION_INVALID");
   const spec = structuredClone(previous.spec), registry = structuredClone(previous.registry), sources = structuredClone(previous.secret_sources);
-  spec.domain_states ||= spec.domains.map(domain => ({domain,enabled:true,deleted:false}));
+  spec.domain_states ||= [...spec.domains,...(spec.sender_domains || [])].map(domain => ({domain,enabled:true,deleted:false}));
   let state = spec.domain_states.find(x => x.domain === input.domain);
-  if (input.action === "create") {
+  if (["create","create-sender"].includes(input.action)) {
     if (state) V.fail("MAIL_DOMAIN_EXISTS");
-    state = {domain:input.domain,enabled:true,deleted:false};spec.domain_states.push(state);spec.domains.push(input.domain);
+    state = {domain:input.domain,enabled:true,deleted:false};spec.domain_states.push(state);if(input.action==="create-sender") (spec.sender_domains ||= []).push(input.domain);else spec.domains.push(input.domain);
   } else if (!state || state.deleted) V.fail("MAIL_DOMAIN_NOT_FOUND");
-  if (["create","rotate-dkim"].includes(input.action)) {
+  if (["create","create-sender","rotate-dkim"].includes(input.action)) {
     if (!/^[a-z][a-z0-9-]{0,62}$/.test(input.selector || "") || !/^secret:[a-z][a-z0-9-]*\/[a-z][a-z0-9-]*$/.test(input.key_ref || "") || typeof input.key_file !== "string" || !path.isAbsolute(input.key_file) || path.normalize(input.key_file) !== input.key_file) V.fail("MAIL_DOMAIN_KEY_INVALID");
     if (spec.dkim.some(d => d.key_ref === input.key_ref)) V.fail("MAIL_DOMAIN_KEY_CONFLICT");
     F.read(input.key_file, true);
@@ -24,7 +24,7 @@ function plan(api, previous, input) {
   if (input.action === "disable") state.enabled = false;
   if (input.action === "enable") state.enabled = true;
   if (input.action === "delete") { state.enabled = false; state.deleted = true; }
-  delete registry.domain_states;delete registry.domains;
+  delete registry.domain_states;delete registry.domains;delete registry.sender_domains;
   return api.planMailService(spec,{registry,secret_sources:sources});
 }
 function identityPlan(api, previous, hostname) {
@@ -41,7 +41,7 @@ function submissionSourcesPlan(api, previous, sources) {
   const next=api.planMailService(spec,{registry:previous.registry,secret_sources:previous.secret_sources});
   if (!next.applicable) V.fail("MAIL_SUBMISSION_SOURCES_INVALID");return next;
 }
-function invariant(spec) { const result=structuredClone(spec);for(const field of ["domains","domain_states","dkim"])delete result[field];return result; }
+function invariant(spec) { const result=structuredClone(spec);for(const field of ["domains","sender_domains","domain_states","dkim"])delete result[field];return result; }
 function transitionScope(spec, identityChange, sourceChange = false) {
   if (sourceChange) { const result=structuredClone(spec);delete result.networks.private_submission.allowed_sources;return result; }
   if (!identityChange) return invariant(spec);

@@ -1,0 +1,34 @@
+[Unit]
+Description=Ghost-specific Unix to WireGuard SMTP byte connector
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=23101
+Group=23100
+UMask=0007
+RuntimeDirectory=ghost-smtp
+RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=yes
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/ghost-smtp/connector.py --config /etc/ghost-smtp/client.json
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET
+ReadWritePaths=/run/ghost-smtp
+MemoryMax=64M
+CPUQuota=20%
+TasksMax=16
+LimitNOFILE=64
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,345 @@
+{
+  "productionModified": false,
+  "integratedCandidateQualified": false,
+  "suites": {
+    "protocol": {
+      "status": "PASS_PROTOCOL",
+      "privateReceiptSHA256": "369910a61d59f677edf417efb30a889426c80255902d62ea24931e6021fa40d9",
+      "checks": [
+        {
+          "name": "exact-ghost-nodemailer-verified-through-full-private-chain",
+          "pass": true
+        },
+        {
+          "name": "wrong-name-refused",
+          "pass": true
+        },
+        {
+          "name": "untrusted-refused",
+          "pass": true
+        },
+        {
+          "name": "bad-password-refused",
+          "pass": true
+        },
+        {
+          "name": "no-auth-refused",
+          "pass": true
+        },
+        {
+          "name": "bad-envelope-refused",
+          "pass": true
+        },
+        {
+          "name": "bad-header-refused",
+          "pass": true
+        },
+        {
+          "name": "transactional-message-accepted",
+          "pass": true
+        },
+        {
+          "name": "accepted-by-isolated-recipient-not-merely-relay-250",
+          "pass": true
+        },
+        {
+          "name": "somanos-dkim-native-verification",
+          "pass": true
+        },
+        {
+          "name": "from-envelope-dkim-domain-alignment",
+          "pass": true
+        },
+        {
+          "name": "existing-oxymot-account-delivers",
+          "pass": true
+        },
+        {
+          "name": "existing-oxymot-dkim-preserved",
+          "pass": true
+        },
+        {
+          "name": "dedicated-quota-first-message",
+          "pass": true
+        },
+        {
+          "name": "server-side-minute-quota-enforced",
+          "pass": true
+        },
+        {
+          "name": "quota-survives-policy-recreation",
+          "pass": true
+        },
+        {
+          "name": "sender-domain-excluded-from-local-reception",
+          "pass": true
+        },
+        {
+          "name": "all-local-delivery-queues-drain",
+          "pass": true
+        },
+        {
+          "name": "policy-logs-never-contain-passwords",
+          "pass": true
+        }
+      ]
+    },
+    "isolation": {
+      "status": "PASS_ISOLATION",
+      "privateReceiptSHA256": "f1a2b1baf245f5e3ef7662b0fc8d0f52ce5c6f8337dd8f3397ad3d90bab61208",
+      "checks": [
+        {
+          "name": "designated-host-uid-reaches-private-smtp",
+          "pass": true
+        },
+        {
+          "name": "root-not-designated-cannot-initiate-tunnel-smtp",
+          "pass": true
+        },
+        {
+          "name": "unapproved-tunnel-port-22-denied",
+          "pass": true
+        },
+        {
+          "name": "unapproved-tunnel-port-25-denied",
+          "pass": true
+        },
+        {
+          "name": "unapproved-tunnel-port-587-denied",
+          "pass": true
+        },
+        {
+          "name": "unapproved-tunnel-port-3306-denied",
+          "pass": true
+        },
+        {
+          "name": "reverse-application-initiation-denied",
+          "pass": true
+        },
+        {
+          "name": "server-exact-static-docker-backend-allowed",
+          "pass": true
+        },
+        {
+          "name": "server-other-docker-port-denied",
+          "pass": true
+        },
+        {
+          "name": "server-public-smtp-egress-denied",
+          "pass": true
+        },
+        {
+          "name": "even-root-rejected-by-unix-peer-credentials",
+          "pass": true
+        },
+        {
+          "name": "full-client-still-valid-after-negative-probes",
+          "pass": true
+        },
+        {
+          "name": "tunnel-down-fails-closed-without-public-fallback",
+          "pass": true
+        },
+        {
+          "name": "reconnect-after-tunnel-interruption",
+          "pass": true
+        },
+        {
+          "name": "host-connectors-restart-without-stale-uds-mount",
+          "pass": true
+        },
+        {
+          "name": "sidecar-restarts-independently",
+          "pass": true
+        },
+        {
+          "name": "rollback-original-runtime-diagnostics-work",
+          "pass": true
+        },
+        {
+          "name": "rollback-original-policy-denies-smtp",
+          "pass": true
+        },
+        {
+          "name": "reapply-reviewed-flow-after-rollback",
+          "pass": true
+        },
+        {
+          "name": "vpn-key-identities-never-changed",
+          "pass": true
+        },
+        {
+          "name": "host-default-route-unchanged",
+          "pass": true
+        },
+        {
+          "name": "host-forwarding-settings-unchanged",
+          "pass": true
+        },
+        {
+          "name": "preexisting-neighbor-container-identities-and-start-times-preserved",
+          "pass": true
+        },
+        {
+          "name": "no-debug-firewall-table-remains",
+          "pass": true
+        },
+        {
+          "name": "completed",
+          "pass": true
+        }
+      ]
+    },
+    "provider-life": {
+      "status": "PASS_PROVIDER_LIFECYCLE",
+      "privateReceiptSHA256": "129f243c9580029c89d9684b93990b21629f8af5214666d66610ff4417e9cf99",
+      "checks": [
+        {
+          "name": "legacy-smtp-provider-starts",
+          "pass": true
+        },
+        {
+          "name": "cold-sdk-upgrade-and-sender-domain-enrollment",
+          "pass": true
+        },
+        {
+          "name": "original-config-preimage-preserved",
+          "pass": true
+        },
+        {
+          "name": "readonly-config-mode-preserved",
+          "pass": true
+        },
+        {
+          "name": "dedicated-account-with-envelope-author-and-quota",
+          "pass": true
+        },
+        {
+          "name": "other-identities-remain",
+          "pass": true
+        },
+        {
+          "name": "revocation-independent",
+          "pass": true
+        }
+      ]
+    },
+    "provider-rollback": {
+      "status": "PASS_PROVIDER_ROLLBACK",
+      "privateReceiptSHA256": "f38848640d9d85a32ed796bad5ad9a5b0096c970434fdc0789f733efcd1686f9",
+      "checks": [
+        {
+          "name": "revoked-credential-rejected-and-old-auth-still-valid",
+          "pass": true
+        },
+        {
+          "name": "legacy-runtime-code-and-transport-restored",
+          "pass": true
+        },
+        {
+          "name": "mailbox-and-alias-identities-preserved",
+          "pass": true
+        },
+        {
+          "name": "original-provider-config-retained-verbatim",
+          "pass": true
+        },
+        {
+          "name": "operator-config-restored-to-original",
+          "pass": true
+        },
+        {
+          "name": "restored-runtime-passes-native-guards",
+          "pass": true
+        }
+      ]
+    },
+    "managed-compatibility": {
+      "status": "INTEGRATION_BLOCK_CONFIRMED",
+      "privateReceiptSHA256": "859e738564727d4ac2ba7382169caa0ba0b38548e5559d1e72cd5735e319e513",
+      "checks": [
+        {
+          "name": "exact-58-file-frozen-sdk-verifies",
+          "pass": true
+        },
+        {
+          "name": "unaltered-producer-refuses-replaced-sdk",
+          "pass": true
+        },
+        {
+          "name": "frozen-administration-does-not-project-submission-limits",
+          "pass": true
+        },
+        {
+          "name": "frozen-administration-refuses-foreign-sender-domain",
+          "pass": true
+        },
+        {
+          "name": "managed-state-does-not-match-native-quota-account",
+          "pass": true
+        },
+        {
+          "name": "prototype-fails-closed-on-managed-provider",
+          "pass": true
+        },
+        {
+          "name": "completed",
+          "pass": true
+        }
+      ],
+      "changedFrozenMembers": [
+        "capabilities/mail-service/domains.js",
+        "capabilities/mail-service/index.js",
+        "capabilities/mail-service/policy.js",
+        "capabilities/mail-service/validation.js",
+        "package.json",
+        "capabilities/mail-service/schema.json",
+        "capabilities/mail-service/index.d.ts"
+      ]
+    }
+  },
+  "unit": {
+    "tests": 450,
+    "pass": 450,
+    "fail": 0,
+    "logSHA256": "11da091dedb1a4843b883c946198ced2564c346d892c812f04a7d3259d9103ce"
+  },
+  "policy": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0
+  },
+  "publicServices": {
+    "at": "2026-12-30T20:05:03.567984+00:00",
+    "productionModified": false,
+    "authenticationAttempts": 0,
+    "messagesSent": 0,
+    "http": [
+      {
+        "url": "https://oxymot.fr/",
+        "status": 200,
+        "final": "https://oxymot.fr/"
+      },
+      {
+        "url": "https://somanos.com/",
+        "status": 200,
+        "final": "https://somanos.com/"
+      },
+      {
+        "url": "https://somanos.com/blog/",
+        "status": 200,
+        "final": "https://somanos.com/blog/"
+      }
+    ],
+    "smtp": {
+      "tls": "TLSv1.3",
+      "certificateDERsha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad",
+      "ehloStatus": 250
+    },
+    "imaps": {
+      "tls": "TLSv1.3",
+      "greetingOK": true,
+      "noopOK": true
+    }
+  }
+}
