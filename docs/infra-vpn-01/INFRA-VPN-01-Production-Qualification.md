@@ -1,5 +1,15 @@
 # INFRA-VPN-01 — Production qualification status
 
+## Current update — 30 December 2026
+
+The scheduled MAIL gate has now been verified successfully: [actual timer/export/copy verification](MAIL-Timers-Verification-20261230.md). Source/copy hashes, all inner payloads, real scheduled invocations, nominal monitoring and trusted SMTP/IMAPS checks pass. The candidate and conditional authorization remain valid and unchanged.
+
+**Current VPN status remains `INFRA_VPN_01_BLOCKED` at changed neighbour preflight, not at the former timer gate.** A refreshed audit observes 16 Oxymot containers, including three newly added CRM components marked unhealthy (server, database and Redis). Their cause/operational baseline is not qualified here. They are preserved unchanged; no CRM remediation or production VPN change was performed. Record/review this unexpected state under the instruction to suspend for uncontrolled risk before modifying networking. No new candidate approval is requested merely because time has passed.
+
+The earlier December 28 readiness snapshot below is retained as historical evidence. Its pending-timer statement has been superseded by the verification above; it is not the current MAIL status.
+
+## Historical checkpoint — 28 December 2026
+
 **Verdict: `INFRA_VPN_01_BLOCKED` at the user's conditional MAIL-07C-R gate.** The exact candidate and production plan are accepted. This report records read-only readiness at 2026-12-28T20:40:34.366870+00:00; the VPN is **not deployed**. No package, key, interface, route, firewall rule, VPN unit or health timer was added to either production VPS.
 
 ## Authorization received and unchanged candidate

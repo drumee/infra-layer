@@ -1,0 +1,222 @@
+{
+  "scope": "Actual scheduled MAIL timer verification; no VPN production deployment",
+  "conditions": {
+    "scheduled_backup": true,
+    "export_matches_backup_run": true,
+    "scheduled_copy": true,
+    "copy_matches_source": true,
+    "decrypted_manifest_integrity": true,
+    "monitoring_nominal": true,
+    "smtp_imaps": true
+  },
+  "mail_timer_gate_pass": true,
+  "source": {
+    "backup": {
+      "timer": {
+        "NextElapseUSecRealtime": "Thu 2026-12-31 01:15:00 UTC",
+        "LastTriggerUSec": "Wed 2026-12-30 01:15:15 UTC",
+        "Result": "success",
+        "Id": "infra-mail-pilot-backup.timer",
+        "TriggeredBy": "",
+        "ActiveState": "active",
+        "UnitFileState": "enabled",
+        "InvocationID": "4db5a8dcbc714b00825fc591266353b8",
+        "LastTriggerUSec_raw": 1798593315363392
+      },
+      "service": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Wed 2026-12-30 01:15:15 UTC",
+        "ExecMainExitTimestamp": "Wed 2026-12-30 01:15:47 UTC",
+        "ExecMainStatus": "0",
+        "Id": "infra-mail-pilot-backup.service",
+        "TriggeredBy": "infra-mail-pilot-backup.timer",
+        "ActiveState": "inactive",
+        "UnitFileState": "static",
+        "InvocationID": "335bbe44f4da44f2b5cdc3a279ebbaec",
+        "ExecMainStartTimestamp_raw": 1798593315364747,
+        "ExecMainExitTimestamp_raw": 1798593347772061
+      },
+      "scheduled_success_after_migration": true
+    },
+    "monitor": {
+      "timer": {
+        "NextElapseUSecRealtime": "",
+        "LastTriggerUSec": "Wed 2026-12-30 13:19:22 UTC",
+        "Result": "success",
+        "Id": "infra-mail-pilot-monitor.timer",
+        "TriggeredBy": "",
+        "ActiveState": "active",
+        "UnitFileState": "enabled",
+        "InvocationID": "55043217935542e0a65e2ae09e396b80",
+        "LastTriggerUSec_raw": 1798636762100793
+      },
+      "service": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Wed 2026-12-30 13:19:22 UTC",
+        "ExecMainExitTimestamp": "Wed 2026-12-30 13:19:22 UTC",
+        "ExecMainStatus": "0",
+        "Id": "infra-mail-pilot-monitor.service",
+        "TriggeredBy": "infra-mail-pilot-monitor.timer",
+        "ActiveState": "inactive",
+        "UnitFileState": "static",
+        "InvocationID": "36bf7787a21b4c628a6362b3f5185043",
+        "ExecMainStartTimestamp_raw": 1798636762102259,
+        "ExecMainExitTimestamp_raw": 1798636762267362
+      },
+      "scheduled_success_after_migration": true
+    },
+    "monitor_last_report": {
+      "at": "2026-12-30T13:19:22.259356+00:00",
+      "critical": [],
+      "warnings": [],
+      "pilot_only_stop": false
+    },
+    "monitor_nominal": true,
+    "source_export": {
+      "contract": "drumee.mail-production-export/1",
+      "file": "20261230T011515Z-58329107cf204acfa3ef627d99a0a353.gpg",
+      "sha256": "6431cce74ed7ac19189309005540354ee90abb0b1f916076aa6ad27bab888649",
+      "bytes": 24886338,
+      "mailboxes": 11,
+      "at": "2026-12-30T01:15:46.829808+00:00"
+    },
+    "export_hash_verified": true,
+    "export_count_matches_registry": true,
+    "export_matches_service_window": true,
+    "new_scheduled_backup_proven": true,
+    "local_mail_gate_pass": true
+  },
+  "offhost": {
+    "pull": {
+      "timer": {
+        "NextElapseUSecRealtime": "Wed 2026-12-30 15:00:52 CET",
+        "LastTriggerUSec": "Wed 2026-12-30 14:00:58 CET",
+        "Result": "success",
+        "Id": "infra-mail-production-pull.timer",
+        "TriggeredBy": "",
+        "ActiveState": "active",
+        "UnitFileState": "enabled",
+        "InvocationID": "b58fe3e406ad411ba97e1c106064db7b",
+        "LastTriggerUSec_raw": 1798635658142993
+      },
+      "service": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Wed 2026-12-30 14:00:58 CET",
+        "ExecMainExitTimestamp": "Wed 2026-12-30 14:01:52 CET",
+        "ExecMainStatus": "0",
+        "Id": "infra-mail-production-pull.service",
+        "TriggeredBy": "infra-mail-production-pull.timer",
+        "ActiveState": "inactive",
+        "UnitFileState": "static",
+        "InvocationID": "8e3c9a0dda2548939f9a18937fba4d8c",
+        "ExecMainStartTimestamp_raw": 1798635658146875,
+        "ExecMainExitTimestamp_raw": 1798635712163674
+      },
+      "scheduled_success_after_migration": true
+    },
+    "offhost_export": {
+      "contract": "drumee.mail-production-export/1",
+      "file": "20261230T011515Z-58329107cf204acfa3ef627d99a0a353.gpg",
+      "sha256": "6431cce74ed7ac19189309005540354ee90abb0b1f916076aa6ad27bab888649",
+      "bytes": 24886338,
+      "mailboxes": 11,
+      "at": "2026-12-30T01:15:46.829808+00:00",
+      "copied_at": "2026-12-30T13:01:52.155781+00:00",
+      "integrity_verified": true
+    },
+    "offhost_hash_verified": true,
+    "copy_matches_scheduled_service_window": true,
+    "inner_payload_integrity_verified": true
+  },
+  "integrity": {
+    "at": "2026-12-30T13:20:25.637365+00:00",
+    "receipt": {
+      "contract": "drumee.mail-production-export/1",
+      "file": "20261230T011515Z-58329107cf204acfa3ef627d99a0a353.gpg",
+      "sha256": "6431cce74ed7ac19189309005540354ee90abb0b1f916076aa6ad27bab888649",
+      "bytes": 24886338,
+      "mailboxes": 11,
+      "at": "2026-12-30T01:15:46.829808+00:00",
+      "copied_at": "2026-12-30T13:01:52.155781+00:00",
+      "integrity_verified": true
+    },
+    "ciphertext_integrity": true,
+    "custodian_decryption": true,
+    "outer_manifest_integrity": true,
+    "inner_file_integrity": true,
+    "complete_snapshots": 11,
+    "files_verified": 370,
+    "messages_verified_without_disclosure": 197,
+    "private_key_exported": false,
+    "plaintext_written_to_disk": false,
+    "restore_executed": false,
+    "services_started_manually": false
+  },
+  "external": {
+    "at": "2026-12-30T13:20:56.066202+00:00",
+    "smtp": {
+      "ehlo": 250,
+      "ehlo_name": "mail.oxymot.fr",
+      "starttls": 220,
+      "ehlo_after_tls": 250,
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "imaps": {
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "unauthenticated_noop": "OK",
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "sites": {
+      "https://oxymot.fr/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/"
+      },
+      "https://oxymot.fr/blog/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/blog/"
+      },
+      "https://somanos.com/": {
+        "status": 200,
+        "final_url": "https://somanos.com/"
+      },
+      "https://somanos.com/blog/": {
+        "status": 200,
+        "final_url": "https://somanos.com/blog/"
+      }
+    }
+  },
+  "services_started_manually": false,
+  "vpn_deployment_performed": false,
+  "network_preflight_observations": {
+    "oxymot_container_count": 16,
+    "new_crm_unhealthy": [
+      {
+        "name": "/oxymot-crm-prod-server-1",
+        "id": "25fb536ba6b3d43a1dff0a3828e97e634d6563361fb1b01fbba2d7e7fa1b65eb",
+        "started": "2026-12-29T15:27:05.552955479Z",
+        "health": "unhealthy"
+      },
+      {
+        "name": "/oxymot-crm-prod-db-1",
+        "id": "a469294820a7a4fa5ab589f73d46ea64edd503ed188641232d45b41d0f903b42",
+        "started": "2026-12-29T15:26:59.879617389Z",
+        "health": "unhealthy"
+      },
+      {
+        "name": "/oxymot-crm-prod-redis-1",
+        "id": "db61e635bf25ad5729c05cf76b9ffb6214fe141d27d9f37bc08e57a86d0f369b",
+        "started": "2026-12-29T15:26:59.707484612Z",
+        "health": "unhealthy"
+      }
+    ],
+    "action": "Preserve unchanged; review changed neighbouring-service baseline before network intervention"
+  },
+  "limits": [
+    "No selective restoration of the December 30 export performed",
+    "Not a complete MAIL-07C-R or VPN production PASS",
+    "Initial testbox MX/AAAA query timeouts resolved on a read-only retry"
+  ]
+}

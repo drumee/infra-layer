@@ -1,6 +1,6 @@
 # INFRA-VPN-01
 
-**Candidate accepted and conditionally authorized. Production is blocked only at the unfulfilled MAIL-07C-R gate; no VPN is installed.** See [current production qualification status](INFRA-VPN-01-Production-Qualification.md).
+**Candidate accepted and conditionally authorized. The MAIL timer gate now passes.** See [December 30 timer verification](MAIL-Timers-Verification-20261230.md) and [current production-preflight status](INFRA-VPN-01-Production-Qualification.md). No VPN is deployed; new neighbouring CRM health alerts are preserved for review before network changes.
 
 - [Audit](INFRA-VPN-01-Audit.md)
 - [Architecture and addressing](INFRA-VPN-01-Architecture.md)
