@@ -1,3 +1,9 @@
+# 0.1.0-alpha.8-mail08.2 — Unpublished recovery compatibility correction
+
+- Permit owner maintenance after a released checkpoint only when its fence still
+  matches the exact storage device and inode; retain active and divergent fences.
+- Use the same native recovery predicate for lifecycle, domain and outbound changes.
+
 # 0.1.0-alpha.8-mail08.1 — Unpublished MAIL-08 candidate
 
 - Add an additive versioned administrative capability contract and a native

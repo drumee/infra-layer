@@ -83,6 +83,12 @@ function commit(root, prepared, registry) {
   F.atomic(state+"/runtime-revision",prepared.revision);
   F.atomic(state+"/prepared.json",JSON.stringify(prepared));
 }
+function assertReleasedRecovery(root,code="MAIL_RECOVERY_REQUIRED") {
+  const file=root+"/recovery-fence.json";
+  if(!fs.existsSync(file))return;
+  const fence=JSON.parse(F.read(file)),stat=fs.statSync(root);
+  if(fence.phase!=="released"||fence.device!==stat.dev||fence.inode!==stat.ino)V.fail(code);
+}
 function change(api, current, previous, next, context) {
   if (context?.identity_change === true && context?.submission_sources_change === true) V.fail("MAIL_DOMAIN_SCOPE_MISMATCH");
   if(context?.authorized!==true||(!current.professional_activation && context.acceptance!==true)||current.private_activation)V.fail("MAIL_DOMAIN_TARGET_QUALIFICATION_REQUIRED");
@@ -97,7 +103,8 @@ function change(api, current, previous, next, context) {
   if(V.digest(identities(previous.registry))!==V.digest(identities(next.registry)))V.fail("MAIL_DOMAIN_SCOPE_MISMATCH");
   return api.lock(current.root,()=>{
     const root=current.root,state=root+"/durable/operator-state",journal=state+"/domain-transition.json";
-    if(fs.existsSync(root+"/recovery-fence.json")||fs.existsSync(root+"/durable/registry/public/admission-closed")||fs.existsSync(journal)&&JSON.parse(F.read(journal)).phase!=="completed")V.fail("MAIL_RECOVERY_REQUIRED");
+    assertReleasedRecovery(root);
+    if(fs.existsSync(root+"/durable/registry/public/admission-closed")||fs.existsSync(journal)&&JSON.parse(F.read(journal)).phase!=="completed")V.fail("MAIL_RECOVERY_REQUIRED");
     if(api.docker(["ps","-q","--filter","label=com.docker.compose.project="+current.project]).trim())V.fail("MAIL_DOMAIN_STOP_REQUIRED");
     const registry=JSON.parse(F.read(root+"/durable/registry/public/current.json"));
     if(V.digest(registry)!==V.digest(previous.registry)||F.read(state+"/runtime-revision").toString()!==current.revision)V.fail("MAIL_DOMAIN_SCOPE_MISMATCH");
@@ -137,4 +144,4 @@ function recover(api,current,decision,context) {
     commit(current.root,selected,registry);F.atomic(file,JSON.stringify({...j,phase:"completed",recovery:decision}));return selected;
   });
 }
-module.exports={plan,identityPlan,submissionSourcesPlan,senderCatalogPlan,change,recover,transitionScope};
+module.exports={plan,identityPlan,submissionSourcesPlan,senderCatalogPlan,change,recover,transitionScope,assertReleasedRecovery};

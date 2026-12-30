@@ -1,6 +1,15 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const M=require('../../capabilities/mail-service'),spec=require('../../docs/mail-01/examples/service.valid.json');
+test('maintenance accepts only a released recovery fence bound to the exact storage',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'mail08-recovery-')),file=root+'/recovery-fence.json',guard=require('../../capabilities/mail-service/domains').assertReleasedRecovery,stat=fs.statSync(root);
+ try{
+  guard(root);
+  const released={phase:'released',device:stat.dev,inode:stat.ino};
+  for(const fence of [{...released,phase:'captured'},{...released,phase:'restoring'},{...released,inode:stat.ino+1},{...released,device:stat.dev+1}]){fs.writeFileSync(file,JSON.stringify(fence),{mode:0o600});assert.throws(()=>guard(root),{code:'MAIL_RECOVERY_REQUIRED'});}
+  fs.writeFileSync(file,JSON.stringify(released));guard(root);assert.equal(fs.existsSync(file),true);
+ }finally{fs.rmSync(root,{recursive:true});}
+});
 test('versioned native administration contract is additive and returned independently',()=>{
  const a=M.getMailAdministrationContract();assert.equal(a.contract,'drumee.mail-administration/2');assert.deepEqual(a.schema_versions,[0,2]);a.schema_versions.push(99);assert.deepEqual(M.getMailAdministrationContract().schema_versions,[0,2]);
 });
