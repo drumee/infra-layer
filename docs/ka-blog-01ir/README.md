@@ -17,7 +17,7 @@ No production account, key, flow grant, SMTP override or DNS change was installe
 - [Operations and rollback](Operations-Rollback.md)
 
 The immutable prototype reference and archive hashes are recorded in `delivery.json`
-in the subsequent qualification commit. That receipt, rather than a moving branch
+in the subsequent evidence commit. That receipt, rather than a moving branch
 name, identifies the development handoff. This is not a request to approve
 installation. A complete integrated candidate needs further isolated qualification,
 then separate explicit reception and deployment authorization.

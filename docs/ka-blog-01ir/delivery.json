@@ -1,0 +1,826 @@
+{
+  "contract": "ka-blog-01ir.development-handoff/1",
+  "sourceCommit": "e9b9fb0de2db5ab4be1c2ae9f2693e5bc05931c3",
+  "branch": "feat/ka-blog-01ir",
+  "integratedCandidateQualified": false,
+  "productionDeployable": false,
+  "verdict": "KA_BLOG_01IR_BLOCKED",
+  "blocker": "frozen MAIL SDK acquisition and producer administrative projection need integrated qualification",
+  "archive": {
+    "file": "blog01ir-prototype-e9b9fb0de2db.tar.gz",
+    "sha256": "d45388445a59936bddbebf0d141753c85928a998dc05ba9dd0d35dfecbbb7607",
+    "bytes": 298956
+  },
+  "files": {
+    "infra-blog01ir-prototype/LICENSE": {
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+      "bytes": 34523,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/PROVENANCE.md": {
+      "sha256": "41e32a9c721ebeab8a687b9417464f86d34526f91c15f789648486fd7c5d463a",
+      "bytes": 24469,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/adapters/docker/nginx.js": {
+      "sha256": "b9b4d70bb5747a2805cd318bbd12cf7afa83647d3268b1c775f913a92fabcfd8",
+      "bytes": 7002,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/adapters/docker/resources.js": {
+      "sha256": "a7c9f2a2521524850bfb3ccc9c999e3531ffd909c2284d33f000a3b997784efa",
+      "bytes": 1972,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/adapters/docker/services.js": {
+      "sha256": "83193f603c84172d2ea7287d8ef641d01fc02fff42b1427d7da02df1381d1cfc",
+      "bytes": 8293,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/database/index.js": {
+      "sha256": "8787cae326c6449c115cbf5e8ec1cd2d48005254df5c903f545f777d3db3e8b5",
+      "bytes": 3793,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/dns/index.js": {
+      "sha256": "a42c4f892fc68f66e2e9e0d15c42e314424641f0e0201013dbb089152e68d269",
+      "bytes": 6214,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/docker/Dockerfile.services": {
+      "sha256": "7d8750840f4baf9f6592c0a160252f8aae0271c15bb083f2aa070e6779a29fad",
+      "bytes": 4288,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/host-identity/cli.py": {
+      "sha256": "f5c2096d34a2d51d7b81af571af8fafc30addf5784be237e38b556a2a84a934c",
+      "bytes": 1761,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/host-identity/engine.py": {
+      "sha256": "46a2574f965a290ea63b987f1e059bb84c986b41c59d01c6ccfa62e3a92716bb",
+      "bytes": 19303,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/host-identity/legacy-preflight.js": {
+      "sha256": "035f45979be9a2db4b135904b717a635ddcc4393939eb69510c17224c9cff511",
+      "bytes": 847,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/host-identity/mail_professional_v1.py": {
+      "sha256": "8671c525cde97824bae3b01a70f4e4668760ea22a8e42d4fc6119a5003b3e33f",
+      "bytes": 5312,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/http/nginx/index.js": {
+      "sha256": "38cb9406d19d5aaaf9650be4348a4c33547fe636ad30dcb54001e55f64a973ad",
+      "bytes": 3390,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/http/nginx/routes.js": {
+      "sha256": "00eabe7a099cd48a4da43994b9437b93e5ab5e01501c372bfc22328a6c717dc2",
+      "bytes": 3438,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/domains.js": {
+      "sha256": "ad86dc9216a2e376175e30adb29f870e07893f064c3537ae543081a723971238",
+      "bytes": 10840,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/exposure.js": {
+      "sha256": "af411b3b246f16db624b1e06f4e1659303a6ee7209fff6a5985c05c55657af69",
+      "bytes": 2882,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/filtering.js": {
+      "sha256": "f41db57bb08bad3b03c88896a22fe7473848118b8f30cba3137761f686b36e2f",
+      "bytes": 4651,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/index.d.ts": {
+      "sha256": "97ae70dd7d6490d24033dcd1a8d8c77fa7bb0ffc8269b62b6cac81d6251017f6",
+      "bytes": 10820,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/index.js": {
+      "sha256": "1a823167b2fe5cc03b4a3938c4ecd609f96f40a212b17160d62c5bf6f8917932",
+      "bytes": 86954,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/lock.js": {
+      "sha256": "a3ba33045b20c0e3040505e42ec575602281efa95cfaf92b0877f4742add9f26",
+      "bytes": 1193,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/mailbox-backup.js": {
+      "sha256": "ccb88e5d3632476a5129619bbc609d3e6a7b277e0deade0c420a315fa457fe36",
+      "bytes": 8443,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/policy.js": {
+      "sha256": "134823cea5c0c5b8fed3578ad95a60e828bdebf82a9877a3185303e653c30471",
+      "bytes": 16994,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/private.js": {
+      "sha256": "5a90fd2f06cd002bc11d35a2d6f38bcc4a5870fac5599a361bf7b4aeddab57fa",
+      "bytes": 5814,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/professional.js": {
+      "sha256": "204f330017d57ef014ce10f4553917d7c644e44a6e533251ebad3974b2e6dd88",
+      "bytes": 3293,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/purge.js": {
+      "sha256": "61617a97c47b47254a563dde8c3d059b9357952aeb35981b48c9538dc67f1de2",
+      "bytes": 12944,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/render.js": {
+      "sha256": "2e08b7fb5a92b30a36f02c2e6ec92e6d256b345b8db4bde59d3952d82353b87a",
+      "bytes": 10593,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/schema.json": {
+      "sha256": "8d5b65286d60a20d89431badc2c731efd043578c103477fbd52dd5e7b5fd0746",
+      "bytes": 13077,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail-service/validation.js": {
+      "sha256": "1208f2970f443ed730acf3e34255bd670f05976c45396d4a052ce63260f63db2",
+      "bytes": 11072,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/mail/index.js": {
+      "sha256": "2deaf9f877fd18794bfd89dabdb77efffda4822e669c743899a7935d3a31c5b2",
+      "bytes": 9674,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/redis/index.js": {
+      "sha256": "93db0bceca084bbc3af4660204914e4cc43e161a1cca1985587c93a163aa8631",
+      "bytes": 4026,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/secrets/index.js": {
+      "sha256": "a5fd4c392efbbb8b4d7d1d5fd3967a6e10b07d3772e4ef3b6aa7108a57883694",
+      "bytes": 7646,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/tls/acme.js": {
+      "sha256": "5dc9ac5ffe58409db5614bbb2cab52e4db6b80c2e70540abe2de1623da959fc6",
+      "bytes": 7571,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/capabilities/tls/index.js": {
+      "sha256": "06da31cc1d5ca925753304d7172bfc9275ba5e0be1a16ed44b1fbda6c18ad12c",
+      "bytes": 11439,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/blog01ir/client.example.json": {
+      "sha256": "2fd8fdfc64ab12c6335c14eeef5e9be9ee0befb847ab93c1de5ca5607433b90c",
+      "bytes": 211,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/blog01ir/compose.smtp.json": {
+      "sha256": "a7050a2a255bb708d05c9b91c89b9374f9e4b0207c3f695668aeaa054cbdf0f7",
+      "bytes": 1907,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/blog01ir/connector.py": {
+      "sha256": "17747d3c881fd46acb4b19bfa41a1a14f0dfa6bbc42ca5896c3aeba9acfdcf6a",
+      "bytes": 3884,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/blog01ir/ghost-smtp-client.service": {
+      "sha256": "78415ec6f81625519479c5135d0c8a98456065d1d1011f168c085ba16d9bea06",
+      "bytes": 746,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/blog01ir/ghost-smtp-server.service": {
+      "sha256": "7acd37cb920b29588dd8172b461c46b610cc8b82370248d391c727ad9edc7061",
+      "bytes": 633,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/blog01ir/loopback.cjs": {
+      "sha256": "a9a550f545613af6544f038e43dbd96de3543ed1cce435bb4540880f4c7d6102",
+      "bytes": 968,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/blog01ir/provider-guard.cjs": {
+      "sha256": "4bf4d8c453ed2c8e80cc33f54e6cad0afb0eab13916ab56f05ef5f3edbe9c59a",
+      "bytes": 435,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/blog01ir/provider.cjs": {
+      "sha256": "0f8c4a6c975cd5645d236168556934e7f10db8ce86d20901cf9f4cfb4c2eb929",
+      "bytes": 6878,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/blog01ir/server.example.json": {
+      "sha256": "9af47ac29888812ca603c2e14ad71b99d5f8ede4f507d90c6a77607e21eeb82c",
+      "bytes": 211,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/blog01ir/vpn.py": {
+      "sha256": "0fba49decccf024fb90f7e1f6511ed9f2db87d060b771155269b4f5193211e58",
+      "bytes": 13853,
+      "mode": "0o775"
+    },
+    "infra-blog01ir-prototype/deployment/vpn/infra-vpn-firewall.service": {
+      "sha256": "0aea5ad3233c3d05a66e20e280da8390aeb79a5924594545adb46ad9c15637b1",
+      "bytes": 631,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/vpn/infra-vpn-health.service": {
+      "sha256": "060754aa6fc8158d4f88a9d1fcdf7dec63b623d00bd4204a8430200fd3983306",
+      "bytes": 499,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/vpn/infra-vpn-health.timer": {
+      "sha256": "3c309c758492753cd1672f7d91c04bd1bd7de7fb6c40b65311da10571f8db9a8",
+      "bytes": 199,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/vpn/infra-vpn.service": {
+      "sha256": "b03bd82602ff2580aea0f27c083e19b712b3a9ee1472363d91ebe38800d22c42",
+      "bytes": 634,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/vpn/oxymot.peer.example.json": {
+      "sha256": "3c25131fc7059a4eb7bd3350b151bfb177de0fe11ecd89c7864e2716a1a3e4c7",
+      "bytes": 566,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/vpn/oxymot.rules.nft": {
+      "sha256": "f035901d05f0abba3eb6281d037364db37a9a6a8e918c05862cd9970b9324175",
+      "bytes": 1225,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/vpn/somanos.peer.example.json": {
+      "sha256": "cda0f9cf1f82aba104a39e656d4e5413159bfed74a65ec0d293ff4d814ed277a",
+      "bytes": 514,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/vpn/somanos.rules.nft": {
+      "sha256": "31af15c7785525e63314866752a8d32d671d74c8d5d274cd22941d66456d5bd5",
+      "bytes": 1247,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/deployment/vpn/vpn.py": {
+      "sha256": "749179f6f6c3e43efddf5aa03b969696d43b42a9f889113958511bc2c97b0034",
+      "bytes": 11392,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/Architecture.md": {
+      "sha256": "ce8a3a90b5e0ac3e48338f8ebadef41533d3a8a372d65daa54ad35350bbf4639",
+      "bytes": 4770,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/Audit.md": {
+      "sha256": "877e016c76199aa48ab5cc8e69c56e4e38c4417c820ced26e2654f76e3076e3e",
+      "bytes": 3452,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/Inputs-Provenance.md": {
+      "sha256": "1f28e7fc6d24ee2eaf1d05a8a483801d8202ce75ad02910ead19f1ba4b544d31",
+      "bytes": 3811,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/KA-BLOG-01IR-SMTP-Relay-Qualification.md": {
+      "sha256": "ff7068b40df3276abf1ee34e3a02a1423dc1a222cec1af5658f156c899a27735",
+      "bytes": 4178,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/Operations-Rollback.md": {
+      "sha256": "90a974848c435e9613b6ef5c3b1466673f19e2490831bf0290529c03cd44bcd6",
+      "bytes": 4166,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/Production-Runbook.md": {
+      "sha256": "7dacc350f84a6b8e3fa5e75cd7f11887b53224cac7a62a2def0c2a1f1ba15323",
+      "bytes": 5924,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/Qualification.md": {
+      "sha256": "c9c1fe038ba88f97b415acae5d18464f88242af8ea7d8e5def702b67706dd0b2",
+      "bytes": 6747,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/README.md": {
+      "sha256": "516530b63f1634797d3a06e8e6e0e37409130b1ac265ae16cb9737f45e59ff37",
+      "bytes": 1569,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/Security.md": {
+      "sha256": "88e591c1b7abe2eef68a637f397555bf32b685fe0e88a817cfe64c5f4d7fce80",
+      "bytes": 5093,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/audit-public.json": {
+      "sha256": "606431c3cbbcf4ea9aebf78d84c3428c8c5de72722782fd628da3bc2ddb7d2a0",
+      "bytes": 1806,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/production-preservation.json": {
+      "sha256": "40f491f80ba793b5ff8827eea39a810c70af4ea0acf4f965098818cafaa46ded",
+      "bytes": 1149,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/ka-blog-01ir/qualification-public.json": {
+      "sha256": "0592d55b9a3068104693bc3cbe23c4a36b295a3b4bc17177eb62c35e9149454c",
+      "bytes": 8914,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/README.md": {
+      "sha256": "70f615ed19742385d6c060a15295d17509c3091d71a17ca4e5797446c1435355",
+      "bytes": 3434,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/architecture.md": {
+      "sha256": "6d33f60973f62f95d6fd44f046cde9139d77f20a8359d84a0d9154d4e899804a",
+      "bytes": 15522,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/audit.md": {
+      "sha256": "94483a43b2d16276463d1ffb9b8d17afe43efff0aba57d4722f315270902b849",
+      "bytes": 10965,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/contract.md": {
+      "sha256": "76fb9ddf60db96cb9e0b3859a0c344b30d907623da9f28772b9261395ef96b07",
+      "bytes": 9461,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/evidence/README.md": {
+      "sha256": "48fab2d11567c52e9447df87638da826cd2fca77575f05b4c83a3d1e12aee038",
+      "bytes": 4501,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/evidence/contract-checks.json": {
+      "sha256": "ca1df73dfe780199e93d2d20af67e26fd372f66d05da3d031fe51ff43b238875",
+      "bytes": 1539,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/evidence/deployed-image-labels.json": {
+      "sha256": "a0862fd4ee1ae777859606da129167590223c827475bbb18963ed56cf2bef50a",
+      "bytes": 1242,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/evidence/dns.txt": {
+      "sha256": "c8158a8223302f7596415a08fe1d9c5566a4d77d369cd09fe53256577d1d48ad",
+      "bytes": 478,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/evidence/execution.json": {
+      "sha256": "99f607c44c86cfd8fbbe52ad2b8ab0fa55fe38fcaf7b492899472fde0d96eec4",
+      "bytes": 3231,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/evidence/native-hypotheses.json": {
+      "sha256": "ae44f2fdcb6b5e2c34aa2f63e4402a2e3b6f9b12dec395018b4ec357127a55d9",
+      "bytes": 985,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/evidence/observations.json": {
+      "sha256": "e8b20a3f1ad1936e5dea1b44b301f0f7ba4e72f8d1a16e347adbd742f30c93a9",
+      "bytes": 3784,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/examples/anonymous-network.invalid.json": {
+      "sha256": "fac69e24336b2cffca95781e7aa0844943bcb61825cdec7d5ccb93008f28b63b",
+      "bytes": 2060,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/examples/backoff-order.invalid.json": {
+      "sha256": "76f64470ec81ff1decdeebba43adcb28ec0fdeacfad1ed92df44e286bce340aa",
+      "bytes": 2162,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/examples/cleartext-submission.invalid.json": {
+      "sha256": "2017457678570937b19eb90366971ad477130653189d577eea8240fff3e141e5",
+      "bytes": 2086,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/examples/ipv6-unqualified.invalid.json": {
+      "sha256": "f0f34f310db4e09a701d1c85beb2067b9196c38b5770565ee6a7a0c77da807f0",
+      "bytes": 2089,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/examples/missing-dkim-domain.invalid.json": {
+      "sha256": "115a21cc9c00c394972cdeff9fb7a8ea39f35620e6823281e7f1f162d26712fe",
+      "bytes": 2095,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/examples/overlapping-roots.invalid.json": {
+      "sha256": "56b480ca3fe4ff79c655839e4356ccbed93800a53007177613865a7a4aa22bbf",
+      "bytes": 2089,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/examples/raw-password.invalid.json": {
+      "sha256": "760719fc47b779b819a6aca5b0134a182b4d44589596d17de04f6db9ed1588d4",
+      "bytes": 2123,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/examples/relay-in-direct.invalid.json": {
+      "sha256": "dedb5ada692d1a89b3caa3cba3b89b8ca119555549f27195fdcae73db15bda05",
+      "bytes": 2176,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/examples/service.valid.json": {
+      "sha256": "84c9cf868fb70f9da53b2c44dee1f5053e8d9ed08dee3f185be6ba18296eb35a",
+      "bytes": 2089,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/examples/unknown-contract.invalid.json": {
+      "sha256": "a88f21753ffd89a587935d5693f8dcc90d5e1a1c55844b1e7091ce886dc6725b",
+      "bytes": 2089,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/lab/Dockerfile": {
+      "sha256": "9066f4b83d5f6968eba1ee4177cf067f8a810584f0d7e755cec96c88786f4c5f",
+      "bytes": 530,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/lab/check_contract.py": {
+      "sha256": "c6f7dd8c5e6582e65f317cf2ca12bbbf9be04f7ba72da378c474b3cef63ad4db",
+      "bytes": 2253,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/lab/probe.py": {
+      "sha256": "f2853b6ccf19afaa8cd27106521b59041f9a581d8d86f2ddc6bd121b1943f61d",
+      "bytes": 7828,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/mail-service.v1.schema.json": {
+      "sha256": "3c5bc156fc1908dd2807fe82c84df19c42a82450e38838dc7f0f4397f55fedc9",
+      "bytes": 10047,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/migration.md": {
+      "sha256": "1679be6c69569bbe6967178b81fda5d3217b175d033469a0e33bbe0b2f6c9e4e",
+      "bytes": 16484,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/operations.md": {
+      "sha256": "1966e18616d5201387d5b53335b4ec0d258af49835a1e02c090dcf1ee468acd1",
+      "bytes": 18953,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/docs/mail-01/qualification.md": {
+      "sha256": "6f2aec0f41549338b9eb5cf047493a65dcf3fb37dd446c1c1faf049674ab9012",
+      "bytes": 10012,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/internal/network-readiness.js": {
+      "sha256": "cabb4f7279454bb61f1f5ed4254a3a99b875657408165d6d3e19a57af89945ee",
+      "bytes": 725,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/internal/rollback-authorization.js": {
+      "sha256": "ecd10fa602b9eaa7af6b3d91bf604d377ee0f92407fdad8a88ce217980179996",
+      "bytes": 2916,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/internal/system-tools.js": {
+      "sha256": "6200ac27888102731e9cd19d5efa438e0ea54caccd88d88b7138a31b9ac5e18b",
+      "bytes": 3471,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/contracts-v2.js": {
+      "sha256": "d7bef76996f62e8d45c62f70fd6706499175cf56cc0b22bf5e1847e2ee4bc7cd",
+      "bytes": 16332,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/diagnostics.js": {
+      "sha256": "902ac905c2f5cd33a10b51e454affdd9749de148d758be063d1c16d149da908e",
+      "bytes": 571,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/filesystem-safety.js": {
+      "sha256": "ace4ad1c9bc8031a9fd2ad9b8d6a9bb6c3687bc22f78e626648534780fd35f03",
+      "bytes": 4062,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/index.js": {
+      "sha256": "423baec15372da4bff1ff94c89524796b176702402f990dabe792cf75942fe40",
+      "bytes": 334,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/plan-v2.js": {
+      "sha256": "069acac18ab76a4a03334c7cb9d06e95c9a9c9d8af7384070508df15a48e7cd1",
+      "bytes": 13706,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/plan.js": {
+      "sha256": "2cb7526564bf26b2a1debc114828c46a2e16e7c959a70b279e2bf10e086e35b2",
+      "bytes": 4713,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/rendering.js": {
+      "sha256": "945bf6abfa44f4b1ad5844eefb21a7dac78372d527a83700fa8ca5605bb8d840",
+      "bytes": 6467,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/smtp-auth.js": {
+      "sha256": "c64632ccd15a366ce12b55a25c716067dacd2fe2ba356d86880e3adad08ffab9",
+      "bytes": 3837,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/spec.js": {
+      "sha256": "0205c3b982856f37eec4a2888b9eb839d38e69b9687823d4d7d9dadc835e1020",
+      "bytes": 3105,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/state-v2.js": {
+      "sha256": "0df56ab6f5fb4c862da98f468549fff615d1e9a09f952e291336cbb76caf7c38",
+      "bytes": 6284,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/state.js": {
+      "sha256": "9f8e23a2287599a9614ddf5a181725696cdebabe0132eb72502f5d70218735ef",
+      "bytes": 4224,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lib/validation.js": {
+      "sha256": "f71a90005e1a742c7dde024cc67b0eb1a1436bfaa991bfb2fea633ebe6cee1cd",
+      "bytes": 15181,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lifecycle/activation.js": {
+      "sha256": "8bf7d44cbc7997dd9f04f9650debf0ca155caa221ce49e85b4dd317f564293ff",
+      "bytes": 27513,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lifecycle/composition.js": {
+      "sha256": "a53b9ef2398dd7e53eef7290bff92208378216fcf5e3ff2949ad0b4858055c3d",
+      "bytes": 15255,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lifecycle/docker.js": {
+      "sha256": "9648b460636cb8ddbfe980abc9e09887437058251d69de9e45813c73e7528406",
+      "bytes": 18343,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lifecycle/external-gateway.js": {
+      "sha256": "ec5239586f65289584d1a4d1b11e40aa8de48103f1b9162a4b5163383f00b6e5",
+      "bytes": 4081,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lifecycle/index.d.ts": {
+      "sha256": "eb19c680376d062a5c67ef8e33dd84deb9db2a9d68a8d040308a452243ad915b",
+      "bytes": 6454,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lifecycle/index.js": {
+      "sha256": "a929808d4ac234eae398b3c13ad7a00f37dd6c873147e1cb3f73f5fd090f6e74",
+      "bytes": 1046,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lifecycle/journal.js": {
+      "sha256": "93d712a626e5f3deb91804518640bcef5267d139871d0fa509ce4d57d186cd0a",
+      "bytes": 2467,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lifecycle/preparation.js": {
+      "sha256": "c08092c8cf6dd24d52a4d9b7343fa23ac5cdc9aa85e3504301f4e2549bb77113",
+      "bytes": 17023,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lifecycle/recovery.js": {
+      "sha256": "574c54c1db3f00167a473b9279f183c4e59e1d39b93733b093b4977d9e15a2ac",
+      "bytes": 15984,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/lifecycle/transitions.js": {
+      "sha256": "5759269e9fe511fb69d5f5b31fbd52cc3fe53e2c8c5f810c6c08d2cf27caf764",
+      "bytes": 11564,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/package-lock.json": {
+      "sha256": "03c3a4b4ba0e4fa9dcc18c6f2db197f1f4bf6699f88537a4e3c0868d75b53645",
+      "bytes": 56255,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/package.json": {
+      "sha256": "5e99e7bedc1f74ad7d7e7b76603fd66c7f2347cc7b7afdb3b7f6ab7ed58c6a78",
+      "bytes": 3437,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/atomic-check.py": {
+      "sha256": "738e1e64486db0cea8e157f664fe13a8e50fa44c4611bd0792f595b47e579ed1",
+      "bytes": 7306,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/auth-abuse.py": {
+      "sha256": "42dab50a110a370233bf5de56f701eda3ca50cd98c6a64f6bd895438e496bfd8",
+      "bytes": 1969,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/certificate_fixture.py": {
+      "sha256": "c07810e548e8aa470a2220f4624c41843f31b05ad35e554105ba93befdd78008",
+      "bytes": 1279,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/client.py": {
+      "sha256": "bb062cb821a234dde187784539df0abbee41f86d000cdca543db8eba58a3823a",
+      "bytes": 11047,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/dns.cjs": {
+      "sha256": "fe24f3301802ad93aebefb5322563606d143997b356cac049a434829475c98a6",
+      "bytes": 2541,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/ghost-api.cjs": {
+      "sha256": "ca82cfdb94753dc481b526fe853913f04946d821c6dfb5549b199887bf3247d6",
+      "bytes": 3991,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/header-check.py": {
+      "sha256": "ea09758066dc427f908c21df3534db9034eec75d7949edbe3de831e6a3d80b79",
+      "bytes": 1098,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/header-probe.py": {
+      "sha256": "edf73c7477aaca5b4129462512eb5c845a0382300bbcec8fa5785cc40c54447a",
+      "bytes": 1013,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/life-check.py": {
+      "sha256": "8789cdbfe3ca75c501250b847bf7ec353af1db113187e8f4e49c3774afe422e1",
+      "bytes": 4235,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/mx-check.py": {
+      "sha256": "e24bcb15e57a757bf9aa2843f33cf58ad4b51cd4bcd22ae0e8e6ef8bb49abf14",
+      "bytes": 6102,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/mx-expiry-check.py": {
+      "sha256": "e5caf8fea248e61fdbe1efafdd804986c5ead434d94cf4a8689aa89f1be0ac5b",
+      "bytes": 4091,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/mx.py": {
+      "sha256": "200bbeecd360a4f8260f379c5e6c68dabc9678c41c0d266485016c6e215cb2cc",
+      "bytes": 5708,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/prepare.cjs": {
+      "sha256": "f16a52ee0b3d84006a3cff662ba40dcadef97b4b27076ebc33211f2c1ed7e943",
+      "bytes": 2605,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/private-probe.py": {
+      "sha256": "303414980dfd7ca77649cea7971d622b8e4f48fdf463d2a274fed72e24769f5f",
+      "bytes": 1827,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/professional-check.py": {
+      "sha256": "c792ef04d57e864ce3291e377867cf9a26dc45b3d7c3fe3caedf10ea3c6c776e",
+      "bytes": 3331,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/protocol-check.py": {
+      "sha256": "3a587ee36fa7b72c646cc1cfcfa56f5874fd668bf69f5ffd65cc8bb270315fa5",
+      "bytes": 6284,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/quota-race.py": {
+      "sha256": "5a573aa3a6a0bd1d54f2af5d96a9b826213a0ed6abf88292b499ceced8c7c470",
+      "bytes": 2338,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/quota-read-check.py": {
+      "sha256": "e0735480be0835afb8fcf03a58325937201649992261b6a9b3af0c100ebb031d",
+      "bytes": 1367,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/receiving-client.py": {
+      "sha256": "b8171913c0b1472c142904b6167cd3c92a96fa8dd205bcb1f246fd17b5d0e358",
+      "bytes": 1908,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/receiving-dns.cjs": {
+      "sha256": "20027178721ec041ecb4b20ef1ac060d064d90bedcaf097494237950ed426ae2",
+      "bytes": 1850,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/rotate.cjs": {
+      "sha256": "a35f06845c2bcf60221278975d83a8e8bbe5431bee57b9b6f72ddb0903a6ba1b",
+      "bytes": 1034,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/run.py": {
+      "sha256": "9428912c669724bd2ffaef07cd8982f0e71a2f674846a5508e22d399634bd266",
+      "bytes": 16760,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/tls-session.py": {
+      "sha256": "8afa4963b1063c637310770c900d91389fd45960fffa92f12d9599529f64095a",
+      "bytes": 1588,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/transaction-probe.py": {
+      "sha256": "225b8d8ce2e4f7caf001b9b07bd4812c786522d36754e831b372d3ec4bb0e56e",
+      "bytes": 1968,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/mail-service/vm-check.py": {
+      "sha256": "0fb1e3362c7efac3c8f889609d1743c90e48f46ee781cba2155ea8b2bea59676",
+      "bytes": 4471,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/unit/mail-provider-administration-boundary.test.js": {
+      "sha256": "b3c6881917761f8f6faffba1954813cb6ed4704b20dba5a11f9ac375546fa302",
+      "bytes": 822,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/unit/mail-sender-only.test.js": {
+      "sha256": "181711c69d4cd68ed8b0d58b69261da8417e18dd168c766688a96fca8a6df174",
+      "bytes": 2547,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/test/unit/mail-submission-quota.test.js": {
+      "sha256": "2b91aad571eece83c0aa2a042e5712cec0d7e05f4c776aea233e62cde5071bb1",
+      "bytes": 3070,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/artifacts-cleanup": {
+      "sha256": "a90b430c61ff5a85a6f01f3e60e51e48411ddc3622d64b6076014187eae5466e",
+      "bytes": 146,
+      "mode": "0o775"
+    },
+    "infra-blog01ir-prototype/tooling/artifacts.py": {
+      "sha256": "9e61a80ad688eae98b712fb7f8685feb78e96597b9da4135b36d259026a75f76",
+      "bytes": 30689,
+      "mode": "0o775"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/build-handoff.py": {
+      "sha256": "80844dfc9e5effc2a0af84f5cefa073920bf03f78858a00abb6bb282db6fd6a0",
+      "bytes": 2161,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/ghost-client.cjs": {
+      "sha256": "4df26ba33ac5e3af4124df0febea0eed83bd7dbf983859f4784e6cc2af44a7e7",
+      "bytes": 1777,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/ghost-tls-absence.cjs": {
+      "sha256": "20c95fe4f3cec696b664e88e192d103fbf0a0e3c7bd3bb741e3c99b61bfea4ee",
+      "bytes": 1473,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/lab-bootstrap.py": {
+      "sha256": "bf5a6c0e66fb525c3ca96dcd07e5fb59f4b1668be69a4b2f4ff9c5ebec2b8a4f",
+      "bytes": 4904,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/lab-close.py": {
+      "sha256": "0388de02cd29666501805b9dde511a12d3e663f6642637d595ec3df5526f0add",
+      "bytes": 2634,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/lab-driver.py": {
+      "sha256": "73d19c07b89887c5f78b1133fe8c2c1fdb4a10c2e10eb2f98977fba90dfad29f",
+      "bytes": 2617,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/lab-isolation.py": {
+      "sha256": "5060f8639fd088f1be574089894ebbbc944e811e3e0ac6b49ce6842c4040fd24",
+      "bytes": 5584,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/lab-managed-compatibility.py": {
+      "sha256": "2383938c0c84ebe1a9cd4823c822a463ef2f14bf3a60af5f84df0bc3f9e6cd3e",
+      "bytes": 3571,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/lab-network.py": {
+      "sha256": "7db14ab52ef7c9477698662b8b9cb473c35eb5c408d0e75be7566f657901a0da",
+      "bytes": 8831,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/lab-protocol.py": {
+      "sha256": "fdc6e402142eaaa3758266d567802d3ee62c77dcfd2c9498d43e2f5d045c0d04",
+      "bytes": 4958,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/provider-life.cjs": {
+      "sha256": "dc05761d8038c88862a156ca740175e7c668635a61267f79e68a11bb476fb229",
+      "bytes": 5834,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/provider-rollback.cjs": {
+      "sha256": "5885ec4d672e11ef385f5feb944deb80e97d04a789098bcbe1b048f243964745",
+      "bytes": 6141,
+      "mode": "0o664"
+    },
+    "infra-blog01ir-prototype/tooling/blog01ir/test_policy.py": {
+      "sha256": "8af929aa5f6f6f392dd446d4304f64eeccbad8edf6fada1bbaa360e160ee9dbd",
+      "bytes": 4053,
+      "mode": "0o664"
+    }
+  }
+}
