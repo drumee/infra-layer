@@ -8,7 +8,7 @@ def run(*args):return subprocess.check_output(args,cwd=root)
 if run('git','status','--porcelain').strip():raise ValueError('COMMITTED_CLEAN_SOURCE_REQUIRED')
 revision=run('git','rev-parse','HEAD').decode().strip();old_bytes=pathlib.Path(a.previous_receipt).read_bytes();old=json.loads(old_bytes)
 out=pathlib.Path(a.output).resolve();out.mkdir(parents=True,exist_ok=True,mode=0o700)
-packed=json.loads(run('npm','pack','--ignore-scripts','--json','--pack-destination',str(out)))[0];archive=out/packed['filename'];data=archive.read_bytes();files={}
+packed=json.loads(run('npm','pack','--ignore-scripts','--json','--cache',str(out/'npm-cache'),'--pack-destination',str(out)))[0];archive=out/packed['filename'];data=archive.read_bytes();files={}
 with tarfile.open(archive) as t:
  for m in t.getmembers():
   if not m.isfile() or not m.name.startswith('package/') or '..' in pathlib.PurePosixPath(m.name).parts:raise ValueError('SDK_MEMBER_UNSAFE')
