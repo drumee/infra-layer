@@ -60,6 +60,9 @@ export function switchMailOutbound(current:PreparedMail, previous:MailPlan, next
 /** Sealed configuration change; native execution is a cold maintenance operation. */
 export function planMailDomainChange(previous:MailPlan,input:{domain:string;action:'create'|'create-sender'|'enable'|'disable'|'delete'|'rotate-dkim';selector?:string;key_ref?:string;key_file?:string}):MailPlan;
 export function planMailSubmissionSources(previous:MailPlan,sources:string[]):MailPlan;
+export interface SenderDomain {domain:string;enabled:boolean;deleted:boolean;selector:string;key_ref:string;key_file:string}
+export function planMailSenderCatalog(previous:MailPlan,catalog:SenderDomain[]):MailPlan;
+export function getMailAdministrationContract():{contract:'drumee.mail-administration/2';registry:'drumee.mail-registry/1';schema_versions:number[];sender_only_domains:true;exact_sender_grants:true;account_limits:true};
 export function planMailIdentityChange(previous:MailPlan,hostname:string):MailPlan;
 export function changeMailDomains(current:PreparedMail,previous:MailPlan,next:MailPlan,context:MailMaintenanceContext):PreparedMail;
 export function recoverMailDomainChange(current:PreparedMail,decision:'rollback'|'commit',context:MailMaintenanceContext):PreparedMail;

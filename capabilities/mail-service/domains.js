@@ -41,6 +41,29 @@ function submissionSourcesPlan(api, previous, sources) {
   const next=api.planMailService(spec,{registry:previous.registry,secret_sources:previous.secret_sources});
   if (!next.applicable) V.fail("MAIL_SUBMISSION_SOURCES_INVALID");return next;
 }
+function senderCatalogPlan(api,previous,catalog) {
+  api.checkedPlan(previous);
+  if(!Array.isArray(catalog)||catalog.length>64)V.fail("MAIL_SENDER_CATALOG_INVALID");
+  const names=new Set(),refs=new Set();
+  for(const d of catalog){
+    if(!d||typeof d!=="object"||![Object.prototype,null].includes(Object.getPrototypeOf(d))||Object.values(Object.getOwnPropertyDescriptors(d)).some(x=>!Object.hasOwn(x,"value")))V.fail("MAIL_SENDER_CATALOG_INVALID");
+    if(!d||Object.keys(d).some(k=>!["domain","enabled","deleted","selector","key_ref","key_file"].includes(k))||!V.hostname(d.domain)||previous.spec.domains.includes(d.domain)||names.has(d.domain)||typeof d.enabled!=="boolean"||typeof d.deleted!=="boolean"||d.deleted&&d.enabled||!/^secret:mail-dkim\/[a-z][a-z0-9-]{0,62}$/.test(d.key_ref)||refs.has(d.key_ref)||!/^[a-z][a-z0-9-]{0,62}$/.test(d.selector)||typeof d.key_file!=="string"||!path.isAbsolute(d.key_file)||path.normalize(d.key_file)!==d.key_file)V.fail("MAIL_SENDER_CATALOG_INVALID");
+    names.add(d.domain);refs.add(d.key_ref);
+  }
+  const live=catalog.filter(d=>d.deleted===false);
+  if(live.length>8)V.fail("MAIL_SENDER_CATALOG_INVALID");
+  const spec=structuredClone(previous.spec),old=new Set(spec.sender_domains||[]),registry=structuredClone(previous.registry);
+  const removedRefs=new Set(spec.dkim.filter(k=>old.has(k.domain)).map(k=>k.key_ref));
+  spec.dkim=spec.dkim.filter(k=>!old.has(k.domain));
+  const states=(spec.domain_states||spec.domains.map(domain=>({domain,enabled:true,deleted:false}))).filter(d=>!old.has(d.domain));
+  for(const d of live){F.read(d.key_file,true);spec.dkim.push({domain:d.domain,selector:d.selector,key_ref:d.key_ref});states.push({domain:d.domain,enabled:d.enabled,deleted:false});}
+  spec.domain_states=states;
+  if(live.length)spec.sender_domains=live.map(d=>d.domain).sort();else delete spec.sender_domains;
+  const sources=previous.secret_sources.filter(x=>!removedRefs.has(x.ref));
+  for(const d of live){if(sources.some(x=>x.ref===d.key_ref))V.fail("MAIL_DOMAIN_KEY_CONFLICT");sources.push({ref:d.key_ref,file:d.key_file});}
+  for(const key of ["domains","sender_domains","domain_states"])delete registry[key];
+  return api.planMailService(spec,{registry,secret_sources:sources});
+}
 function invariant(spec) { const result=structuredClone(spec);for(const field of ["domains","sender_domains","domain_states","dkim"])delete result[field];return result; }
 function transitionScope(spec, identityChange, sourceChange = false) {
   if (sourceChange) { const result=structuredClone(spec);delete result.networks.private_submission.allowed_sources;return result; }
@@ -114,4 +137,4 @@ function recover(api,current,decision,context) {
     commit(current.root,selected,registry);F.atomic(file,JSON.stringify({...j,phase:"completed",recovery:decision}));return selected;
   });
 }
-module.exports={plan,identityPlan,submissionSourcesPlan,change,recover,transitionScope};
+module.exports={plan,identityPlan,submissionSourcesPlan,senderCatalogPlan,change,recover,transitionScope};

@@ -841,6 +841,8 @@ function restoreMailMailbox(prepared,backup,id,context) { return require("./mail
 function domainHooks() { return {checkedPlan,planMailService,verifyPrepared,verifyRuntime,lock:mailLock,docker,prepareMailService,snapshot:outboundRegistrySnapshot,nativeCommand,readTLS}; }
 function planMailDomainChange(previous,input) { return require("./domains").plan(domainHooks(),previous,input); }
 function planMailSubmissionSources(previous,sources) { return require("./domains").submissionSourcesPlan(domainHooks(),previous,sources); }
+function planMailSenderCatalog(previous,catalog) { return require("./domains").senderCatalogPlan(domainHooks(),previous,catalog); }
+function getMailAdministrationContract() { return {contract:"drumee.mail-administration/2",registry:"drumee.mail-registry/1",schema_versions:[0,2],sender_only_domains:true,exact_sender_grants:true,account_limits:true}; }
 function planMailIdentityChange(previous,hostname) { return require("./domains").identityPlan(domainHooks(),previous,hostname); }
 function changeMailDomains(current,previous,next,context) { return require("./domains").change(domainHooks(),current,previous,next,context); }
 function upgradeMailService(current,next,context) { return require("./domains").change(domainHooks(),current,next,next,{...context,runtime_upgrade:true}); }
@@ -911,4 +913,4 @@ function switchMailOutbound(current, previousPlan, nextPlan, context) {
     return next;
   });
 }
-module.exports = { snapshotMailRegistry, planMailSubmissionSources, planMailIdentityChange, upgradeMailService, backupMailMailbox, restoreMailMailbox, planMailDomainChange, changeMailDomains, recoverMailDomainChange, switchMailOutbound, rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };
+module.exports = { getMailAdministrationContract, planMailSenderCatalog, snapshotMailRegistry, planMailSubmissionSources, planMailIdentityChange, upgradeMailService, backupMailMailbox, restoreMailMailbox, planMailDomainChange, changeMailDomains, recoverMailDomainChange, switchMailOutbound, rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };
