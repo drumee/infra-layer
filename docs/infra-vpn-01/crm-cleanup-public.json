@@ -1,0 +1,260 @@
+{
+  "at": "2026-12-30T17:38:14.065215+00:00",
+  "pass": true,
+  "removed_containers": [
+    {
+      "id": "6d828a8d375a72387fdf1ca73963bde58f64f67c1d32501843e964df42134951",
+      "name": "/oxymot-crm-prod-worker-1",
+      "image": "sha256:119adc033a41c2cc20e39e4f4110a970ab0e4a5d217f691667bedf9b62914bc9",
+      "state": "exited",
+      "started": "2026-12-29T15:28:56.29979199Z",
+      "health": null,
+      "project": "oxymot-crm-prod",
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "oxymot-crm-prod_server-local-data",
+          "Source": "/var/lib/docker/volumes/oxymot-crm-prod_server-local-data/_data",
+          "Destination": "/app/packages/twenty-server/.local-storage",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "restart": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "25fb536ba6b3d43a1dff0a3828e97e634d6563361fb1b01fbba2d7e7fa1b65eb",
+      "name": "/oxymot-crm-prod-server-1",
+      "image": "sha256:119adc033a41c2cc20e39e4f4110a970ab0e4a5d217f691667bedf9b62914bc9",
+      "state": "exited",
+      "started": "2026-12-29T15:27:05.552955479Z",
+      "health": "unhealthy",
+      "project": "oxymot-crm-prod",
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "oxymot-crm-prod_server-local-data",
+          "Source": "/var/lib/docker/volumes/oxymot-crm-prod_server-local-data/_data",
+          "Destination": "/app/packages/twenty-server/.local-storage",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "restart": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "a469294820a7a4fa5ab589f73d46ea64edd503ed188641232d45b41d0f903b42",
+      "name": "/oxymot-crm-prod-db-1",
+      "image": "sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084",
+      "state": "exited",
+      "started": "2026-12-29T15:26:59.879617389Z",
+      "health": "unhealthy",
+      "project": "oxymot-crm-prod",
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "oxymot-crm-prod_db-data",
+          "Source": "/var/lib/docker/volumes/oxymot-crm-prod_db-data/_data",
+          "Destination": "/var/lib/postgresql/data",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "restart": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    },
+    {
+      "id": "db61e635bf25ad5729c05cf76b9ffb6214fe141d27d9f37bc08e57a86d0f369b",
+      "name": "/oxymot-crm-prod-redis-1",
+      "image": "sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+      "state": "exited",
+      "started": "2026-12-29T15:26:59.707484612Z",
+      "health": "unhealthy",
+      "project": "oxymot-crm-prod",
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "oxymot-crm-prod_redis-data",
+          "Source": "/var/lib/docker/volumes/oxymot-crm-prod_redis-data/_data",
+          "Destination": "/data",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "restart": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      }
+    }
+  ],
+  "removed_networks": [
+    "oxymot-crm-prod_default",
+    "oxymot-crm-prod_frontend"
+  ],
+  "preserved_volumes": [
+    "oxymot-crm-prod_db-data",
+    "oxymot-crm-prod_redis-data",
+    "oxymot-crm-prod_server-local-data"
+  ],
+  "backup_files_verified": 30,
+  "volume_files_verified": 2358,
+  "preserved_backup_inventory": {
+    "/home/debian/oxymot-crm-backups/.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/debian/oxymot-crm-backups/20261229T151818Z/SHA256SUMS": {
+      "bytes": 169,
+      "sha256": "847d50afb915de39918a57cf63a863908c0b0d544350e78ef4aa1afdc30023d0"
+    },
+    "/home/debian/oxymot-crm-backups/20261229T151818Z/payload.tar.gpg": {
+      "bytes": 22226039,
+      "sha256": "6a4dfb5fb84118be715cca9e31a6ec26aa45004aef01e92d60c00189b651ebe8"
+    },
+    "/home/debian/oxymot-crm-backups/20261229T151818Z/recovery.tar.gpg": {
+      "bytes": 573,
+      "sha256": "6eb2d4dcffd63b72662efba1001b58379ca8f46f150a95323fb05c412ed38aff"
+    },
+    "/home/debian/oxymot-crm-backups/20261229T151818Z/stop-state.txt": {
+      "bytes": 169,
+      "sha256": "659aa88e226267cbecc8dc42430549a170e3af5702786011ba2e555d4661b091"
+    },
+    "/home/debian/oxymot-crm-backups/20261229T152650Z/SHA256SUMS": {
+      "bytes": 169,
+      "sha256": "0366544d1141345fb65ea0324a78220ced2001742ba2b4ff84bf5f4d86af8606"
+    },
+    "/home/debian/oxymot-crm-backups/20261229T152650Z/payload.tar.gpg": {
+      "bytes": 22048485,
+      "sha256": "d34dc503c734d26a7e91cfc225ab5ede9a238f8ccab29ed8986b75f470d3b6fd"
+    },
+    "/home/debian/oxymot-crm-backups/20261229T152650Z/recovery.tar.gpg": {
+      "bytes": 573,
+      "sha256": "1cf4c83012de4bc6565db2ae51083856a0b26f534d3023f7e710cf3e3449d4e5"
+    },
+    "/home/debian/oxymot-crm-backups/20261229T152650Z/stop-state.txt": {
+      "bytes": 169,
+      "sha256": "659aa88e226267cbecc8dc42430549a170e3af5702786011ba2e555d4661b091"
+    },
+    "/home/debian/oxymot-crm-local-backups/.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/debian/oxymot-crm-local-backups/20261229T192835Z/SHA256SUMS": {
+      "bytes": 169,
+      "sha256": "cf885ffe002031b4226b7dd23f8aa2b981dc7be428d1df371a8ae8b728219673"
+    },
+    "/home/debian/oxymot-crm-local-backups/20261229T192835Z/payload.tar.gpg": {
+      "bytes": 22238047,
+      "sha256": "a50f04ff7d2920ff7893142dd8f55642de91aa1df161265609b4a6c6da83921d"
+    },
+    "/home/debian/oxymot-crm-local-backups/20261229T192835Z/recovery.tar.gpg": {
+      "bytes": 571,
+      "sha256": "10f1fcc5bf4a8ce9b799e96775dec06a0f3035c249abb281254545dd796db8c8"
+    },
+    "/home/debian/oxymot-crm-local-backups/20261229T192835Z/stop-state.txt": {
+      "bytes": 173,
+      "sha256": "992121bb25fbfdfe961ae8418463bbecab83081c70987a897b22b238a794e9a5"
+    },
+    "/home/debian/oxymot-crm-local-backups/20261229T193829Z/SHA256SUMS": {
+      "bytes": 169,
+      "sha256": "69f0eb0601fdf9cb50f0f0504bc89b396c0cef8a02ab8692ee8822515227b246"
+    },
+    "/home/debian/oxymot-crm-local-backups/20261229T193829Z/payload.tar.gpg": {
+      "bytes": 22442017,
+      "sha256": "aefe6b761ab7c338e2106588f526b3de3fe92dc4c7506c931bc8870e436161af"
+    },
+    "/home/debian/oxymot-crm-local-backups/20261229T193829Z/recovery.tar.gpg": {
+      "bytes": 570,
+      "sha256": "fe73790158aec2d7812175c6b1586dd438f87dd803b996eeeee3c2cf4ab127a9"
+    },
+    "/home/debian/oxymot-crm-local-backups/20261229T193829Z/stop-state.txt": {
+      "bytes": 173,
+      "sha256": "992121bb25fbfdfe961ae8418463bbecab83081c70987a897b22b238a794e9a5"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T082234Z/SHA256SUMS": {
+      "bytes": 82,
+      "sha256": "24106ecfff9e740206b0d2ce4a7ec06c76f26cc6a39c3087f9a0c9eca8eebfae"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T082234Z/payload.tar.gpg": {
+      "bytes": 327310,
+      "sha256": "351722d9b4ee00433c17fd7ba14437299ab1e96d7c2a5172154abd5f3991b720"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T083149Z/SHA256SUMS": {
+      "bytes": 82,
+      "sha256": "6c66493a86f23e6122e25dd8fdd2a060d96a80971cb0bf0f150f893f43aaafa2"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T083149Z/payload.tar.gpg": {
+      "bytes": 330344,
+      "sha256": "25a8c549bf334c91484783c003f8f93b01cf81a6dcf3df164f5022784e96fbc4"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T113456Z/SHA256SUMS": {
+      "bytes": 82,
+      "sha256": "98ad5cd507cad94133eaca709596f8e943067779c61cec3ae2e5871c5772287d"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T113456Z/payload.tar.gpg": {
+      "bytes": 537721,
+      "sha256": "23677edf36ef946570b927391880fc08f64134e41ce67af0b192a8453229e42f"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T114220Z/SHA256SUMS": {
+      "bytes": 82,
+      "sha256": "4dd76d5534aa6fb02350e278eab45f2384dc7202348f4286b446d861d5f3073e"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T114220Z/payload.tar.gpg": {
+      "bytes": 417028,
+      "sha256": "c0f2686262260d61a2d9204a0a4df45fe585275f53c2ac136a1fb4474d0bd532"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T115518Z/SHA256SUMS": {
+      "bytes": 82,
+      "sha256": "b6a9834bda6c7880c2fc89d2b39182b82ca459b164b50931f73c79724ab21796"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T115518Z/payload.tar.gpg": {
+      "bytes": 441225,
+      "sha256": "37ab021a0b1893257300efd2808a611435729a92fb6db82c4414230a38132e42"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T120100Z/SHA256SUMS": {
+      "bytes": 82,
+      "sha256": "82c155be5466387375f32322f76968fd9693e47ee60216407a1207ffce59eb7d"
+    },
+    "/home/debian/backups/oxymot-espocrm-local/20261230T120100Z/payload.tar.gpg": {
+      "bytes": 334835,
+      "sha256": "1401683683ac21244fe3e789abce0f456f484f5256a6b3f681ac67f7ad4dbf82"
+    }
+  },
+  "config_hashes_unchanged": true,
+  "all_volumes_images_unchanged": true,
+  "mail_units_unchanged": true,
+  "neighbour_containers_unchanged": true,
+  "remaining_containers": 12,
+  "resources": {
+    "before": {
+      "memory": "               total        used        free      shared  buff/cache   available\nMem:      8134717440  2263347200  1785012224    51658752  4449669120  5871370240\nSwap:              0           0           0\n",
+      "disk": "Filesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/sda1      79048540160 21019234304 54765940736  28% /\n",
+      "load": "0.37 0.45 0.44 1/529 3804437\n",
+      "stats": "{\"BlockIO\":\"1.66MB / 36.9kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"46162697947bb8c5aaa75ec19f10d04e24bf700ed76368e5742bbbd73671e915\",\"ID\":\"46162697947b\",\"MemPerc\":\"5.72%\",\"MemUsage\":\"29.28MiB / 512MiB\",\"Name\":\"oxy-form-oxymot-application-1\",\"NetIO\":\"75.6kB / 25.3kB\",\"PIDs\":\"7\"}\n{\"BlockIO\":\"246kB / 975kB\",\"CPUPerc\":\"3.50%\",\"Container\":\"8c5f86dca5a93c429c2b459acc25e5275181c45d15ce7ee40d7c94aafd25ff3a\",\"ID\":\"8c5f86dca5a9\",\"MemPerc\":\"2.20%\",\"MemUsage\":\"5.621MiB / 256MiB\",\"Name\":\"oxy-form-oxymot-mail-1\",\"NetIO\":\"80.4kB / 7.33kB\",\"PIDs\":\"5\"}\n{\"BlockIO\":\"16.4kB / 0B\",\"CPUPerc\":\"4.71%\",\"Container\":\"158f442f0f277e20528184b17abd9a5a22de88027c233504e7daca48e5407bc0\",\"ID\":\"158f442f0f27\",\"MemPerc\":\"0.90%\",\"MemUsage\":\"2.301MiB / 256MiB\",\"Name\":\"oxy-form-oxymot-dkim-1\",\"NetIO\":\"45.3kB / 3.95kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"239MB / 249MB\",\"CPUPerc\":\"0.48%\",\"Container\":\"f5e539cc1a48442f7ab0d630788c7a6658e9f18ba4c9cdcc60b27a82c998dedd\",\"ID\":\"f5e539cc1a48\",\"MemPerc\":\"5.20%\",\"MemUsage\":\"9.977MiB / 192MiB\",\"Name\":\"infra-mail-pilot-filter-cache-1\",\"NetIO\":\"176MB / 854MB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"1.65MB / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"8addbeb60ff935a04022a2936d6d5bf00c0fdd0c9c9380dd60d8b39da54f0bdf\",\"ID\":\"8addbeb60ff9\",\"MemPerc\":\"14.39%\",\"MemUsage\":\"110.5MiB / 768MiB\",\"Name\":\"infra-mail-pilot-rspamd-1\",\"NetIO\":\"903MB / 194MB\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"22.8MB / 194MB\",\"CPUPerc\":\"0.00%\",\"Container\":\"9f7b0d65e68aea2757ee96593b76c9dca5b60f8683cdea5a779b251ec9c80182\",\"ID\":\"9f7b0d65e68a\",\"MemPerc\":\"5.66%\",\"MemUsage\":\"57.92MiB / 1GiB\",\"Name\":\"infra-mail-pilot-dovecot-1\",\"NetIO\":\"90.8MB / 206MB\",\"PIDs\":\"19\"}\n{\"BlockIO\":\"201kB / 29.2MB\",\"CPUPerc\":\"0.00%\",\"Container\":\"ac7a94e53a6862fff59fd24308c5159087d468d6331540a084aeb38d24ec8170\",\"ID\":\"ac7a94e53a68\",\"MemPerc\":\"0.57%\",\"MemUsage\":\"5.875MiB / 1GiB\",\"Name\":\"infra-mail-pilot-postfix-1\",\"NetIO\":\"38.7MB / 51.3MB\",\"PIDs\":\"5\"}\n{\"BlockIO\":\"365kB / 32MB\",\"CPUPerc\":\"0.00%\",\"Container\":\"2a4ad9f2fd53d716a81e11a1697c3220553cbd41329fc018e8e66e0b5de3f69b\",\"ID\":\"2a4ad9f2fd53\",\"MemPerc\":\"9.71%\",\"MemUsage\":\"24.86MiB / 256MiB\",\"Name\":\"infra-mail-pilot-policy-1\",\"NetIO\":\"12.4MB / 6.48MB\",\"PIDs\":\"7\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"02faa15663f7513ad97dafedd1c42c660218c3aa9d087499b27227d9980e3bd5\",\"ID\":\"02faa15663f7\",\"MemPerc\":\"1.60%\",\"MemUsage\":\"4.102MiB / 256MiB\",\"Name\":\"infra-mail-pilot-opendkim-1\",\"NetIO\":\"2.38MB / 631kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"65f17e97876349ef616755502b22b42077c10f7a1e5ccfa72135b00f6f0c0d5f\",\"ID\":\"65f17e978763\",\"MemPerc\":\"11.54%\",\"MemUsage\":\"7.383MiB / 64MiB\",\"Name\":\"infra-mail-private-client\",\"NetIO\":\"1.56MB / 609kB\",\"PIDs\":\"7\"}\n{\"BlockIO\":\"244MB / 51.6MB\",\"CPUPerc\":\"0.01%\",\"Container\":\"d4311300c2bbba859a2573f408d4595d9109257f5670af1a0a4295bc277d9f08\",\"ID\":\"d4311300c2bb\",\"MemPerc\":\"37.85%\",\"MemUsage\":\"387.6MiB / 1GiB\",\"Name\":\"oxymot-blog-ghost-1\",\"NetIO\":\"617MB / 3.14GB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"125MB / 343MB\",\"CPUPerc\":\"0.61%\",\"Container\":\"3683a81734ac04ddddef7c7cb0023f58ebfc6dc1b6359465a23dd2bf57ba5920\",\"ID\":\"3683a81734ac\",\"MemPerc\":\"59.12%\",\"MemUsage\":\"605.4MiB / 1GiB\",\"Name\":\"oxymot-blog-db-1\",\"NetIO\":\"38.5MB / 565MB\",\"PIDs\":\"35\"}\n"
+    },
+    "after": {
+      "memory": "               total        used        free      shared  buff/cache   available\nMem:      8134717440  2290237440  1764614144    51642368  4443164672  5844480000\nSwap:              0           0           0\n",
+      "disk": "Filesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/sda1      79048540160 21012451328 54772723712  28% /\n",
+      "load": "0.44 0.45 0.44 1/531 3806511\n",
+      "stats": "{\"BlockIO\":\"1.66MB / 36.9kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"46162697947bb8c5aaa75ec19f10d04e24bf700ed76368e5742bbbd73671e915\",\"ID\":\"46162697947b\",\"MemPerc\":\"5.72%\",\"MemUsage\":\"29.29MiB / 512MiB\",\"Name\":\"oxy-form-oxymot-application-1\",\"NetIO\":\"75.6kB / 25.3kB\",\"PIDs\":\"7\"}\n{\"BlockIO\":\"246kB / 975kB\",\"CPUPerc\":\"7.14%\",\"Container\":\"8c5f86dca5a93c429c2b459acc25e5275181c45d15ce7ee40d7c94aafd25ff3a\",\"ID\":\"8c5f86dca5a9\",\"MemPerc\":\"2.20%\",\"MemUsage\":\"5.625MiB / 256MiB\",\"Name\":\"oxy-form-oxymot-mail-1\",\"NetIO\":\"80.4kB / 7.33kB\",\"PIDs\":\"5\"}\n{\"BlockIO\":\"16.4kB / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"158f442f0f277e20528184b17abd9a5a22de88027c233504e7daca48e5407bc0\",\"ID\":\"158f442f0f27\",\"MemPerc\":\"0.90%\",\"MemUsage\":\"2.305MiB / 256MiB\",\"Name\":\"oxy-form-oxymot-dkim-1\",\"NetIO\":\"45.3kB / 3.95kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"239MB / 249MB\",\"CPUPerc\":\"0.42%\",\"Container\":\"f5e539cc1a48442f7ab0d630788c7a6658e9f18ba4c9cdcc60b27a82c998dedd\",\"ID\":\"f5e539cc1a48\",\"MemPerc\":\"5.20%\",\"MemUsage\":\"9.98MiB / 192MiB\",\"Name\":\"infra-mail-pilot-filter-cache-1\",\"NetIO\":\"176MB / 854MB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"1.65MB / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"8addbeb60ff935a04022a2936d6d5bf00c0fdd0c9c9380dd60d8b39da54f0bdf\",\"ID\":\"8addbeb60ff9\",\"MemPerc\":\"14.39%\",\"MemUsage\":\"110.5MiB / 768MiB\",\"Name\":\"infra-mail-pilot-rspamd-1\",\"NetIO\":\"903MB / 194MB\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"22.8MB / 194MB\",\"CPUPerc\":\"0.00%\",\"Container\":\"9f7b0d65e68aea2757ee96593b76c9dca5b60f8683cdea5a779b251ec9c80182\",\"ID\":\"9f7b0d65e68a\",\"MemPerc\":\"5.66%\",\"MemUsage\":\"57.92MiB / 1GiB\",\"Name\":\"infra-mail-pilot-dovecot-1\",\"NetIO\":\"90.8MB / 206MB\",\"PIDs\":\"19\"}\n{\"BlockIO\":\"201kB / 29.2MB\",\"CPUPerc\":\"0.00%\",\"Container\":\"ac7a94e53a6862fff59fd24308c5159087d468d6331540a084aeb38d24ec8170\",\"ID\":\"ac7a94e53a68\",\"MemPerc\":\"0.57%\",\"MemUsage\":\"5.875MiB / 1GiB\",\"Name\":\"infra-mail-pilot-postfix-1\",\"NetIO\":\"38.7MB / 51.3MB\",\"PIDs\":\"5\"}\n{\"BlockIO\":\"365kB / 32MB\",\"CPUPerc\":\"0.00%\",\"Container\":\"2a4ad9f2fd53d716a81e11a1697c3220553cbd41329fc018e8e66e0b5de3f69b\",\"ID\":\"2a4ad9f2fd53\",\"MemPerc\":\"9.71%\",\"MemUsage\":\"24.86MiB / 256MiB\",\"Name\":\"infra-mail-pilot-policy-1\",\"NetIO\":\"12.4MB / 6.48MB\",\"PIDs\":\"7\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"02faa15663f7513ad97dafedd1c42c660218c3aa9d087499b27227d9980e3bd5\",\"ID\":\"02faa15663f7\",\"MemPerc\":\"1.60%\",\"MemUsage\":\"4.102MiB / 256MiB\",\"Name\":\"infra-mail-pilot-opendkim-1\",\"NetIO\":\"2.38MB / 631kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"65f17e97876349ef616755502b22b42077c10f7a1e5ccfa72135b00f6f0c0d5f\",\"ID\":\"65f17e978763\",\"MemPerc\":\"11.54%\",\"MemUsage\":\"7.383MiB / 64MiB\",\"Name\":\"infra-mail-private-client\",\"NetIO\":\"1.56MB / 609kB\",\"PIDs\":\"7\"}\n{\"BlockIO\":\"244MB / 51.6MB\",\"CPUPerc\":\"0.01%\",\"Container\":\"d4311300c2bbba859a2573f408d4595d9109257f5670af1a0a4295bc277d9f08\",\"ID\":\"d4311300c2bb\",\"MemPerc\":\"37.85%\",\"MemUsage\":\"387.6MiB / 1GiB\",\"Name\":\"oxymot-blog-ghost-1\",\"NetIO\":\"617MB / 3.14GB\",\"PIDs\":\"11\"}\n{\"BlockIO\":\"125MB / 343MB\",\"CPUPerc\":\"0.48%\",\"Container\":\"3683a81734ac04ddddef7c7cb0023f58ebfc6dc1b6359465a23dd2bf57ba5920\",\"ID\":\"3683a81734ac\",\"MemPerc\":\"59.12%\",\"MemUsage\":\"605.4MiB / 1GiB\",\"Name\":\"oxymot-blog-db-1\",\"NetIO\":\"38.5MB / 565MB\",\"PIDs\":\"35\"}\n"
+    },
+    "active_crm_before": 0,
+    "note": "CRM already stopped: no active CPU/RAM release attributable to removal. Volumes/images intentionally retained; host free-space change is observational."
+  }
+}
