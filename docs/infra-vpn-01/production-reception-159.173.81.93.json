@@ -1,0 +1,164 @@
+{
+  "at": "2026-12-30T17:45:16.392388+00:00",
+  "host": "somanos-com",
+  "checks": {
+    "containers_unchanged": true,
+    "docker_networks_unchanged": true,
+    "network_config_files_unchanged": true,
+    "forwarding_unchanged": true,
+    "base_firewall_unchanged": true,
+    "default_and_existing_routes_unchanged": true,
+    "policy_rules_unchanged": true,
+    "nss_resolver_unchanged": true,
+    "health_pass": true,
+    "real_health_timer_success": true,
+    "installed_payload_matches": true,
+    "applications_denied": true,
+    "enabled": true,
+    "private_key_permissions": true
+  },
+  "all_checks_pass": true,
+  "installed": {
+    "vpn.py": {
+      "sha256": "749179f6f6c3e43efddf5aa03b969696d43b42a9f889113958511bc2c97b0034",
+      "matches": true,
+      "mode": "0o755"
+    },
+    "infra-vpn.service": {
+      "sha256": "b03bd82602ff2580aea0f27c083e19b712b3a9ee1472363d91ebe38800d22c42",
+      "matches": true,
+      "mode": "0o644"
+    },
+    "infra-vpn-firewall.service": {
+      "sha256": "0aea5ad3233c3d05a66e20e280da8390aeb79a5924594545adb46ad9c15637b1",
+      "matches": true,
+      "mode": "0o644"
+    },
+    "infra-vpn-health.service": {
+      "sha256": "060754aa6fc8158d4f88a9d1fcdf7dec63b623d00bd4204a8430200fd3983306",
+      "matches": true,
+      "mode": "0o644"
+    },
+    "infra-vpn-health.timer": {
+      "sha256": "3c309c758492753cd1672f7d91c04bd1bd7de7fb6c40b65311da10571f8db9a8",
+      "matches": true,
+      "mode": "0o644"
+    }
+  },
+  "permissions": {
+    "/etc/infra-vpn": {
+      "uid": 0,
+      "mode": "0o700"
+    },
+    "/etc/infra-vpn/keys": {
+      "uid": 0,
+      "mode": "0o700"
+    },
+    "/etc/infra-vpn/keys/private.key": {
+      "uid": 0,
+      "mode": "0o600"
+    },
+    "/etc/infra-vpn/peer.json": {
+      "uid": 0,
+      "mode": "0o600"
+    }
+  },
+  "units": {
+    "infra-vpn.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Wed 2026-12-30 17:44:00 UTC",
+      "ExecMainExitTimestamp": "Wed 2026-12-30 17:44:00 UTC",
+      "ExecMainStatus": "0",
+      "Id": "infra-vpn.service",
+      "Requires": "sysinit.target infra-vpn-firewall.service system.slice",
+      "Wants": "-.mount network-online.target tmp.mount",
+      "Before": "infra-vpn-health.service multi-user.target shutdown.target",
+      "After": "basic.target sysinit.target infra-vpn-firewall.service -.mount network-online.target systemd-journald.socket systemd-tmpfiles-setup.service system.slice tmp.mount",
+      "ActiveState": "active",
+      "UnitFileState": "enabled"
+    },
+    "infra-vpn-firewall.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Wed 2026-12-30 17:43:07 UTC",
+      "ExecMainExitTimestamp": "Wed 2026-12-30 17:43:07 UTC",
+      "ExecMainStatus": "0",
+      "Id": "infra-vpn-firewall.service",
+      "Requires": "sysinit.target system.slice",
+      "Wants": "-.mount network-online.target tmp.mount",
+      "Before": "multi-user.target shutdown.target infra-vpn.service",
+      "After": "network-online.target system.slice tmp.mount systemd-journald.socket -.mount basic.target sysinit.target nftables.service systemd-tmpfiles-setup.service",
+      "ActiveState": "active",
+      "UnitFileState": "enabled"
+    },
+    "infra-vpn-health.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Wed 2026-12-30 17:44:25 UTC",
+      "ExecMainExitTimestamp": "Wed 2026-12-30 17:44:26 UTC",
+      "ExecMainStatus": "0",
+      "Id": "infra-vpn-health.service",
+      "Requires": "sysinit.target system.slice",
+      "Wants": "tmp.mount -.mount",
+      "Before": "shutdown.target",
+      "After": "sysinit.target systemd-tmpfiles-setup.service -.mount systemd-journald.socket infra-vpn.service basic.target tmp.mount infra-vpn-health.timer system.slice",
+      "ActiveState": "inactive",
+      "UnitFileState": "static",
+      "ExecMainStartTimestamp_raw": 1798652665914689,
+      "ExecMainExitTimestamp_raw": 1798652666124878
+    },
+    "infra-vpn-health.timer": {
+      "LastTriggerUSec": "Wed 2026-12-30 17:44:25 UTC",
+      "Result": "success",
+      "Id": "infra-vpn-health.timer",
+      "Requires": "sysinit.target",
+      "Wants": "",
+      "Before": "infra-vpn-health.service timers.target shutdown.target",
+      "After": "sysinit.target",
+      "ActiveState": "active",
+      "UnitFileState": "enabled",
+      "LastTriggerUSec_raw": 1798652665849660
+    }
+  },
+  "application_denies": {
+    "22": {
+      "denied": true,
+      "error": "TimeoutError",
+      "seconds": 1.002
+    },
+    "587": {
+      "denied": true,
+      "error": "TimeoutError",
+      "seconds": 1.001
+    },
+    "3306": {
+      "denied": true,
+      "error": "TimeoutError",
+      "seconds": 1.001
+    }
+  },
+  "public_key": "kvjEF4uVNUuq3LZ2wfwsAELXPOeKFDHpdsvJXbRJwHU=",
+  "peers": [
+    "VaGHwH/C/IbsY9Q9exSiWAsX8ld5xP9G+KZ5aZhYZxc="
+  ],
+  "allowed_ips": "VaGHwH/C/IbsY9Q9exSiWAsX8ld5xP9G+KZ5aZhYZxc=\t10.200.0.1/32",
+  "endpoint": "VaGHwH/C/IbsY9Q9exSiWAsX8ld5xP9G+KZ5aZhYZxc=\t15.235.100.230:51820",
+  "latest_handshakes": "VaGHwH/C/IbsY9Q9exSiWAsX8ld5xP9G+KZ5aZhYZxc=\t1798652640",
+  "transfer": "VaGHwH/C/IbsY9Q9exSiWAsX8ld5xP9G+KZ5aZhYZxc=\t924\t980",
+  "route": [
+    {
+      "dst": "10.200.0.1",
+      "dev": "wg-infra",
+      "prefsrc": "10.200.0.2",
+      "flags": [],
+      "uid": 0,
+      "cache": []
+    }
+  ],
+  "package": "wireguard-tools 1.0.20210914-3",
+  "lab_only": [
+    "rogue-peer injection",
+    "rotation/revocation",
+    "full rollback failure scenarios",
+    "Docker-origin transit injection"
+  ],
+  "production_full_reboot_performed": false
+}

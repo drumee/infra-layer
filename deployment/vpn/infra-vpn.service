@@ -1,0 +1,24 @@
+[Unit]
+Description=Native point-to-point infrastructure WireGuard
+After=network-online.target infra-vpn-firewall.service
+Wants=network-online.target
+Requires=infra-vpn-firewall.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ReadWritePaths=/var/lib/infra-vpn
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6
+ExecStart=/usr/local/lib/infra-vpn/vpn.py up
+ExecStop=/usr/local/lib/infra-vpn/vpn.py down
+
+[Install]
+WantedBy=multi-user.target

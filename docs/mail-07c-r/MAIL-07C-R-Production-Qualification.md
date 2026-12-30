@@ -1,6 +1,20 @@
 # MAIL-07C-R — Production migration and reception
 
-**Current verdict: `MAIL_07C_R_BLOCKED` for R6 closure, pending real scheduled backup and off-host-copy evidence.** The authorized R5B migration completed successfully on 28 December 2026 at approximately 14:11 UTC. The native guard accepts `oxymot-fr`, a new encrypted production export and its actual isolated restoration pass, and scheduled monitoring has recovered. This is not a failed migration, nor a production PASS: a manual backup/copy cannot qualify their timers.
+**Final verdict: `MAIL_07C_R_PRODUCTION_PASS_WITH_RESERVATIONS`.** R6 is closed on the reviewed production/isolated evidence, including real scheduled backup and off-host-copy executions. The explicit remaining persistence reservation is **no complete production VPS reboot authorized or performed**. The unchanged native guard accepts `oxymot-fr` during successful actual scheduled maintenance. The accepted migration was not reapplied and no administrative grant was reissued or reused.
+
+## Final closure — 30 December 2026
+
+The two outstanding controls T11/T20 now pass. [Actual timer/integrity evidence](../infra-vpn-01/MAIL-Timers-Verification-20261230.md) proves the 01:15:15–01:15:47 UTC scheduled backup and a matching new encrypted export. The latest independently verified scheduled off-host copy ran **18:00:58–18:01:40 UTC**. The source and testbox copy are the same 24,886,338-byte ciphertext, SHA-256 `6431cce74ed7ac19189309005540354ee90abb0b1f916076aa6ad27bab888649`; **11 snapshots and 370 inner file hashes/sizes** were verified using the existing custodian. Rechecking this same ciphertext at 18:24:59 UTC succeeded. Timer activity alone or manual jobs are not substituted for these observations.
+
+The real selective restoration remains the separately documented **28 December** post-migration export: 10 snapshots/359 files checked, one mailbox restored in isolation, 44 messages compared. This functional restoration evidence is retained with its exact original scope, not relabelled as a restoration of the later December 30 export. Concurrency, deliberate faults and rollback were qualified in isolation; production restoration/fault injection was not repeated unnecessarily.
+
+Fresh read-only preservation at **18:18:48 UTC** passes all sixteen predicates: original authorization, completed migration journal/successor files, machine/system binding, merged cloud hostname policy, 58 SDK and 1,027 distributed files, exact error-only wrapper patch, unchanged monitor/systemd/hosts, mail storage identities, original twelve neighbour containers, six mail roles, ten historical ciphertexts and migration recovery ciphertext. Queue count is zero. Current real monitoring is nominal; external testbox checks at **18:24:58 UTC** confirm HTTP/Ghost 200, trusted SMTP STARTTLS and IMAPS NOOP, unchanged EHLO/PTR/certificate. See [final supplemental receipt](evidence/production-r6-final-20261230.json).
+
+The old consumed migration plan correctly reports `HOST_IDENTITY_SOURCE_MISMATCH` when checked against today's mutable registry: only `durable/registry/public/current.json` changed, from the original ten-mailbox state to the current eleven-mailbox state. Its exact old/new hashes are recorded. All frozen code, protected authorization and successor files match. The current count agrees with the real scheduled backup. This is a distinction between an obsolete administrative transaction snapshot and continuing service operation: the old plan/grant/control was not edited, renewed, replayed or bypassed. A future migration still requires fresh exact administrative approval.
+
+Read-only observer limits are retained rather than hidden: testbox SSH briefly returned `No route to host`, then recovered at 18:24:30 UTC; renewed off-host hashing and external observations pass. A supplemental public SMTP connection from Somanos timed out, while workstation STARTTLS and the recovered testbox observer succeed; no future source-specific Ghost SMTP flow is qualified here. A generic Somanos observer lacked `dig`; nothing was installed to repair that helper. NSS reverse lookup on Oxymot returns its local alias; explicit DNS lookup confirms the unchanged public PTR `mail.oxymot.fr`. These checks made no network/application changes.
+
+The final 25-control matrix below preserves isolated-versus-production distinctions. No control remains pending for the original repair's reception. The separate [CRM cleanup](../infra-vpn-01/OXY-CRM-CLEANUP-01-Qualification.md) passed and the [VPN production reception](../infra-vpn-01/INFRA-VPN-01-Production-Qualification.md) has its own verdict and scope; neither is attributed to the hostname remediation.
 
 ## Exact accepted delivery and administrative gate
 
@@ -80,7 +94,7 @@ Public A/AAAA/MX/TXT/DMARC and actual existing DKIM selector answers match befor
 
 ## R6 matrix — distinguish production observations from isolated tests
 
-`PASS (isolated)` means the accepted candidate's deliberate fault/concurrency/rollback test, not destructive production testing. A test remains pending where actual production scheduling is required.
+`PASS (isolated)` means the accepted candidate's deliberate fault/concurrency/rollback test, not destructive production testing. Production scheduling is now proven independently. Full VPS reboot persistence remains an explicit reservation outside these successful timer observations.
 
 | ID | Status | Evidence / limit |
 |---|---|---|
@@ -94,23 +108,25 @@ Public A/AAAA/MX/TXT/DMARC and actual existing DKIM selector answers match befor
 | T08 Queues | PASS production | Zero before/after, spool storage identity preserved; no queue operation |
 | T09 Backup | PASS production | Real existing service exit 0; new 10-mailbox ciphertext |
 | T10 Monitor | PASS production | Nominal scheduled execution after fresh backup |
-| T11 Backup timer | **PENDING** | Last trigger still 28 December 01:15 UTC; next actual trigger 29 December 01:15 UTC |
+| T11 Backup timer | PASS production | Real Dec29/30 triggers after migration; Dec30 01:15:15–01:15:47 UTC, exit 0, correlated new export |
 | T12 Monitor timer | PASS production | Raw D-Bus trigger/start timestamps after migration; exit 0 and nominal report |
 | T13 Dependencies | PASS scoped | Existing units/drop-in unchanged; before/after graph retained; no added provider/consumer edge |
 | T14 Locks | PASS isolated + production observation | Qualified fault/contention tests; actual transaction/native backup finish; no production fault injection |
 | T15 Concurrency | PASS isolated | Qualified bounded contention/backup/monitor scenarios; production timer remains enabled; no claim of forced production overlap |
 | T16 Encryption | PASS production | New GPG output and receipt; existing recipient reused |
-| T17 Integrity | PASS production/off-host | Ciphertext, outer manifest, 10 snapshots, 359 files |
+| T17 Integrity | PASS production/off-host | Original restoration payload: 10 snapshots/359 files; new scheduled Dec30 payload: 11 snapshots/370 files; exact hashes and scope distinguished |
 | T18 Restore | PASS isolated using new production data | Real dsync restore from off-host ciphertext, 44 messages matched |
 | T19 History | PASS production | Ten historical ciphertexts hash/size unchanged |
-| T20 Off-host copy | **Functional PASS; timer PENDING** | Existing service copied new ciphertext; actual post-migration scheduled invocation still required |
+| T20 Off-host copy | PASS production | Actual scheduled Dec30 pull at 18:00:58–18:01:40 UTC, exit 0; matching scheduled source/copy hash/size; access/hash reverified at 18:24:59 UTC |
 | T21 Consumer independence | PASS scoped | No Oxy-form/Ghost lifecycle called; backup/restore are separate provider-owned reception operations |
 | T22 OX-LC-01 | PASS applicable scope | Own metadata recovery, no support lifecycle transfer; no global platform conformity claim |
 | T23 Neighbours | PASS production | All 12 existing container IDs/images/start/running preserved; unrelated pre-existing failure retained |
 | T24 Alerts | PASS scoped | Unchanged monitor/alert configuration; actual stale warnings retained and scheduled nominal recovery observed; fault injection qualified only in isolation |
 | T25 Rollback | PASS isolated + production recoverability | Exact scoped preimage and completed journal/successor/consumption recovery capsule verified off-host; production rollback not executed |
 
-## Scheduled evidence collection and resumption
+## Historical scheduled evidence collection and resumption instructions
+
+**Completed and reviewed:** the Dec29 collectors saved successful receipts, and Dec30 independent verification closes the scheduling gate. The original instructions below are retained for chronology; no collector or migration needs to be rescheduled or replayed for this closure.
 
 The original backup timer remains daily **01:15 UTC**. The original off-host pull remains hourly. A manual success is deliberately not relabelled as a timer success. Read-only one-shot collectors are registered independently:
 
@@ -154,4 +170,6 @@ Key receipts: production `qualified-apply.stdout`, `production-reception.json`, 
 
 Expurgated machine-generated receipts are versioned as [production R5B reception](evidence/production-r5b-reception.json) and [external/integrity/restore reception](evidence/production-r6-external-and-restore.json). Their pending timer observations are deliberately retained.
 
-Git delivery stays on `fix/mail-07c-r-diagnosis`, PR [#50](https://github.com/drumee/infra-layer/pull/50) **draft**. The production capsule is still the accepted source commit, not the later operational evidence/documentation commits. No merge, registry publication or platform migration is included.
+The original delivery stays on `fix/mail-07c-r-diagnosis`, PR [#50](https://github.com/drumee/infra-layer/pull/50) **draft**. Final closure documentation and supplemental receipts are versioned on the stacked `feat/infra-vpn-01` branch, PR [#52](https://github.com/drumee/infra-layer/pull/52), also **draft**. Both received capsules remain unchanged; no merge, registry publication or platform migration is included.
+
+Final closure evidence is pinned on Oxymot at `/root/artifacts/infra-layer/MAIL-07C-R/closure-20261230-02/`, and on testbox at `/home/somanos/artifacts/infra-layer/MAIL-07C-R/closure-20261230-02/`. The corresponding renewed VPN evidence is under each VPS's `/root/artifacts/infra-layer/INFRA-VPN-01/reception-20261230-02/` and testbox `/home/somanos/artifacts/infra-layer/INFRA-VPN-01/closure-20261230-02/`. Historical receipts and failures remain preserved; no cleanup deletion occurred.

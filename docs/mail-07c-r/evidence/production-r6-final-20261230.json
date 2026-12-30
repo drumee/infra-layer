@@ -1,0 +1,760 @@
+{
+  "scope": "MAIL final R6 closure and WireGuard post-deployment refresh; read-only, no reinstall",
+  "mail_preservation": {
+    "at": "2026-12-30T18:18:48.185738+00:00",
+    "checks": {
+      "journal_completed": true,
+      "static_effective_hostname": true,
+      "original_authorization_preserved": true,
+      "merged_cloud_preserves_hostname": true,
+      "source_sdk": true,
+      "source_debian": true,
+      "backup_error_patch_exact": true,
+      "monitor_wrapper_unchanged": true,
+      "secret_sources_unchanged": true,
+      "original_units_hosts_preserved": true,
+      "mail_storage_identity": true,
+      "original_neighbours_preserved": true,
+      "six_mail_roles_healthy": true,
+      "crm_containers_absent": true,
+      "historical_exports_unchanged": true,
+      "migration_recovery_ciphertext_preserved": true
+    },
+    "all_checks_pass": true,
+    "source_file_counts": {
+      "sdk": 58,
+      "debian": 1027
+    },
+    "historical_exports_verified": 10,
+    "queue_count": 0,
+    "guard_acceptance_evidence": "Actual successful scheduled backup/monitor with unchanged SDK; no new native preflight helper launched",
+    "registry_note": "Current 11-mailbox inventory is distinct from the original 10-mailbox restoration scope; current count is cross-checked against the new scheduled backup by the independent timer probe",
+    "historical_migration_plan_not_reusable": {
+      "native_refusal": "HOST_IDENTITY_SOURCE_MISMATCH",
+      "sole_mutable_registry_divergence": [
+        {
+          "group": "preserved",
+          "file": "/srv/infra-mail-pilot/service/durable/registry/public/current.json",
+          "expected": "dabc2d473d9a7cc252b97584ea4a851bb26ff1bb3e50b0f6165c386d44fec0b3",
+          "actual": "5512f76a17d360d868b31c21111c630569e9b71fe10d37f334a6337c1167fd09"
+        }
+      ],
+      "plan_or_grant_modified": false
+    },
+    "production_reboot_performed": false,
+    "production_service_changes": false,
+    "migration_reapplied": false,
+    "messages_or_keys_exported": false
+  },
+  "mail_timers": {
+    "backup": {
+      "timer": {
+        "NextElapseUSecRealtime": "Thu 2026-12-31 01:15:00 UTC",
+        "LastTriggerUSec": "Wed 2026-12-30 01:15:15 UTC",
+        "Result": "success",
+        "Id": "infra-mail-pilot-backup.timer",
+        "TriggeredBy": "",
+        "ActiveState": "active",
+        "UnitFileState": "enabled",
+        "InvocationID": "4db5a8dcbc714b00825fc591266353b8",
+        "LastTriggerUSec_raw": 1798593315363392
+      },
+      "service": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Wed 2026-12-30 01:15:15 UTC",
+        "ExecMainExitTimestamp": "Wed 2026-12-30 01:15:47 UTC",
+        "ExecMainStatus": "0",
+        "Id": "infra-mail-pilot-backup.service",
+        "TriggeredBy": "infra-mail-pilot-backup.timer",
+        "ActiveState": "inactive",
+        "UnitFileState": "static",
+        "InvocationID": "335bbe44f4da44f2b5cdc3a279ebbaec",
+        "ExecMainStartTimestamp_raw": 1798593315364747,
+        "ExecMainExitTimestamp_raw": 1798593347772061
+      },
+      "scheduled_success_after_migration": true
+    },
+    "monitor": {
+      "timer": {
+        "NextElapseUSecRealtime": "",
+        "LastTriggerUSec": "Wed 2026-12-30 18:19:46 UTC",
+        "Result": "success",
+        "Id": "infra-mail-pilot-monitor.timer",
+        "TriggeredBy": "",
+        "ActiveState": "active",
+        "UnitFileState": "enabled",
+        "InvocationID": "55043217935542e0a65e2ae09e396b80",
+        "LastTriggerUSec_raw": 1798654786028895
+      },
+      "service": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Wed 2026-12-30 18:19:46 UTC",
+        "ExecMainExitTimestamp": "Wed 2026-12-30 18:19:46 UTC",
+        "ExecMainStatus": "0",
+        "Id": "infra-mail-pilot-monitor.service",
+        "TriggeredBy": "infra-mail-pilot-monitor.timer",
+        "ActiveState": "inactive",
+        "UnitFileState": "static",
+        "InvocationID": "f69c577051454785ae447ce751745764",
+        "ExecMainStartTimestamp_raw": 1798654786030879,
+        "ExecMainExitTimestamp_raw": 1798654786237841
+      },
+      "scheduled_success_after_migration": true
+    },
+    "monitor_last_report": {
+      "at": "2026-12-30T18:19:46.230491+00:00",
+      "critical": [],
+      "warnings": [],
+      "pilot_only_stop": false
+    },
+    "monitor_nominal": true,
+    "source_export": {
+      "contract": "drumee.mail-production-export/1",
+      "file": "20261230T011515Z-58329107cf204acfa3ef627d99a0a353.gpg",
+      "sha256": "6431cce74ed7ac19189309005540354ee90abb0b1f916076aa6ad27bab888649",
+      "bytes": 24886338,
+      "mailboxes": 11,
+      "at": "2026-12-30T01:15:46.829808+00:00"
+    },
+    "export_hash_verified": true,
+    "export_count_matches_registry": true,
+    "export_matches_service_window": true,
+    "new_scheduled_backup_proven": true,
+    "local_mail_gate_pass": true
+  },
+  "mail_copy": {
+    "pull": {
+      "timer": {
+        "NextElapseUSecRealtime": "Wed 2026-12-30 20:00:17 CET",
+        "LastTriggerUSec": "Wed 2026-12-30 19:00:58 CET",
+        "Result": "success",
+        "Id": "infra-mail-production-pull.timer",
+        "TriggeredBy": "",
+        "ActiveState": "active",
+        "UnitFileState": "enabled",
+        "InvocationID": "b58fe3e406ad411ba97e1c106064db7b",
+        "LastTriggerUSec_raw": 1798653658142962
+      },
+      "service": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Wed 2026-12-30 19:00:58 CET",
+        "ExecMainExitTimestamp": "Wed 2026-12-30 19:01:40 CET",
+        "ExecMainStatus": "0",
+        "Id": "infra-mail-production-pull.service",
+        "TriggeredBy": "infra-mail-production-pull.timer",
+        "ActiveState": "inactive",
+        "UnitFileState": "static",
+        "InvocationID": "d89a0b271ee3470bb6d0b2fd264c5aab",
+        "ExecMainStartTimestamp_raw": 1798653658146742,
+        "ExecMainExitTimestamp_raw": 1798653700793942
+      },
+      "scheduled_success_after_migration": true
+    },
+    "offhost_export": {
+      "contract": "drumee.mail-production-export/1",
+      "file": "20261230T011515Z-58329107cf204acfa3ef627d99a0a353.gpg",
+      "sha256": "6431cce74ed7ac19189309005540354ee90abb0b1f916076aa6ad27bab888649",
+      "bytes": 24886338,
+      "mailboxes": 11,
+      "at": "2026-12-30T01:15:46.829808+00:00",
+      "copied_at": "2026-12-30T18:01:40.782937+00:00",
+      "integrity_verified": true
+    },
+    "offhost_hash_verified": true,
+    "copy_matches_scheduled_service_window": true,
+    "inner_payload_integrity": "Previously verified on this exact Dec30 SHA-256 ciphertext, 370 files; no different new scheduled ciphertext observed"
+  },
+  "vpn": {
+    "oxymot": {
+      "at": "2026-12-30T18:16:43.869369+00:00",
+      "host": "oxymot-fr",
+      "checks": {
+        "containers_unchanged": true,
+        "docker_networks_unchanged": true,
+        "network_config_files_unchanged": true,
+        "forwarding_unchanged": true,
+        "base_firewall_unchanged": true,
+        "default_and_existing_routes_unchanged": true,
+        "policy_rules_unchanged": true,
+        "nss_resolver_unchanged": true,
+        "health_pass": true,
+        "real_health_timer_success": true,
+        "installed_payload_matches": true,
+        "applications_denied": true,
+        "enabled": true,
+        "private_key_permissions": true
+      },
+      "all_checks_pass": true,
+      "installed": {
+        "vpn.py": {
+          "sha256": "749179f6f6c3e43efddf5aa03b969696d43b42a9f889113958511bc2c97b0034",
+          "matches": true,
+          "mode": "0o755"
+        },
+        "infra-vpn.service": {
+          "sha256": "b03bd82602ff2580aea0f27c083e19b712b3a9ee1472363d91ebe38800d22c42",
+          "matches": true,
+          "mode": "0o644"
+        },
+        "infra-vpn-firewall.service": {
+          "sha256": "0aea5ad3233c3d05a66e20e280da8390aeb79a5924594545adb46ad9c15637b1",
+          "matches": true,
+          "mode": "0o644"
+        },
+        "infra-vpn-health.service": {
+          "sha256": "060754aa6fc8158d4f88a9d1fcdf7dec63b623d00bd4204a8430200fd3983306",
+          "matches": true,
+          "mode": "0o644"
+        },
+        "infra-vpn-health.timer": {
+          "sha256": "3c309c758492753cd1672f7d91c04bd1bd7de7fb6c40b65311da10571f8db9a8",
+          "matches": true,
+          "mode": "0o644"
+        }
+      },
+      "permissions": {
+        "/etc/infra-vpn": {
+          "uid": 0,
+          "mode": "0o700"
+        },
+        "/etc/infra-vpn/keys": {
+          "uid": 0,
+          "mode": "0o700"
+        },
+        "/etc/infra-vpn/keys/private.key": {
+          "uid": 0,
+          "mode": "0o600"
+        },
+        "/etc/infra-vpn/peer.json": {
+          "uid": 0,
+          "mode": "0o600"
+        }
+      },
+      "units": {
+        "infra-vpn.service": {
+          "Result": "success",
+          "ExecMainStartTimestamp": "Wed 2026-12-30 17:43:02 UTC",
+          "ExecMainExitTimestamp": "Wed 2026-12-30 17:43:03 UTC",
+          "ExecMainStatus": "0",
+          "Id": "infra-vpn.service",
+          "Requires": "system.slice infra-vpn-firewall.service sysinit.target",
+          "Wants": "-.mount network-online.target tmp.mount",
+          "Before": "multi-user.target infra-vpn-health.service shutdown.target",
+          "After": "basic.target systemd-tmpfiles-setup.service systemd-journald.socket sysinit.target infra-vpn-firewall.service network-online.target system.slice tmp.mount -.mount",
+          "ActiveState": "active",
+          "UnitFileState": "enabled"
+        },
+        "infra-vpn-firewall.service": {
+          "Result": "success",
+          "ExecMainStartTimestamp": "Wed 2026-12-30 17:43:02 UTC",
+          "ExecMainExitTimestamp": "Wed 2026-12-30 17:43:02 UTC",
+          "ExecMainStatus": "0",
+          "Id": "infra-vpn-firewall.service",
+          "Requires": "system.slice sysinit.target",
+          "Wants": "network-online.target tmp.mount -.mount",
+          "Before": "multi-user.target shutdown.target infra-vpn.service",
+          "After": "network-online.target nftables.service systemd-tmpfiles-setup.service basic.target tmp.mount sysinit.target -.mount system.slice systemd-journald.socket",
+          "ActiveState": "active",
+          "UnitFileState": "enabled"
+        },
+        "infra-vpn-health.service": {
+          "Result": "success",
+          "ExecMainStartTimestamp": "Wed 2026-12-30 18:16:31 UTC",
+          "ExecMainExitTimestamp": "Wed 2026-12-30 18:16:31 UTC",
+          "ExecMainStatus": "0",
+          "Id": "infra-vpn-health.service",
+          "Requires": "system.slice sysinit.target",
+          "Wants": "-.mount tmp.mount",
+          "Before": "shutdown.target",
+          "After": "basic.target infra-vpn-health.timer -.mount infra-vpn.service tmp.mount systemd-tmpfiles-setup.service sysinit.target systemd-journald.socket system.slice",
+          "ActiveState": "inactive",
+          "UnitFileState": "static",
+          "ExecMainStartTimestamp_raw": 1798654591097102,
+          "ExecMainExitTimestamp_raw": 1798654591317893
+        },
+        "infra-vpn-health.timer": {
+          "LastTriggerUSec": "Wed 2026-12-30 18:16:31 UTC",
+          "Result": "success",
+          "Id": "infra-vpn-health.timer",
+          "Requires": "sysinit.target",
+          "Wants": "",
+          "Before": "shutdown.target infra-vpn-health.service timers.target",
+          "After": "sysinit.target",
+          "ActiveState": "active",
+          "UnitFileState": "enabled",
+          "LastTriggerUSec_raw": 1798654591028980
+        }
+      },
+      "application_denies": {
+        "22": {
+          "denied": true,
+          "error": "TimeoutError",
+          "seconds": 1.001
+        },
+        "587": {
+          "denied": true,
+          "error": "TimeoutError",
+          "seconds": 1.001
+        },
+        "3306": {
+          "denied": true,
+          "error": "TimeoutError",
+          "seconds": 1.001
+        }
+      },
+      "public_key": "VaGHwH/C/IbsY9Q9exSiWAsX8ld5xP9G+KZ5aZhYZxc=",
+      "peers": [
+        "kvjEF4uVNUuq3LZ2wfwsAELXPOeKFDHpdsvJXbRJwHU="
+      ],
+      "allowed_ips": "kvjEF4uVNUuq3LZ2wfwsAELXPOeKFDHpdsvJXbRJwHU=\t10.200.0.2/32",
+      "endpoint": "kvjEF4uVNUuq3LZ2wfwsAELXPOeKFDHpdsvJXbRJwHU=\t159.173.81.93:51821",
+      "latest_handshakes": "kvjEF4uVNUuq3LZ2wfwsAELXPOeKFDHpdsvJXbRJwHU=\t1798654561",
+      "transfer": "kvjEF4uVNUuq3LZ2wfwsAELXPOeKFDHpdsvJXbRJwHU=\t13940\t11644",
+      "route": [
+        {
+          "dst": "10.200.0.2",
+          "dev": "wg-infra",
+          "prefsrc": "10.200.0.1",
+          "flags": [],
+          "uid": 0,
+          "cache": []
+        }
+      ],
+      "package": "wireguard-tools 1.0.20210914-3",
+      "lab_only": [
+        "rogue-peer injection",
+        "rotation/revocation",
+        "full rollback failure scenarios",
+        "Docker-origin transit injection"
+      ],
+      "production_full_reboot_performed": false
+    },
+    "somanos": {
+      "at": "2026-12-30T18:16:46.768490+00:00",
+      "host": "somanos-com",
+      "checks": {
+        "containers_unchanged": true,
+        "docker_networks_unchanged": true,
+        "network_config_files_unchanged": true,
+        "forwarding_unchanged": true,
+        "base_firewall_unchanged": true,
+        "default_and_existing_routes_unchanged": true,
+        "policy_rules_unchanged": true,
+        "nss_resolver_unchanged": true,
+        "health_pass": true,
+        "real_health_timer_success": true,
+        "installed_payload_matches": true,
+        "applications_denied": true,
+        "enabled": true,
+        "private_key_permissions": true
+      },
+      "all_checks_pass": true,
+      "installed": {
+        "vpn.py": {
+          "sha256": "749179f6f6c3e43efddf5aa03b969696d43b42a9f889113958511bc2c97b0034",
+          "matches": true,
+          "mode": "0o755"
+        },
+        "infra-vpn.service": {
+          "sha256": "b03bd82602ff2580aea0f27c083e19b712b3a9ee1472363d91ebe38800d22c42",
+          "matches": true,
+          "mode": "0o644"
+        },
+        "infra-vpn-firewall.service": {
+          "sha256": "0aea5ad3233c3d05a66e20e280da8390aeb79a5924594545adb46ad9c15637b1",
+          "matches": true,
+          "mode": "0o644"
+        },
+        "infra-vpn-health.service": {
+          "sha256": "060754aa6fc8158d4f88a9d1fcdf7dec63b623d00bd4204a8430200fd3983306",
+          "matches": true,
+          "mode": "0o644"
+        },
+        "infra-vpn-health.timer": {
+          "sha256": "3c309c758492753cd1672f7d91c04bd1bd7de7fb6c40b65311da10571f8db9a8",
+          "matches": true,
+          "mode": "0o644"
+        }
+      },
+      "permissions": {
+        "/etc/infra-vpn": {
+          "uid": 0,
+          "mode": "0o700"
+        },
+        "/etc/infra-vpn/keys": {
+          "uid": 0,
+          "mode": "0o700"
+        },
+        "/etc/infra-vpn/keys/private.key": {
+          "uid": 0,
+          "mode": "0o600"
+        },
+        "/etc/infra-vpn/peer.json": {
+          "uid": 0,
+          "mode": "0o600"
+        }
+      },
+      "units": {
+        "infra-vpn.service": {
+          "Result": "success",
+          "ExecMainStartTimestamp": "Wed 2026-12-30 17:44:00 UTC",
+          "ExecMainExitTimestamp": "Wed 2026-12-30 17:44:00 UTC",
+          "ExecMainStatus": "0",
+          "Id": "infra-vpn.service",
+          "Requires": "sysinit.target infra-vpn-firewall.service system.slice",
+          "Wants": "-.mount network-online.target tmp.mount",
+          "Before": "infra-vpn-health.service multi-user.target shutdown.target",
+          "After": "basic.target sysinit.target infra-vpn-firewall.service -.mount network-online.target systemd-journald.socket systemd-tmpfiles-setup.service system.slice tmp.mount",
+          "ActiveState": "active",
+          "UnitFileState": "enabled"
+        },
+        "infra-vpn-firewall.service": {
+          "Result": "success",
+          "ExecMainStartTimestamp": "Wed 2026-12-30 17:43:07 UTC",
+          "ExecMainExitTimestamp": "Wed 2026-12-30 17:43:07 UTC",
+          "ExecMainStatus": "0",
+          "Id": "infra-vpn-firewall.service",
+          "Requires": "sysinit.target system.slice",
+          "Wants": "-.mount network-online.target tmp.mount",
+          "Before": "multi-user.target shutdown.target infra-vpn.service",
+          "After": "network-online.target system.slice tmp.mount systemd-journald.socket -.mount basic.target sysinit.target nftables.service systemd-tmpfiles-setup.service",
+          "ActiveState": "active",
+          "UnitFileState": "enabled"
+        },
+        "infra-vpn-health.service": {
+          "Result": "success",
+          "ExecMainStartTimestamp": "Wed 2026-12-30 18:16:13 UTC",
+          "ExecMainExitTimestamp": "Wed 2026-12-30 18:16:14 UTC",
+          "ExecMainStatus": "0",
+          "Id": "infra-vpn-health.service",
+          "Requires": "sysinit.target system.slice",
+          "Wants": "tmp.mount -.mount",
+          "Before": "shutdown.target",
+          "After": "sysinit.target systemd-tmpfiles-setup.service -.mount systemd-journald.socket infra-vpn.service basic.target tmp.mount infra-vpn-health.timer system.slice",
+          "ActiveState": "inactive",
+          "UnitFileState": "static",
+          "ExecMainStartTimestamp_raw": 1798654573933917,
+          "ExecMainExitTimestamp_raw": 1798654574148091
+        },
+        "infra-vpn-health.timer": {
+          "LastTriggerUSec": "Wed 2026-12-30 18:16:13 UTC",
+          "Result": "success",
+          "Id": "infra-vpn-health.timer",
+          "Requires": "sysinit.target",
+          "Wants": "",
+          "Before": "infra-vpn-health.service timers.target shutdown.target",
+          "After": "sysinit.target",
+          "ActiveState": "active",
+          "UnitFileState": "enabled",
+          "LastTriggerUSec_raw": 1798654573849320
+        }
+      },
+      "application_denies": {
+        "22": {
+          "denied": true,
+          "error": "TimeoutError",
+          "seconds": 1.001
+        },
+        "587": {
+          "denied": true,
+          "error": "TimeoutError",
+          "seconds": 1.001
+        },
+        "3306": {
+          "denied": true,
+          "error": "TimeoutError",
+          "seconds": 1.001
+        }
+      },
+      "public_key": "kvjEF4uVNUuq3LZ2wfwsAELXPOeKFDHpdsvJXbRJwHU=",
+      "peers": [
+        "VaGHwH/C/IbsY9Q9exSiWAsX8ld5xP9G+KZ5aZhYZxc="
+      ],
+      "allowed_ips": "VaGHwH/C/IbsY9Q9exSiWAsX8ld5xP9G+KZ5aZhYZxc=\t10.200.0.1/32",
+      "endpoint": "VaGHwH/C/IbsY9Q9exSiWAsX8ld5xP9G+KZ5aZhYZxc=\t15.235.100.230:51820",
+      "latest_handshakes": "VaGHwH/C/IbsY9Q9exSiWAsX8ld5xP9G+KZ5aZhYZxc=\t1798654561",
+      "transfer": "VaGHwH/C/IbsY9Q9exSiWAsX8ld5xP9G+KZ5aZhYZxc=\t11136\t13312",
+      "route": [
+        {
+          "dst": "10.200.0.1",
+          "dev": "wg-infra",
+          "prefsrc": "10.200.0.2",
+          "flags": [],
+          "uid": 0,
+          "cache": []
+        }
+      ],
+      "package": "wireguard-tools 1.0.20210914-3",
+      "lab_only": [
+        "rogue-peer injection",
+        "rotation/revocation",
+        "full rollback failure scenarios",
+        "Docker-origin transit injection"
+      ],
+      "production_full_reboot_performed": false
+    }
+  },
+  "cross_public": {
+    "from_oxymot": {
+      "at": "2026-12-30T18:21:54.665338+00:00",
+      "phase": "after-isolation",
+      "messages_sent": 0,
+      "smtp_auth_attempts": 0,
+      "dns": {
+        "mail.oxymot.fr A": {
+          "exit": 0,
+          "sha256": "fab232dc19ed32cb26d26801b4cbc9e3754253b84ffca97f9f53d6d852f2abd6",
+          "answers": [
+            "15.235.100.230"
+          ]
+        },
+        "mail.oxymot.fr AAAA": {
+          "exit": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "answers": []
+        },
+        "oxymot.fr A": {
+          "exit": 0,
+          "sha256": "fab232dc19ed32cb26d26801b4cbc9e3754253b84ffca97f9f53d6d852f2abd6",
+          "answers": [
+            "15.235.100.230"
+          ]
+        },
+        "oxymot.fr MX": {
+          "exit": 0,
+          "sha256": "69034e0e9c97f41c35e7c54483bcf5683108220f9f8d1dd232598d43af1a9260",
+          "answers": [
+            "10 mail.oxymot.fr."
+          ]
+        },
+        "oxymot.fr TXT": {
+          "exit": 0,
+          "sha256": "112728ae159c5fb6e71fc2d20042777f3435bdca7ee33da69aa92b5841e7716e",
+          "answers": [
+            "\"v=spf1 ip4:15.235.100.230 include:mx.ovh.com -all\"",
+            "\"google-site-verification=ZDKLbSLtAdhKsdj2eIR3Yuc3Uaxa51FLckh0D_cvYBg\"",
+            "\"yahoo-verification-key=J2UuM4RAk8naPH82zdQLgEfjai6V1WQkcM/1kuvVRTE=\"",
+            "\"1|www.oxymot.fr\""
+          ]
+        },
+        "_dmarc.oxymot.fr TXT": {
+          "exit": 0,
+          "sha256": "6b07276f04a5e69eda7de3fbdb1142aa04a52dc818772a3992cb4285afd51dbe",
+          "answers": [
+            "\"v=DMARC1; p=none; rua=mailto:dmarc@oxymot.fr; adkim=s; aspf=s\""
+          ]
+        },
+        "pilot.oxymot.fr MX": {
+          "exit": 0,
+          "sha256": "56661b00e064263dd01c261c305d92fb4e6d2f5c91680a975cecd39520e6c54d",
+          "answers": [
+            "10 mail-pilot.oxymot.fr."
+          ]
+        },
+        "pilot.oxymot.fr TXT": {
+          "exit": 0,
+          "sha256": "50772283e0914bdf56ebf626e0c54c881116ab2f18d6aadab5698a704f88c09f",
+          "answers": [
+            "\"yahoo-verification-key=pESgEDeKDuIQbcyD1YiRyKm8chu7R/jBd3zrOb/xMAA=\"",
+            "\"v=spf1 ip4:15.235.100.230 -all\""
+          ]
+        },
+        "prod20261208._domainkey.oxymot.fr TXT": {
+          "exit": 0,
+          "sha256": "d4f1ed56d9063ca9820cde5605dbe5011eb7c595424decadf52a8a048ada7433",
+          "answers": [
+            "\"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnMkeAyqx4sLAWFvtdEIEzbBx5j9Uli8cXBStcg6D5Z1qdd5V9B94U5o6I/ovnPKh/zHCbdNMzVhVfFT/NhQvA/8FUHTpaF+3l4+ImgmGZqjEnAXPQRRChUNYgtuUJhCaWyCXf4dUJcaQgOBwB5T8v2DYXuJmVK/8qZzzv0nXXKiSAdysV0r7Tkr4QOmfjIDv4\" \"E+z3vXaF0np5J1KsfrfVdf7loDZrV+dnpuHAr/jwLqWSfD2IKk73H9wk4/Uk2zkZJagIi2L3HH1QHRJr7cT0T5t1wewB083FBa7J5zftOyQY3RJmbBXDsl+o41gdgKkskPNReQDL+03YoGkGqsbpQIDAQAB\""
+          ]
+        },
+        "pilot20261205._domainkey.pilot.oxymot.fr TXT": {
+          "exit": 0,
+          "sha256": "e910b8fc93ce53c2650b91aadc1c7bcc241641cc353ea6aa61510f46e31593c4",
+          "answers": [
+            "\"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvK9RbK+bFI2o25N4UGEAAYkG/jiBMhVI3zcrMe8ngBSKg1o/4Svr5vVGdsT/6iaOtBTPLvSZX1nJcKcsAxQs5i4F73rYX4zLS7ftYWx/Ww0ZKdTSDuCq61NIIykJNyjxMbK1nByUrmWFjGlmtVqXP2h3trUE7jCZIkGaJ2rN+4Wuho82cenOatZZJ9/i\" \"LFj18W0cvAYmhmLCq9kgS0UwtUnDEaBvgbLCnolnTvo43ARmJkel1a/z9IUX3e3Y+HHxXNPV4+tCzhQkqUOREZ/vUUEx+sVNrBfEHrwVHtA04219U7s4wvUs+luDqfdToniwpwsyp8qvZ6bQy4GYbEQhVwIDAQAB\""
+          ]
+        }
+      },
+      "http": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/"
+      },
+      "smtp": {
+        "ehlo": 250,
+        "ehlo_name": "mail.oxymot.fr",
+        "starttls": 220,
+        "ehlo_after_tls": 250,
+        "tls": "TLSv1.3",
+        "certificate_validation": true,
+        "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+      },
+      "imaps": {
+        "tls": "TLSv1.3",
+        "certificate_validation": true,
+        "unauthenticated_noop": "OK",
+        "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+      },
+      "ptr": "oxymot-fr",
+      "sites": {
+        "https://oxymot.fr/": {
+          "status": 200,
+          "final_url": "https://oxymot.fr/"
+        },
+        "https://oxymot.fr/blog/": {
+          "status": 200,
+          "final_url": "https://oxymot.fr/blog/"
+        },
+        "https://somanos.com/": {
+          "status": 200,
+          "final_url": "https://somanos.com/"
+        },
+        "https://somanos.com/blog/": {
+          "status": 200,
+          "final_url": "https://somanos.com/blog/"
+        }
+      }
+    }
+  },
+  "dns_ptr": "mail.oxymot.fr.",
+  "restore_reference": "production-r6-external-and-restore.json: actual Dec28 off-host restore of 44 messages; not a Dec30 restore",
+  "scheduled_integrity_reference": "../infra-vpn-01/mail-timers-20261230.json: exact same Dec30 ciphertext; 11 snapshots and 370 hashes",
+  "final_r6_closed": true,
+  "mail_verdict": "MAIL_07C_R_PRODUCTION_PASS_WITH_RESERVATIONS",
+  "vpn_verdict": "INFRA_VPN_01_PRODUCTION_PASS_WITH_RESERVATIONS",
+  "reservations": [
+    "No full production VPS reboot authorized or performed",
+    "Matomo not identified on the audited VPS; no functional endpoint qualified",
+    "KVM available by owner attestation, not independently logged into"
+  ],
+  "read_only_probe_failures_retained": [
+    "Historical consumed plan returns HOST_IDENTITY_SOURCE_MISMATCH solely for mutable registry growth 10 -> 11; no plan/grant/control altered",
+    "testbox SSH IPv4/default attempts return No route to host",
+    "Generic public observer on Somanos lacked dig; minimal stdlib observer subsequently used without package installation",
+    "NSS reverse result on Oxymot is local alias oxymot-fr, not DNS PTR; explicit dig used for actual PTR",
+    "Supplemental Somanos public SMTP connection timed out; native/workstation/testbox probes pass; no source-specific future flow qualification claimed"
+  ],
+  "external_final": {
+    "at": "2026-12-30T18:24:58.116898+00:00",
+    "phase": "closure-refresh",
+    "messages_sent": 0,
+    "smtp_auth_attempts": 0,
+    "dns": {
+      "mail.oxymot.fr A": {
+        "exit": 0,
+        "sha256": "fab232dc19ed32cb26d26801b4cbc9e3754253b84ffca97f9f53d6d852f2abd6",
+        "answers": [
+          "15.235.100.230"
+        ]
+      },
+      "mail.oxymot.fr AAAA": {
+        "exit": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "answers": []
+      },
+      "oxymot.fr A": {
+        "exit": 0,
+        "sha256": "fab232dc19ed32cb26d26801b4cbc9e3754253b84ffca97f9f53d6d852f2abd6",
+        "answers": [
+          "15.235.100.230"
+        ]
+      },
+      "oxymot.fr MX": {
+        "exit": 0,
+        "sha256": "69034e0e9c97f41c35e7c54483bcf5683108220f9f8d1dd232598d43af1a9260",
+        "answers": [
+          "10 mail.oxymot.fr."
+        ]
+      },
+      "oxymot.fr TXT": {
+        "exit": 0,
+        "sha256": "112728ae159c5fb6e71fc2d20042777f3435bdca7ee33da69aa92b5841e7716e",
+        "answers": [
+          "\"v=spf1 ip4:15.235.100.230 include:mx.ovh.com -all\"",
+          "\"google-site-verification=ZDKLbSLtAdhKsdj2eIR3Yuc3Uaxa51FLckh0D_cvYBg\"",
+          "\"yahoo-verification-key=J2UuM4RAk8naPH82zdQLgEfjai6V1WQkcM/1kuvVRTE=\"",
+          "\"1|www.oxymot.fr\""
+        ]
+      },
+      "_dmarc.oxymot.fr TXT": {
+        "exit": 0,
+        "sha256": "6b07276f04a5e69eda7de3fbdb1142aa04a52dc818772a3992cb4285afd51dbe",
+        "answers": [
+          "\"v=DMARC1; p=none; rua=mailto:dmarc@oxymot.fr; adkim=s; aspf=s\""
+        ]
+      },
+      "pilot.oxymot.fr MX": {
+        "exit": 0,
+        "sha256": "56661b00e064263dd01c261c305d92fb4e6d2f5c91680a975cecd39520e6c54d",
+        "answers": [
+          "10 mail-pilot.oxymot.fr."
+        ]
+      },
+      "pilot.oxymot.fr TXT": {
+        "exit": 0,
+        "sha256": "50772283e0914bdf56ebf626e0c54c881116ab2f18d6aadab5698a704f88c09f",
+        "answers": [
+          "\"yahoo-verification-key=pESgEDeKDuIQbcyD1YiRyKm8chu7R/jBd3zrOb/xMAA=\"",
+          "\"v=spf1 ip4:15.235.100.230 -all\""
+        ]
+      },
+      "prod20261208._domainkey.oxymot.fr TXT": {
+        "exit": 0,
+        "sha256": "d4f1ed56d9063ca9820cde5605dbe5011eb7c595424decadf52a8a048ada7433",
+        "answers": [
+          "\"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnMkeAyqx4sLAWFvtdEIEzbBx5j9Uli8cXBStcg6D5Z1qdd5V9B94U5o6I/ovnPKh/zHCbdNMzVhVfFT/NhQvA/8FUHTpaF+3l4+ImgmGZqjEnAXPQRRChUNYgtuUJhCaWyCXf4dUJcaQgOBwB5T8v2DYXuJmVK/8qZzzv0nXXKiSAdysV0r7Tkr4QOmfjIDv4\" \"E+z3vXaF0np5J1KsfrfVdf7loDZrV+dnpuHAr/jwLqWSfD2IKk73H9wk4/Uk2zkZJagIi2L3HH1QHRJr7cT0T5t1wewB083FBa7J5zftOyQY3RJmbBXDsl+o41gdgKkskPNReQDL+03YoGkGqsbpQIDAQAB\""
+        ]
+      },
+      "pilot20261205._domainkey.pilot.oxymot.fr TXT": {
+        "exit": 0,
+        "sha256": "e910b8fc93ce53c2650b91aadc1c7bcc241641cc353ea6aa61510f46e31593c4",
+        "answers": [
+          "\"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvK9RbK+bFI2o25N4UGEAAYkG/jiBMhVI3zcrMe8ngBSKg1o/4Svr5vVGdsT/6iaOtBTPLvSZX1nJcKcsAxQs5i4F73rYX4zLS7ftYWx/Ww0ZKdTSDuCq61NIIykJNyjxMbK1nByUrmWFjGlmtVqXP2h3trUE7jCZIkGaJ2rN+4Wuho82cenOatZZJ9/i\" \"LFj18W0cvAYmhmLCq9kgS0UwtUnDEaBvgbLCnolnTvo43ARmJkel1a/z9IUX3e3Y+HHxXNPV4+tCzhQkqUOREZ/vUUEx+sVNrBfEHrwVHtA04219U7s4wvUs+luDqfdToniwpwsyp8qvZ6bQy4GYbEQhVwIDAQAB\""
+        ]
+      }
+    },
+    "http": {
+      "status": 200,
+      "final_url": "https://oxymot.fr/"
+    },
+    "smtp": {
+      "ehlo": 250,
+      "ehlo_name": "mail.oxymot.fr",
+      "starttls": 220,
+      "ehlo_after_tls": 250,
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "imaps": {
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "unauthenticated_noop": "OK",
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "ptr": "mail.oxymot.fr",
+    "sites": {
+      "https://oxymot.fr/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/"
+      },
+      "https://oxymot.fr/blog/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/blog/"
+      },
+      "https://somanos.com/": {
+        "status": 200,
+        "final_url": "https://somanos.com/"
+      },
+      "https://somanos.com/blog/": {
+        "status": 200,
+        "final_url": "https://somanos.com/blog/"
+      }
+    }
+  },
+  "mail_copy_verified_again_at": "2026-12-30T18:24:59.212858+00:00",
+  "transient_limitations": {
+    "testbox_access": "No route to host from workstation around 18:20–18:24 UTC; recovered at 18:24:30; renewed ciphertext verification and trusted public observer succeed. No network/service change made.",
+    "cross_somanos_public_smtp": "A supplemental public SMTP connection from Somanos timed out; source-specific reachability is not qualified. Workstation STARTTLS curl and renewed testbox observer succeed; base policies remain identical. No future Ghost SMTP/VPN application grant inferred.",
+    "nss_reverse": "Oxymot NSS reverse result is local alias oxymot-fr; explicit DNS dig confirms mail.oxymot.fr PTR",
+    "dig_missing": "Generic observer on Somanos lacked dig. No package installed; primary testbox observer supplies external proof."
+  }
+}

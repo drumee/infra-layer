@@ -1,0 +1,18 @@
+{
+  "contract": "infra-vpn/1",
+  "interface": "wg-infra",
+  "role": "initiator",
+  "address": "10.200.0.2/32",
+  "peer_address": "10.200.0.1/32",
+  "public_interface": "ens16",
+  "public_address": "159.173.81.93",
+  "peer_public_address": "15.235.100.230",
+  "listen_port": 51821,
+  "peer_port": 51820,
+  "endpoint": "15.235.100.230:51820",
+  "peer_public_key": null,
+  "private_key_file": "/etc/infra-vpn/keys/private.key",
+  "state_directory": "/var/lib/infra-vpn",
+  "ingress_anchor": null,
+  "keepalive": 25
+}

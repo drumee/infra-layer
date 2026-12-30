@@ -1,8 +1,8 @@
 # MAIL-07C-R — Diagnosis and approval dossier
 
-Current production phase: [R5B applied and R6 reception](MAIL-07C-R-Production-Qualification.md). Independent approval was received and consumed by the accepted capsule. Native backup, off-host integrity and actual isolated restoration of the new production export pass; scheduled monitoring recovered. R6 closure remains blocked pending real scheduled backup/off-host-copy evidence. The production capsule remains unchanged.
+Final production verdict: **`MAIL_07C_R_PRODUCTION_PASS_WITH_RESERVATIONS`**; see [the closed R6 matrix and evidence](MAIL-07C-R-Production-Qualification.md). Real scheduled backup/copy, integrity, actual isolated restoration, source/authorization preservation and nominal monitoring are proven. No full production VPS reboot was authorized or performed; persistence after such a reboot remains explicitly unobserved. The received capsule is unchanged.
 
-Status: **`MAIL_07C_R_HOST_IDENTITY_MIGRATION_QUALIFIED`** in isolation. The owner accepted the revised R4 design and authorized isolated engineering/qualification only. The exact candidate, results and production/rollback procedure are now ready for reception. **No production installation or new production authorization.**
+Historical candidate status: **`MAIL_07C_R_HOST_IDENTITY_MIGRATION_QUALIFIED`** in isolation. The owner subsequently received that exact candidate and independently approved its production plan. Its authorized installation and final closure are documented above; the earlier isolated-only approval boundary is retained in the historical dossier.
 
 - [Exact isolated candidate reception and evidence](MAIL-07C-R-Host-Identity-Migration-Qualification.md)
 - [Operating/security contract](host-identity-operations.md)

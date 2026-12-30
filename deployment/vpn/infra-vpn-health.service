@@ -1,0 +1,18 @@
+[Unit]
+Description=Infrastructure tunnel diagnostic only
+After=infra-vpn.service
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ReadWritePaths=/var/lib/infra-vpn
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6
+ExecCondition=/usr/bin/systemctl is-active --quiet infra-vpn.service
+ExecStart=/usr/local/lib/infra-vpn/vpn.py health

@@ -1,6 +1,6 @@
 # MAIL-07C-R — Qualification status at the R4 approval gate
 
-Current production phase: [R5B applied and R6 reception](MAIL-07C-R-Production-Qualification.md). The independently approved migration completed, native backup and new-ciphertext isolated restoration pass, and scheduled monitoring recovered. Production closure remains blocked pending actual scheduled backup/off-host-copy evidence. The accepted isolated capsule remains unchanged.
+Final production phase: [closed R6 reception](MAIL-07C-R-Production-Qualification.md), **`MAIL_07C_R_PRODUCTION_PASS_WITH_RESERVATIONS`**. The previously missing real scheduled backup/off-host-copy evidence now passes. Actual isolated restoration and preservation receipts retain their original scope; no full production VPS reboot is claimed. The accepted capsule remains unchanged. The R4 matrix below is historical; the linked R6 matrix is authoritative for closure.
 
 > Historical R4 checkpoint/design below, preserved for traceability. The owner subsequently approved isolated development and qualification. The delivered candidate is now qualified **only in isolation**; see [the exact candidate reception](MAIL-07C-R-Host-Identity-Migration-Qualification.md) and [current operating contract](host-identity-operations.md). No production installation is authorized. The final candidate preserves `/etc/hosts` and validates existing NSS resolution, instead of adding an alias that cloud user-data could overwrite.
 
