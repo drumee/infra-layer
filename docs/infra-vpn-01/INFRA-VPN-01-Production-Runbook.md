@@ -1,8 +1,8 @@
 # INFRA-VPN-01 — Production runbook and mandatory gate
 
-The owner has accepted the exact candidate and conditionally authorized this runbook. See [the current production report](INFRA-VPN-01-Production-Qualification.md): candidate reception is complete; the real scheduled MAIL backup/copy gate passed the December 30 check. The changed neighbouring-service baseline still needs review before network changes.
+The accepted exact candidate was deployed on 30 December after the actual scheduled MAIL gate and targeted abandoned-CRM cleanup passed. See [the production reception](INFRA-VPN-01-Production-Qualification.md), verdict `INFRA_VPN_01_PRODUCTION_PASS_WITH_RESERVATIONS`. The steps below remain the reproducible initial-installation procedure, not authorization to overwrite an existing deployment.
 
-**STOP before any production change.** Obtain explicit reception of the exact candidate commit/delivery hashes and per-host public profiles and the documented local key-generation/exchange workflow. Confirm successful closure/review of the MAIL-07C-R scheduled backup/monitor/off-host-copy observation, not merely an enabled timer or manual success. The pending 29 December 2026 collectors are at 02:10/02:12 UTC. This VPN lot does not close or modify MAIL qualification.
+**Initial installation gate.** Explicit candidate reception and conditional deployment authorization were received and the real December 29/30 scheduled MAIL backup/monitor/off-host-copy evidence was verified. For a future reinstall/change, revalidate the exact approved scope, profile, key-generation/exchange workflow and current neighbour baseline. An enabled timer or manual success alone is insufficient. This VPN lot does not close or modify MAIL qualification.
 
 ## Preconditions and rescue
 

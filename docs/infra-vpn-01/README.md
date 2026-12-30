@@ -1,6 +1,6 @@
 # INFRA-VPN-01
 
-**Candidate accepted and conditionally authorized. The MAIL timer gate now passes.** See [December 30 timer verification](MAIL-Timers-Verification-20261230.md) and [current production-preflight status](INFRA-VPN-01-Production-Qualification.md). No VPN is deployed; new neighbouring CRM health alerts are preserved for review before network changes.
+**Production deployed: `INFRA_VPN_01_PRODUCTION_PASS_WITH_RESERVATIONS`.** See [production reception and thirty controls](INFRA-VPN-01-Production-Qualification.md). The [actual MAIL timer gate](MAIL-Timers-Verification-20261230.md) and [targeted abandoned-CRM cleanup](OXY-CRM-CLEANUP-01-Qualification.md) passed before deployment. Both real health timers succeed; no full production VPS reboot was performed.
 
 - [Audit](INFRA-VPN-01-Audit.md)
 - [Architecture and addressing](INFRA-VPN-01-Architecture.md)

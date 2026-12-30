@@ -1,6 +1,6 @@
 # INFRA-VPN-01 — Operations and rollback
 
-These procedures apply only after explicit production reception. No production operation has been run by this candidate phase.
+The exact received candidate was installed on both VPS on 30 December 2026. See [production qualification](INFRA-VPN-01-Production-Qualification.md) for fingerprints, evidence, reservations and the unchanged accepted payload. These procedures operate only the owned VPN components.
 
 ## Observe without operating consumers
 

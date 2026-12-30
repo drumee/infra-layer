@@ -1,0 +1,239 @@
+{
+  "at": "2026-12-30T17:45:15.486899+00:00",
+  "external": {
+    "at": "2026-12-30T17:45:15.486899+00:00",
+    "phase": "after-isolation",
+    "messages_sent": 0,
+    "smtp_auth_attempts": 0,
+    "dns": {
+      "mail.oxymot.fr A": {
+        "exit": 0,
+        "sha256": "fab232dc19ed32cb26d26801b4cbc9e3754253b84ffca97f9f53d6d852f2abd6",
+        "answers": [
+          "15.235.100.230"
+        ]
+      },
+      "mail.oxymot.fr AAAA": {
+        "exit": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "answers": []
+      },
+      "oxymot.fr A": {
+        "exit": 0,
+        "sha256": "fab232dc19ed32cb26d26801b4cbc9e3754253b84ffca97f9f53d6d852f2abd6",
+        "answers": [
+          "15.235.100.230"
+        ]
+      },
+      "oxymot.fr MX": {
+        "exit": 0,
+        "sha256": "69034e0e9c97f41c35e7c54483bcf5683108220f9f8d1dd232598d43af1a9260",
+        "answers": [
+          "10 mail.oxymot.fr."
+        ]
+      },
+      "oxymot.fr TXT": {
+        "exit": 0,
+        "sha256": "112728ae159c5fb6e71fc2d20042777f3435bdca7ee33da69aa92b5841e7716e",
+        "answers": [
+          "\"v=spf1 ip4:15.235.100.230 include:mx.ovh.com -all\"",
+          "\"google-site-verification=ZDKLbSLtAdhKsdj2eIR3Yuc3Uaxa51FLckh0D_cvYBg\"",
+          "\"yahoo-verification-key=J2UuM4RAk8naPH82zdQLgEfjai6V1WQkcM/1kuvVRTE=\"",
+          "\"1|www.oxymot.fr\""
+        ]
+      },
+      "_dmarc.oxymot.fr TXT": {
+        "exit": 0,
+        "sha256": "6b07276f04a5e69eda7de3fbdb1142aa04a52dc818772a3992cb4285afd51dbe",
+        "answers": [
+          "\"v=DMARC1; p=none; rua=mailto:dmarc@oxymot.fr; adkim=s; aspf=s\""
+        ]
+      },
+      "pilot.oxymot.fr MX": {
+        "exit": 0,
+        "sha256": "56661b00e064263dd01c261c305d92fb4e6d2f5c91680a975cecd39520e6c54d",
+        "answers": [
+          "10 mail-pilot.oxymot.fr."
+        ]
+      },
+      "pilot.oxymot.fr TXT": {
+        "exit": 0,
+        "sha256": "16d7da4e6726abf11592584241ecf15e8bfd59a6e7aaed230dd35a9823823252",
+        "answers": [
+          "\"v=spf1 ip4:15.235.100.230 -all\"",
+          "\"yahoo-verification-key=pESgEDeKDuIQbcyD1YiRyKm8chu7R/jBd3zrOb/xMAA=\""
+        ]
+      },
+      "prod20261208._domainkey.oxymot.fr TXT": {
+        "exit": 0,
+        "sha256": "d4f1ed56d9063ca9820cde5605dbe5011eb7c595424decadf52a8a048ada7433",
+        "answers": [
+          "\"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnMkeAyqx4sLAWFvtdEIEzbBx5j9Uli8cXBStcg6D5Z1qdd5V9B94U5o6I/ovnPKh/zHCbdNMzVhVfFT/NhQvA/8FUHTpaF+3l4+ImgmGZqjEnAXPQRRChUNYgtuUJhCaWyCXf4dUJcaQgOBwB5T8v2DYXuJmVK/8qZzzv0nXXKiSAdysV0r7Tkr4QOmfjIDv4\" \"E+z3vXaF0np5J1KsfrfVdf7loDZrV+dnpuHAr/jwLqWSfD2IKk73H9wk4/Uk2zkZJagIi2L3HH1QHRJr7cT0T5t1wewB083FBa7J5zftOyQY3RJmbBXDsl+o41gdgKkskPNReQDL+03YoGkGqsbpQIDAQAB\""
+        ]
+      },
+      "pilot20261205._domainkey.pilot.oxymot.fr TXT": {
+        "exit": 0,
+        "sha256": "e910b8fc93ce53c2650b91aadc1c7bcc241641cc353ea6aa61510f46e31593c4",
+        "answers": [
+          "\"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvK9RbK+bFI2o25N4UGEAAYkG/jiBMhVI3zcrMe8ngBSKg1o/4Svr5vVGdsT/6iaOtBTPLvSZX1nJcKcsAxQs5i4F73rYX4zLS7ftYWx/Ww0ZKdTSDuCq61NIIykJNyjxMbK1nByUrmWFjGlmtVqXP2h3trUE7jCZIkGaJ2rN+4Wuho82cenOatZZJ9/i\" \"LFj18W0cvAYmhmLCq9kgS0UwtUnDEaBvgbLCnolnTvo43ARmJkel1a/z9IUX3e3Y+HHxXNPV4+tCzhQkqUOREZ/vUUEx+sVNrBfEHrwVHtA04219U7s4wvUs+luDqfdToniwpwsyp8qvZ6bQy4GYbEQhVwIDAQAB\""
+        ]
+      }
+    },
+    "http": {
+      "status": 200,
+      "final_url": "https://oxymot.fr/"
+    },
+    "smtp": {
+      "ehlo": 250,
+      "ehlo_name": "mail.oxymot.fr",
+      "starttls": 220,
+      "ehlo_after_tls": 250,
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "imaps": {
+      "tls": "TLSv1.3",
+      "certificate_validation": true,
+      "unauthenticated_noop": "OK",
+      "peer_certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+    },
+    "ptr": "mail.oxymot.fr",
+    "sites": {
+      "https://oxymot.fr/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/"
+      },
+      "https://oxymot.fr/blog/": {
+        "status": 200,
+        "final_url": "https://oxymot.fr/blog/"
+      },
+      "https://somanos.com/": {
+        "status": 200,
+        "final_url": "https://somanos.com/"
+      },
+      "https://somanos.com/blog/": {
+        "status": 200,
+        "final_url": "https://somanos.com/blog/"
+      }
+    }
+  },
+  "mail_source": {
+    "backup": {
+      "timer": {
+        "NextElapseUSecRealtime": "Thu 2026-12-31 01:15:00 UTC",
+        "LastTriggerUSec": "Wed 2026-12-30 01:15:15 UTC",
+        "Result": "success",
+        "Id": "infra-mail-pilot-backup.timer",
+        "TriggeredBy": "",
+        "ActiveState": "active",
+        "UnitFileState": "enabled",
+        "InvocationID": "4db5a8dcbc714b00825fc591266353b8",
+        "LastTriggerUSec_raw": 1798593315363392
+      },
+      "service": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Wed 2026-12-30 01:15:15 UTC",
+        "ExecMainExitTimestamp": "Wed 2026-12-30 01:15:47 UTC",
+        "ExecMainStatus": "0",
+        "Id": "infra-mail-pilot-backup.service",
+        "TriggeredBy": "infra-mail-pilot-backup.timer",
+        "ActiveState": "inactive",
+        "UnitFileState": "static",
+        "InvocationID": "335bbe44f4da44f2b5cdc3a279ebbaec",
+        "ExecMainStartTimestamp_raw": 1798593315364747,
+        "ExecMainExitTimestamp_raw": 1798593347772061
+      },
+      "scheduled_success_after_migration": true
+    },
+    "monitor": {
+      "timer": {
+        "NextElapseUSecRealtime": "",
+        "LastTriggerUSec": "Wed 2026-12-30 17:45:55 UTC",
+        "Result": "success",
+        "Id": "infra-mail-pilot-monitor.timer",
+        "TriggeredBy": "",
+        "ActiveState": "active",
+        "UnitFileState": "enabled",
+        "InvocationID": "55043217935542e0a65e2ae09e396b80",
+        "LastTriggerUSec_raw": 1798652755581689
+      },
+      "service": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Wed 2026-12-30 17:45:55 UTC",
+        "ExecMainExitTimestamp": "Wed 2026-12-30 17:45:55 UTC",
+        "ExecMainStatus": "0",
+        "Id": "infra-mail-pilot-monitor.service",
+        "TriggeredBy": "infra-mail-pilot-monitor.timer",
+        "ActiveState": "inactive",
+        "UnitFileState": "static",
+        "InvocationID": "fcacc0665fa74b0ab00c6ae8e3e85d69",
+        "ExecMainStartTimestamp_raw": 1798652755583922,
+        "ExecMainExitTimestamp_raw": 1798652755829766
+      },
+      "scheduled_success_after_migration": true
+    },
+    "monitor_last_report": {
+      "at": "2026-12-30T17:45:55.822219+00:00",
+      "critical": [],
+      "warnings": [],
+      "pilot_only_stop": false
+    },
+    "monitor_nominal": true,
+    "source_export": {
+      "contract": "drumee.mail-production-export/1",
+      "file": "20261230T011515Z-58329107cf204acfa3ef627d99a0a353.gpg",
+      "sha256": "6431cce74ed7ac19189309005540354ee90abb0b1f916076aa6ad27bab888649",
+      "bytes": 24886338,
+      "mailboxes": 11,
+      "at": "2026-12-30T01:15:46.829808+00:00"
+    },
+    "export_hash_verified": true,
+    "export_count_matches_registry": true,
+    "export_matches_service_window": true,
+    "new_scheduled_backup_proven": true,
+    "local_mail_gate_pass": true
+  },
+  "mail_copy": {
+    "pull": {
+      "timer": {
+        "NextElapseUSecRealtime": "Wed 2026-12-30 19:00:10 CET",
+        "LastTriggerUSec": "Wed 2026-12-30 18:00:58 CET",
+        "Result": "success",
+        "Id": "infra-mail-production-pull.timer",
+        "TriggeredBy": "",
+        "ActiveState": "active",
+        "UnitFileState": "enabled",
+        "InvocationID": "b58fe3e406ad411ba97e1c106064db7b",
+        "LastTriggerUSec_raw": 1798650058140305
+      },
+      "service": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Wed 2026-12-30 18:00:58 CET",
+        "ExecMainExitTimestamp": "Wed 2026-12-30 18:01:40 CET",
+        "ExecMainStatus": "0",
+        "Id": "infra-mail-production-pull.service",
+        "TriggeredBy": "infra-mail-production-pull.timer",
+        "ActiveState": "inactive",
+        "UnitFileState": "static",
+        "InvocationID": "d3f4875694944ff69e3d72628b52b447",
+        "ExecMainStartTimestamp_raw": 1798650058141572,
+        "ExecMainExitTimestamp_raw": 1798650100922524
+      },
+      "scheduled_success_after_migration": true
+    },
+    "offhost_export": {
+      "contract": "drumee.mail-production-export/1",
+      "file": "20261230T011515Z-58329107cf204acfa3ef627d99a0a353.gpg",
+      "sha256": "6431cce74ed7ac19189309005540354ee90abb0b1f916076aa6ad27bab888649",
+      "bytes": 24886338,
+      "mailboxes": 11,
+      "at": "2026-12-30T01:15:46.829808+00:00",
+      "copied_at": "2026-12-30T17:01:40.914831+00:00",
+      "integrity_verified": true
+    },
+    "offhost_hash_verified": true,
+    "copy_matches_scheduled_service_window": true,
+    "inner_payload_integrity": "Verified earlier on the same SHA-256 ciphertext: 11 snapshots and 370 inner file hashes/sizes; see MAIL-Timers-Verification-20261230.md"
+  }
+}
