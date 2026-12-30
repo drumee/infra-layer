@@ -1,5 +1,19 @@
 # INFRA-VPN-01 — Production qualification status
 
+## Renewed reception — 30 December 2026, 18:25 UTC
+
+**Verdict remains `INFRA_VPN_01_PRODUCTION_PASS_WITH_RESERVATIONS`.** No reinstall, key regeneration, firewall modification, application operation or new qualification of the unchanged candidate was performed. The prior CRM cleanup is closed; the accepted archive/runtime and installed units still match. The [final supplemental receipt](../mail-07c-r/evidence/production-r6-final-20261230.json) re-executes the fourteen bounded production predicates on each VPS, cross-referencing the full T01–T30 matrix below. All pass: exact peer/health, three private application-port denies each way, own units enabled, actual timer success, key permissions, preserved twelve/two containers, Docker networks, network files, defaults/rules, existing nft policy, forwarding and NSS/resolver.
+
+Real scheduled health invocations were observed at **18:16:31 UTC on Oxymot** and **18:16:13 UTC on Somanos**, with D-Bus trigger/start/end correlation and exit 0. The earlier packet capture, independent reconnect/restart and accepted isolated negative/rotation/rollback tests retain their original scope; disruptive tests were not repeated on production. New host audits include current resources and existing exact /32 ownership. The pre-installation collision probe naturally sees the now-owned interface/routes/ports; it is not misinterpreted as a new collision or used to trigger reinstallation. APT installation was not repeated: the installed version is still the accepted `wireguard-tools=1.0.20210914-3`.
+
+Refreshed available RAM is 5,903,925,248 bytes on Oxymot and 2,902,654,976 bytes on Somanos; filesystem available space is respectively 54,770,384,896 and 35,882,688,512 bytes. No additional resource allocation, swap change or cost increase was made.
+
+[MAIL-07C-R is now closed](../mail-07c-r/MAIL-07C-R-Production-Qualification.md) as `MAIL_07C_R_PRODUCTION_PASS_WITH_RESERVATIONS`: the actual scheduled backup/copy gate, source/authorization preservation and earlier real isolated restoration are reviewed. At 18:24:58 UTC, renewed **external testbox** observations confirm all four sites/blogs return 200, trusted SMTP STARTTLS/IMAPS NOOP, unchanged EHLO/PTR/certificate. The 18:01 scheduled copy is accessible and its ciphertext hash is reverified at 18:24:59 UTC.
+
+Transient observer failures remain in the supplemental receipt: workstation→testbox returned `No route to host` before recovering at 18:24:30; no recovery action changed a service/network. A supplemental Somanos→public SMTP probe timed out despite matching base policy/public routing, while workstation STARTTLS and renewed testbox checks pass. That source-specific future application reachability is **not qualified** and must not be inferred from this VPN reception. No Ghost SMTP attachment or KA-BLOG-01IR work is started. Matomo remains unidentified on these two VPS: no functional Matomo endpoint is claimed or configuration changed.
+
+The explicit full-VPS-reboot reservation remains. KVM availability is owner-attested, not independently logged into. New protected receipts/audits are at `/root/artifacts/infra-layer/INFRA-VPN-01/reception-20261230-02/` on each VPS and mirrored to testbox `/home/somanos/artifacts/infra-layer/INFRA-VPN-01/closure-20261230-02/`. Earlier production evidence and private local-only key recovery stay intact. PR #52 remains draft; PR #50 remains draft; neither is merged.
+
 ## Production reception — 30 December 2026, 17:45 UTC
 
 **Final verdict: `INFRA_VPN_01_PRODUCTION_PASS_WITH_RESERVATIONS`.** The exact accepted candidate is now installed and operational on both VPS. [OXY-CRM-CLEANUP-01](OXY-CRM-CLEANUP-01-Qualification.md) passed before the VPN installation, removing the abandoned project without deleting data. The refreshed reference has twelve Oxymot and two Somanos containers. The earlier blocked snapshots below are historical and superseded.
