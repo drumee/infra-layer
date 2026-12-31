@@ -43,6 +43,8 @@ candidate, published package and installed production version are separate state
   [exact capsule reception](evidence/candidate-reception.json) are versioned;
   the earlier archive with the missing shared renderer schema is not received.
   Later receipt/documentation commits do not replace the exact capsule above.
+- The retained actual reset MIME independently confirms approved From, aligned
+  Return-Path and `d=somanos.com`; see [alignment receipt](evidence/ghost-alignment.json).
 
 ## Environment and evidence
 
