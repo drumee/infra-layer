@@ -46,8 +46,8 @@ STARTTLS terminates only at Ghost and Postfix. Proxies get no SMTP secret and
 never select an arbitrary upstream. AllowedIPs remain exact /32s; no Docker
 subnet, default route, NAT, forwarding or tunnel SSH grant is added.
 
-MAIL-08 qualification will combine that transport with the **integrated producer
-authority**. The first public identity is `contact@somanos.com`, but all actual
+MAIL-08 qualification combines that transport with the **integrated producer
+authority**, including an actual Ghost reset transaction and native DKIM verification. The first public identity is `contact@somanos.com`, but all actual
 test delivery remains on controlled isolated recipients/DNS, without Internet
 mail or production credentials. TLS uses a fixture CA in the lab only; validation
 and explicit peer identity remain mandatory. No production trust exception.
@@ -90,4 +90,5 @@ automatic transfer is introduced by this architecture.
 
 References: [SQLite transaction semantics](https://www.sqlite.org/lang_transaction.html),
 [SQLite snapshot backup API](https://www.sqlite.org/backup.html), and the retained
-KA-BLOG-01IR/OX-LC-01/MAIL-07C-R reports. Final qualification is pending.
+KA-BLOG-01IR/OX-LC-01/MAIL-07C-R reports. The final integrated verdict is `MAIL_08_MULTIDOMAIN_SMTP_CANDIDATE_QUALIFIED`;
+see `MAIL-08-Qualification.md` for evidence, limits and exact component references.

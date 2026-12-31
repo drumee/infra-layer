@@ -25,6 +25,16 @@ elif action=='custodian':
  subprocess.run(['gpg','--homedir',str(home),'--batch','--pinentry-mode','loopback','--passphrase','','--quick-generate-key','MAIL08 isolated backup custodian','rsa2048','encr','1d'],check=True,capture_output=True)
  public=subprocess.check_output(['gpg','--homedir',str(home),'--armor','--export'])
  (R/'inputs/custodian.asc').write_bytes(public)
+elif action in ['images','images-debian']:
+ references=['ghost:6.85.1-bookworm@sha256:ed828750b117c82aa6d35fcb65e8581df2ac68a1820bc4cd10a0d81df1449295','mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea'] if action=='images' else ['mysql:8.0.44-debian']
+ selected=json.loads(subprocess.check_output(P+['image','inspect',*references]));assert len(selected)==len(references)
+ ids=[image['Id'] for image in selected];target=R/'work'/('ghost-mysql-images.tar' if action=='images' else 'mysql-debian-image.tar');assert not target.exists()
+ subprocess.run(P+['save','--output',str(target),*ids],check=True,capture_output=True);subprocess.run(['sudo','-n','chown',str(os.getuid())+':'+str(os.getgid()),str(target)],check=True);target.chmod(0o600)
+ with target.open('rb') as stream:
+  result=subprocess.run(prefix+[shlex.join(['sudo','-n','docker','load'])],stdin=stream,capture_output=True,timeout=1800);assert result.returncode==0
+ name='application-images.json' if action=='images' else 'mysql-debian-image.json'
+ record=json.dumps({'references':references,'image_ids':ids,'repo_digests':[x.get('RepoDigests') for x in selected],'no_production_change':True});(R/'evidence'/name).write_text(record)
+ guest(['sh','-c','umask 077; cat > '+G+'/inputs/'+name],input=record.encode())
 elif action=='baseline':
  target=G+'/work/legacy-producer-release'
  guest(['sh','-c','umask 077; git clone -q --no-hardlinks --no-checkout '+G+'/work/producer-release-02 '+target+' && git -C '+target+' checkout -q --detach b59220b9bac5e2f0ea6e465c05b64c7446087f59'])
@@ -37,8 +47,10 @@ elif action=='stage-release':
  name,bundle=sys.argv[2:4]
  assert re.fullmatch('producer-release-[0-9]{2}',name) and re.fullmatch('producer-candidate-[0-9]{2}\\.bundle',bundle)
  data=(R/'inputs'/bundle).read_bytes();guest(['sh','-c','umask 077; cat > '+G+'/inputs/'+bundle],input=data)
- guest(['sh','-c','umask 077; git clone -q '+G+'/inputs/'+bundle+' '+G+'/work/'+name])
- output=guest(['node',G+'/work/'+name+'/profiles/mail/acquire.cjs',G+'/inputs/drumee-infra-layer-0.1.0-alpha.8-mail08.1.tgz']);(R/'evidence'/('sdk-acquisition-'+name+'.log')).write_bytes(output)
+ guest(['sh','-c','umask 077; git clone -q --branch feat/mail-08-multidomain '+G+'/inputs/'+bundle+' '+G+'/work/'+name])
+ lock=json.loads(guest(['cat',G+'/work/'+name+'/profiles/mail/infra-source-lock.json']));version=lock['delivery']['sdk_version'];assert re.fullmatch(r'0\.1\.0-alpha\.8-mail08\.[0-9]+',version)
+ archive='drumee-infra-layer-'+version+'.tgz';guest(['sh','-c','umask 077; cat > '+G+'/inputs/'+archive],input=(R/'inputs'/archive).read_bytes())
+ output=guest(['node',G+'/work/'+name+'/profiles/mail/acquire.cjs',G+'/inputs/'+archive]);(R/'evidence'/('sdk-acquisition-'+name+'.log')).write_bytes(output)
  revision=guest(['git','-C',G+'/work/'+name,'rev-parse','HEAD']).decode().strip()
  receipt=json.dumps({'directory':name,'producer_source':revision,'bundle_sha256':hashlib.sha256(data).hexdigest()})
  guest(['sh','-c','umask 077; cat > '+G+'/inputs/producer-active.json'],input=receipt.encode());(R/'evidence/producer-active.json').write_text(receipt)
@@ -54,16 +66,19 @@ elif action=='stage':
  guest(['python3','-B','-c',code])
  output=guest(['node',G+'/work/producer-release-01/profiles/mail/acquire.cjs',G+'/inputs/drumee-infra-layer-0.1.0-alpha.8-mail08.1.tgz']);(R/'evidence/sdk-acquisition-01.log').write_bytes(output)
  print(output.decode())
-elif action in ['unit','bootstrap','admin','backup','ghost','cleanup']:
- if action=='unit':
-  active=json.loads(guest(['cat',G+'/inputs/producer-active.json']));assert re.fullmatch('producer-release-[0-9]{2}',active['directory']);args=['bash',G+'/work/'+active['directory']+'/tests/run-all.sh']
+elif action in ['unit','profile','bootstrap','admin','backup','restore','security','daily','faults','network','isolation','ghost','rollback','postflight','cleanup']:
+ if action in ['unit','profile']:
+  active=json.loads(guest(['cat',G+'/inputs/producer-active.json']));assert re.fullmatch('producer-release-[0-9]{2}',active['directory']);args=['bash',G+'/work/'+active['directory']+'/tests/run-all.sh'] if action=='unit' else ['node','--test',G+'/work/'+active['directory']+'/tests/mail/profile.cjs']
  else:
-  extra=sys.argv[2:];assert not extra or action=='bootstrap' and extra in [['--resume-unformatted'],['--resume-preparation']] or action=='admin' and extra==['--baseline'] or action=='backup' and extra==['--historical']
-  args=['python3','-B',G+'/work/harness/lab-'+action+'.py',*extra]
+  extra=sys.argv[2:];assert not extra or action=='bootstrap' and extra in [['--resume-unformatted'],['--resume-preparation']] or action=='admin' and extra in [['--baseline'],['--verify-existing']] or action in ['backup','restore'] and extra==['--historical'] or action=='restore' and extra==['--historical','--resume-alias-refusal'] or action=='security' and extra==['--resume-quota'] or action=='network' and extra==['--resume-firewall'] or action=='ghost' and extra==['--mysql-debian'] or action=='faults' and extra==['--concurrency-only'] or action=='backup' and extra in [['--continue-captured'],['--post-restore']]
+  if action=='restore':
+   name='historical' if '--historical' in extra else 'postrestore' if '--post-restore' in extra else 'multidomain';clear=R/'work'/(name+'-decrypted.tar')
+   guest(['sh','-c','umask 077; cat > '+G+'/work/private/'+name+'-offserver.tar'],input=clear.read_bytes())
+  args=(['sudo','-n'] if action in ['network','isolation','cleanup'] else [])+['python3','-B',G+'/work/harness/lab-'+action+'.py',*extra]
  try:
   output=guest(args);(R/'evidence'/(action+'-'+datetime.datetime.now().strftime('%Y%m%dT%H%M%SZ')+'.log')).write_bytes(output);print(output.decode()[-6000:])
   if action=='backup':
-   name='historical' if extra==['--historical'] else 'multidomain'
+   name='historical' if '--historical' in extra else 'postrestore' if '--post-restore' in extra else 'multidomain'
    data=guest(['cat',G+'/work/private/'+name+'.tar.gpg']);cipher=R/'work'/(name+'.tar.gpg');cipher.write_bytes(data);cipher.chmod(0o600)
    clear=R/'work'/(name+'-decrypted.tar')
    subprocess.run(['gpg','--homedir',str(R/'work/custodian'),'--batch','--output',str(clear),'--decrypt',str(cipher)],check=True,capture_output=True)
@@ -74,6 +89,12 @@ elif action in ['unit','bootstrap','admin','backup','ghost','cleanup']:
    receipt=json.dumps({'backup':name,'ciphertext_sha256':hashlib.sha256(data).hexdigest(),'off_server_copy_verified':True,'custodian_decryption_verified':True,'payload_integrity_verified':True,'restoration_qualified':False,'production_modified':False})
    (R/'evidence'/(name+'-backup.json')).write_text(receipt)
    guest(['sh','-c','umask 077; cat > '+G+'/evidence/'+name+'-backup.json'],input=receipt.encode())
+  if action=='cleanup':
+   data=guest(['cat',G+'/work/private/network-runtime.tar.gpg']);target=R/'work/network-runtime.tar.gpg';target.write_bytes(data);target.chmod(0o600)
+   result=subprocess.run(['gpg','--homedir',str(R/'work/custodian'),'--batch','--decrypt',str(target)],capture_output=True,check=True)
+   import io,tarfile
+   with tarfile.open(fileobj=io.BytesIO(result.stdout)) as archive:assert any(member.name.endswith('private.key') for member in archive)
+   (R/'evidence/network-private-retention.json').write_text(json.dumps({'encrypted_sha256':hashlib.sha256(data).hexdigest(),'off_vm_decryption_verified':True,'private_keys_versioned':False}))
  except subprocess.CalledProcessError as e:
   p=R/'evidence'/(action+'-failure-'+datetime.datetime.now().strftime('%Y%m%dT%H%M%SZ')+'.log');p.write_bytes(e.stdout+e.stderr);print((e.stdout+e.stderr).decode()[-6000:]);raise
  finally:

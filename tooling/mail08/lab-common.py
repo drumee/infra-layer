@@ -31,7 +31,7 @@ def cli(family,verb=None,selector=None,opts=(),password=None,old=False,mutate=Fa
  return value
 def status(old=False):return cli('status',old=old)
 def probe(request):
- p=run(['docker','run','--rm','-i','--network','mail08-authority-edge','--user','1000:1000','--cap-drop','ALL','--security-opt','no-new-privileges:true','--memory','128m','--pids-limit','32','--mount','type=bind,source='+str(G)+',target=/lab,readonly','--mount','type=bind,source='+str(B/'keys')+',target=/keys,readonly','--mount','type=bind,source='+str(PRIVATE)+',target=/private,readonly','--entrypoint','python3','sha256:e5825aad42bc58632a89ec7950adbe76f1f658ac301b173ca7bbbf198c96078b','/lab/mail08-probe.py'],input=json.dumps(request).encode())
+ p=run(['docker','run','--rm','-i','--network','mail08-authority-edge','--user','1000:1000','--cap-drop','ALL','--security-opt','no-new-privileges:true','--memory','128m','--pids-limit','32','--mount','type=bind,source='+str(G)+',target=/lab,readonly','--mount','type=bind,source='+str(B/'keys')+',target=/keys,readonly','--mount','type=bind,source='+str(PRIVATE)+',target=/private'+('' if request.get('save_ghost') else ',readonly'),'--entrypoint','python3','sha256:e5825aad42bc58632a89ec7950adbe76f1f658ac301b173ca7bbbf198c96078b','/lab/mail08-probe.py'],input=json.dumps(request).encode())
  return json.loads(p.stdout)
 def save(name,report):
  report['commands']=events;report['production_modified']=False;report['internet_messages_sent']=0;(R/'evidence'/name).write_text(json.dumps(report,indent=2))

@@ -66,6 +66,11 @@ mail reconcile --execute --config FILE
 minute <=60, day <=1000, recipients <=20. Legacy accounts retain their existing
 default minute limit when no explicit policy is present. Rate accounting is keyed
 to the stable account ID, so credential generation/rotation does not reset quota.
+Minute/day limits count admitted SMTP MAIL attempts, including a transaction later
+refused at a subsequent stage; they are not inbox-delivery counters. The recipient
+limit bounds accepted RCPTs. SMTP can partially accept recipients, so clients must
+inspect per-recipient refusals instead of treating a successful `sendmail` return
+as acceptance of the entire recipient list.
 
 Create leaves a new account disabled until explicitly enabled. Disabling a domain
 invalidates referring account generations and blocks submissions. Domain deletion
