@@ -815,10 +815,7 @@ function verifyActivationBarrier(prepared, operation, context) {
 }
 function operateMailService(prepared, operation, context) {
   if (context?.authorized !== true || !["start", "stop", "restart", "status", "preflight"].includes(operation)) V.fail("MAIL_ACTIVATION_UNAUTHORIZED");
-  if (fs.existsSync(prepared.root + "/recovery-fence.json")) {
-    const fence = JSON.parse(F.read(prepared.root + "/recovery-fence.json")), stat = fs.statSync(prepared.root);
-    if (fence.phase !== "released" || fence.device !== stat.dev || fence.inode !== stat.ino) V.fail("MAIL_RECOVERY_FENCED");
-  }
+  require("./domains").assertReleasedRecovery(prepared.root,"MAIL_RECOVERY_FENCED");
   const domainTransition = prepared.root + "/durable/operator-state/domain-transition.json";
   if (["start","restart","preflight"].includes(operation) && fs.existsSync(domainTransition) && JSON.parse(F.read(domainTransition)).phase !== "completed") V.fail("MAIL_DOMAIN_RECOVERY_REQUIRED");
   const outbound = prepared.root + "/durable/operator-state/outbound-transition.json";
@@ -841,6 +838,8 @@ function restoreMailMailbox(prepared,backup,id,context) { return require("./mail
 function domainHooks() { return {checkedPlan,planMailService,verifyPrepared,verifyRuntime,lock:mailLock,docker,prepareMailService,snapshot:outboundRegistrySnapshot,nativeCommand,readTLS}; }
 function planMailDomainChange(previous,input) { return require("./domains").plan(domainHooks(),previous,input); }
 function planMailSubmissionSources(previous,sources) { return require("./domains").submissionSourcesPlan(domainHooks(),previous,sources); }
+function planMailSenderCatalog(previous,catalog) { return require("./domains").senderCatalogPlan(domainHooks(),previous,catalog); }
+function getMailAdministrationContract() { return {contract:"drumee.mail-administration/2",registry:"drumee.mail-registry/1",schema_versions:[0,2],sender_only_domains:true,exact_sender_grants:true,account_limits:true}; }
 function planMailIdentityChange(previous,hostname) { return require("./domains").identityPlan(domainHooks(),previous,hostname); }
 function changeMailDomains(current,previous,next,context) { return require("./domains").change(domainHooks(),current,previous,next,context); }
 function upgradeMailService(current,next,context) { return require("./domains").change(domainHooks(),current,next,next,{...context,runtime_upgrade:true}); }
@@ -886,7 +885,8 @@ function switchMailOutbound(current, previousPlan, nextPlan, context) {
   if (V.digest(retainedSources(previousPlan)) !== V.digest(retainedSources(nextPlan))) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
   const root = current.root, state = root + "/durable/operator-state";
   return mailLock(root, () => {
-    if (fs.existsSync(root + "/durable/registry/public/admission-closed") || fs.existsSync(root + "/recovery-fence.json")) V.fail("MAIL_RECOVERY_REQUIRED");
+    require("./domains").assertReleasedRecovery(root);
+    if (fs.existsSync(root + "/durable/registry/public/admission-closed")) V.fail("MAIL_RECOVERY_REQUIRED");
     const journal = state + "/outbound-transition.json";
     if (fs.existsSync(journal) && JSON.parse(F.read(journal)).phase !== "completed") V.fail("MAIL_OUTBOUND_RECOVERY_REQUIRED");
     if (F.read(state + "/runtime-revision").toString() !== current.revision || F.read(state + "/transport-digest").toString() !== current.transport_digest || V.digest(JSON.parse(F.read(root + "/durable/registry/public/current.json"))) !== V.digest(nextPlan.registry)) V.fail("MAIL_OUTBOUND_SCOPE_MISMATCH");
@@ -911,4 +911,4 @@ function switchMailOutbound(current, previousPlan, nextPlan, context) {
     return next;
   });
 }
-module.exports = { snapshotMailRegistry, planMailSubmissionSources, planMailIdentityChange, upgradeMailService, backupMailMailbox, restoreMailMailbox, planMailDomainChange, changeMailDomains, recoverMailDomainChange, switchMailOutbound, rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };
+module.exports = { getMailAdministrationContract, planMailSenderCatalog, snapshotMailRegistry, planMailSubmissionSources, planMailIdentityChange, upgradeMailService, backupMailMailbox, restoreMailMailbox, planMailDomainChange, changeMailDomains, recoverMailDomainChange, switchMailOutbound, rebindMailServiceStorage, validateMailService: V.validateMailService, validateRegistry: V.validateRegistry, planMailService, composeMailService, prepareMailService, activateMailRegistry, stageMailRegistryBarrier, purgeMailMailbox, finishMailPurge, releaseMailRegistry, verifyMailCredentials, observeMailMailbox, observeMailService, rotateMailTLS, reconcileMailTLS, operateMailService };

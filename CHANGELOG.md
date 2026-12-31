@@ -1,3 +1,18 @@
+# 0.1.0-alpha.8-mail08.2 — Unpublished recovery compatibility correction
+
+- Permit owner maintenance after a released checkpoint only when its fence still
+  matches the exact storage device and inode; retain active and divergent fences.
+- Use the same native recovery predicate for lifecycle, domain and outbound changes.
+
+# 0.1.0-alpha.8-mail08.1 — Unpublished MAIL-08 candidate
+
+- Add an additive versioned administrative capability contract and a native
+  sender-only DKIM catalog planner for the existing MAIL authority.
+- Preserve receiving domains, exact sender grants, account-specific limits,
+  credential-generation controls and existing professional host/storage guards.
+- Deliver a complete locally packed SDK with an exact member receipt; no npm
+  publication, installed overlay or global platform upgrade is included.
+
 # 0.1.0-alpha.7-mail07c.5 — unpublished professional production candidate
 
 - Include the qualified MAIL-07B receipt-field and authentication-query corrections
@@ -125,6 +140,7 @@ The following notes describe its unpublished preparation; alpha.4 has since been
   Debian's source receipt do not identify this new 41-file candidate.
 
 # Changelog
+
 
 ## 0.1.0-alpha.7-mail02.13 (unpublished qualification candidate)
 

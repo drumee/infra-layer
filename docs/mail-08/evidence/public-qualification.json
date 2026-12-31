@@ -1,0 +1,591 @@
+{
+  "contract": "drumee.mail08-qualification/1",
+  "verdict": "MAIL_08_MULTIDOMAIN_SMTP_CANDIDATE_QUALIFIED",
+  "at": "2026-12-31T00:33:19.771762+00:00",
+  "production_modified": false,
+  "internet_email_count": 0,
+  "sdk_source": "f77b1791c97727a3c8dcaa805107df60d3d98b65",
+  "sdk_archive_sha256": "220057a2a7df22af217670ac95ae6c5038b0175ee3ba430dc573dce29940f8e1",
+  "producer_tested_source": "022e4903f56bf96ce6bd7cc06025f474b0526710",
+  "suites": {
+    "sdk": 454,
+    "producer_controls": 341,
+    "acquisition": 6,
+    "transport_policy": 12
+  },
+  "reports": {
+    "legacy-admin": {
+      "status": "PASS_LEGACY_AUTHORITY",
+      "checks": [
+        {
+          "name": "historical-authority-bootstrap-with-native-frozen-sdk",
+          "pass": true
+        },
+        {
+          "name": "eleven-mailboxes-two-receiving-domains",
+          "pass": true
+        },
+        {
+          "name": "legacy-ghost-smtp-delivers",
+          "pass": true
+        },
+        {
+          "name": "legacy-pilot-app-smtp-delivers",
+          "pass": true
+        },
+        {
+          "name": "legacy-inbound-primary",
+          "pass": true
+        },
+        {
+          "name": "legacy-imaps-actual-message",
+          "pass": true
+        },
+        {
+          "name": "legacy-mx-receives-both-domain-signatures",
+          "pass": true
+        }
+      ]
+    },
+    "administration": {
+      "status": "PASS_INITIAL_INTEGRATED_ADMINISTRATION",
+      "checks": [
+        {
+          "name": "dedicated-app-authenticates",
+          "pass": true
+        },
+        {
+          "name": "integrated-app-delivers",
+          "pass": true
+        },
+        {
+          "name": "refuse-oxymot-sender",
+          "pass": true
+        },
+        {
+          "name": "refuse-arbitrary-sender",
+          "pass": true
+        },
+        {
+          "name": "refuse-header-sender",
+          "pass": true
+        },
+        {
+          "name": "tls-name-refused",
+          "pass": true
+        },
+        {
+          "name": "tls-untrusted-refused",
+          "pass": true
+        },
+        {
+          "name": "plaintext-auth-refused",
+          "pass": true
+        },
+        {
+          "name": "anonymous-relay-refused",
+          "pass": true
+        },
+        {
+          "name": "receiving-mailbox-and-alias-identities-preserved",
+          "pass": true
+        },
+        {
+          "name": "no-fictitious-mailbox-created",
+          "pass": true
+        },
+        {
+          "name": "sqlite-native-projection-supervision-coherent",
+          "pass": true
+        }
+      ]
+    },
+    "security": {
+      "status": "PASS_INTEGRATED_SECURITY",
+      "checks": [
+        {
+          "name": "valid-rfc-message-submitted-ghost",
+          "pass": true
+        },
+        {
+          "name": "valid-rfc-message-submitted-pilot-app",
+          "pass": true
+        },
+        {
+          "name": "valid-rfc-message-submitted-ghost-somanos",
+          "pass": true
+        },
+        {
+          "name": "actual-native-signature-verifies-oxymot.fr",
+          "pass": true
+        },
+        {
+          "name": "actual-native-signature-verifies-pilot.oxymot.fr",
+          "pass": true
+        },
+        {
+          "name": "actual-native-signature-verifies-somanos.com",
+          "pass": true
+        },
+        {
+          "name": "three-independent-dkim-identities-witnessed",
+          "pass": true
+        },
+        {
+          "name": "quota-rejects-multiple-recipients",
+          "pass": true
+        },
+        {
+          "name": "rolling-minute-quota-enforced",
+          "pass": true
+        },
+        {
+          "name": "independent-account-not-blocked-by-other-quota",
+          "pass": true
+        },
+        {
+          "name": "old-credential-rejected-after-native-rotation",
+          "pass": true
+        },
+        {
+          "name": "replacement-credential-authenticates",
+          "pass": true
+        },
+        {
+          "name": "revoked-account-refused",
+          "pass": true
+        },
+        {
+          "name": "schema-rollback-refuses-active-features",
+          "pass": true
+        },
+        {
+          "name": "all-hot-operations-preserve-provider-container-lifetimes",
+          "pass": true
+        },
+        {
+          "name": "historical-imaps-remains-readable",
+          "pass": true
+        },
+        {
+          "name": "authority-revisions-remain-coherent",
+          "pass": true
+        }
+      ]
+    },
+    "daily": {
+      "status": "PASS_DAILY_QUOTA_AND_SUPERVISION",
+      "checks": [
+        {
+          "name": "actual-daily-cap-distinct-from-minute-cap",
+          "pass": true
+        },
+        {
+          "name": "other-account-still-delivers-after-daily-exhaustion",
+          "pass": true
+        },
+        {
+          "name": "plaintext-credentials-not-recorded-in-administrative-database",
+          "pass": true
+        },
+        {
+          "name": "supervision-sees-authority-without-pending-operation",
+          "pass": true
+        }
+      ]
+    },
+    "faults": {
+      "status": "PASS_NATIVE_INTERRUPTION_AND_CONCURRENCY",
+      "checks": [
+        {
+          "name": "concurrent-administration-has-one-CAS-winner",
+          "pass": true
+        },
+        {
+          "name": "actual-registry-revision-advances-exactly-once",
+          "pass": true
+        }
+      ]
+    },
+    "historical-restore": {
+      "status": "PASS_ACTUAL_RESTORATION",
+      "checks": [
+        {
+          "name": "source-device-inode-still-match-captured-authority",
+          "pass": true
+        },
+        {
+          "name": "distinct-dedicated-replacement-filesystem",
+          "pass": true
+        },
+        {
+          "name": "native-cold-restore-reaches-held-validated-state",
+          "pass": true
+        },
+        {
+          "name": "actual-historical-mail-readable-over-imaps",
+          "pass": true
+        },
+        {
+          "name": "restored-authority-and-native-registry-coherent",
+          "pass": true
+        },
+        {
+          "name": "schema-version-preserved",
+          "pass": true
+        },
+        {
+          "name": "sqlite-integrity-restored",
+          "pass": true
+        },
+        {
+          "name": "original-current-source-and-uuid-preserved",
+          "pass": true
+        },
+        {
+          "name": "current-authority-resumes-after-historical-recovery-test",
+          "pass": true
+        }
+      ]
+    },
+    "multidomain-restore": {
+      "status": "PASS_ACTUAL_RESTORATION",
+      "checks": [
+        {
+          "name": "source-device-inode-still-match-captured-authority",
+          "pass": true
+        },
+        {
+          "name": "historical-target-device-retained-without-journal-edit",
+          "pass": true
+        },
+        {
+          "name": "distinct-dedicated-replacement-filesystem",
+          "pass": true
+        },
+        {
+          "name": "native-cold-restore-reaches-held-validated-state",
+          "pass": true
+        },
+        {
+          "name": "actual-historical-mail-readable-over-imaps",
+          "pass": true
+        },
+        {
+          "name": "restored-authority-and-native-registry-coherent",
+          "pass": true
+        },
+        {
+          "name": "schema-version-preserved",
+          "pass": true
+        },
+        {
+          "name": "sqlite-integrity-restored",
+          "pass": true
+        },
+        {
+          "name": "restored-application-credential-authenticates",
+          "pass": true
+        },
+        {
+          "name": "restored-daily-policy-does-not-reset-consumed-quota",
+          "pass": true
+        }
+      ]
+    },
+    "ghost": {
+      "status": "PASS_ACTUAL_GHOST_PRIVATE_TRANSACTION",
+      "checks": [
+        {
+          "name": "laboratory-memory-admission-250MiB",
+          "pass": true
+        },
+        {
+          "name": "actual-ghost-admin-http-responds",
+          "pass": true
+        },
+        {
+          "name": "ghost-transactional-reset-request-accepted",
+          "pass": true
+        },
+        {
+          "name": "actual-ghost-email-received-in-controlled-imaps-mailbox",
+          "pass": true
+        },
+        {
+          "name": "actual-ghost-reset-email-signed-by-native-dkim",
+          "pass": true
+        },
+        {
+          "name": "ghost-startup-did-not-change-provider-lifecycles",
+          "pass": true
+        },
+        {
+          "name": "application-network-internal-and-no-publications",
+          "pass": true
+        }
+      ]
+    },
+    "isolation": {
+      "status": "PASS_ISOLATION",
+      "checks": [
+        {
+          "name": "designated-host-uid-reaches-private-smtp",
+          "pass": true
+        },
+        {
+          "name": "root-not-designated-cannot-initiate-tunnel-smtp",
+          "pass": true
+        },
+        {
+          "name": "unapproved-tunnel-port-22-denied",
+          "pass": true
+        },
+        {
+          "name": "unapproved-tunnel-port-25-denied",
+          "pass": true
+        },
+        {
+          "name": "unapproved-tunnel-port-587-denied",
+          "pass": true
+        },
+        {
+          "name": "unapproved-tunnel-port-3306-denied",
+          "pass": true
+        },
+        {
+          "name": "reverse-application-initiation-denied",
+          "pass": true
+        },
+        {
+          "name": "server-exact-static-docker-backend-allowed",
+          "pass": true
+        },
+        {
+          "name": "server-other-docker-port-denied",
+          "pass": true
+        },
+        {
+          "name": "server-public-smtp-egress-denied",
+          "pass": true
+        },
+        {
+          "name": "even-root-rejected-by-unix-peer-credentials",
+          "pass": true
+        },
+        {
+          "name": "full-client-still-valid-after-negative-probes",
+          "pass": true
+        },
+        {
+          "name": "tunnel-down-fails-closed-without-public-fallback",
+          "pass": true
+        },
+        {
+          "name": "reconnect-after-tunnel-interruption",
+          "pass": true
+        },
+        {
+          "name": "host-connectors-restart-without-stale-uds-mount",
+          "pass": true
+        },
+        {
+          "name": "sidecar-restarts-independently",
+          "pass": true
+        },
+        {
+          "name": "rollback-original-runtime-diagnostics-work",
+          "pass": true
+        },
+        {
+          "name": "rollback-original-policy-denies-smtp",
+          "pass": true
+        },
+        {
+          "name": "reapply-reviewed-flow-after-rollback",
+          "pass": true
+        },
+        {
+          "name": "vpn-key-identities-never-changed",
+          "pass": true
+        },
+        {
+          "name": "host-default-route-unchanged",
+          "pass": true
+        },
+        {
+          "name": "host-forwarding-settings-unchanged",
+          "pass": true
+        },
+        {
+          "name": "preexisting-neighbor-container-identities-and-start-times-preserved",
+          "pass": true
+        },
+        {
+          "name": "no-debug-firewall-table-remains",
+          "pass": true
+        },
+        {
+          "name": "completed",
+          "pass": true
+        }
+      ]
+    },
+    "rollback": {
+      "status": "PASS_FUNCTIONAL_ROLLBACK_AND_PRESERVATION",
+      "checks": [
+        {
+          "name": "application-shutdown-does-not-change-provider-lifecycles",
+          "pass": true
+        },
+        {
+          "name": "functional-schema-rollback-preserves-database-inode",
+          "pass": true
+        },
+        {
+          "name": "all-receiving-mailbox-identities-and-aliases-preserved",
+          "pass": true
+        },
+        {
+          "name": "only-original-receiving-domains-remain",
+          "pass": true
+        },
+        {
+          "name": "old-smtp-account-remains-functional-without-ghost",
+          "pass": true
+        },
+        {
+          "name": "historic-and-new-ghost-mail-not-deleted",
+          "pass": true
+        },
+        {
+          "name": "schema-reapply-preserves-retirement-reservations-and-audit",
+          "pass": true
+        },
+        {
+          "name": "retired-identities-cannot-be-reused-by-reapply",
+          "pass": true
+        }
+      ]
+    },
+    "postflight": {
+      "status": "PASS_FINAL_MIME_SIGNATURE_AND_SEAL",
+      "checks": [
+        {
+          "name": "actual-password-reset-link-present-in-decoded-mime",
+          "pass": true
+        },
+        {
+          "name": "actual-ghost-reset-signature-cryptographically-verifies",
+          "pass": true
+        },
+        {
+          "name": "final-sdk-still-has-exact-58-received-members",
+          "pass": true
+        },
+        {
+          "name": "owned-application-containers-never-OOM-killed",
+          "pass": true
+        }
+      ]
+    },
+    "cleanup": {
+      "status": "PASS_SCOPED_LABORATORY_SHUTDOWN",
+      "checks": [
+        {
+          "name": "final-supervision-coherent-with-recorded-negative-test-alerts",
+          "pass": true
+        },
+        {
+          "name": "all-preexisting-neighbor-IDs-images-start-times-preserved",
+          "pass": true
+        },
+        {
+          "name": "host-default-route-restored-exactly",
+          "pass": true
+        },
+        {
+          "name": "host-forwarding-settings-preserved",
+          "pass": true
+        },
+        {
+          "name": "owned-vpn-policy-removed",
+          "pass": true
+        },
+        {
+          "name": "all-owned-laboratory-containers-stopped",
+          "pass": true
+        },
+        {
+          "name": "recovery-inputs-encrypted-for-retention",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "real_native_commit_gap_checks": [
+    "real-interruption-between-native-and-configuration-commit",
+    "observer-refuses-incoherent-commit-gap",
+    "observer-does-not-repair-config-or-native-state",
+    "explicit-reconciliation-recovers-exact-journal",
+    "exact-request-replay-reuses-result",
+    "changed-intent-under-same-request-id-refused"
+  ],
+  "backup_captures": {
+    "historical": {
+      "ciphertext_sha256": "1eee30b748b5def6844e78f8e27de739d7ae165f5bba330b5be41c83498d5be5",
+      "manifest_sha256": "e794d5b8203278e52e247444f0f13e621eb2e5c9740c69b46eab343157bb4aed",
+      "off_vm_copy_decrypted_and_payload_verified": true,
+      "actual_restoration_of_this_capture": true
+    },
+    "multidomain": {
+      "ciphertext_sha256": "9612067f6e71acbed078910311eaae1c1eaaa51bd957ea3dcf51d8de08fe9ba1",
+      "manifest_sha256": "bbd69ec8870aa105af112fdcdb2dd53cda5b9839e35bb75c0ccc44510cc5e430",
+      "off_vm_copy_decrypted_and_payload_verified": true,
+      "actual_restoration_of_this_capture": true
+    },
+    "postrestore": {
+      "ciphertext_sha256": "71c09952f1d76032767a9849035b087c979d6b7337c6ad2454654d78328b63a3",
+      "manifest_sha256": "3288b3415d21947a64beb497e68cdc4817893984a79d557f94bf601b6ad73696",
+      "off_vm_copy_decrypted_and_payload_verified": true,
+      "actual_restoration_of_this_capture": false
+    }
+  },
+  "neighbors_preserved": 20,
+  "negative_test_supervision_alerts": [
+    "MAIL_CERTIFICATE_EXPIRES_30_DAYS",
+    "MAIL_ACCOUNT_RATE_LIMIT"
+  ],
+  "memory_available_kib_after_shutdown": 869448,
+  "ghost_version": "6.85.1",
+  "lab_mysql_version": "8.0.44-debian",
+  "intended_mysql84_image_requires_cpu_v2": true,
+  "full_machine_reboot_tested": false,
+  "public_spf_dmarc_inbox_tests_performed": false,
+  "evidence": {
+    "evidence/sdk-final-454.log": {
+      "sha256": "7561319076fb2fe2b64ba789fb8bf006c68116c94384f3f750986f619fe3ac5a",
+      "bytes": 95686
+    },
+    "evidence/unit-20261231T010248Z.log": {
+      "sha256": "449852d60cee04d8c575575bea5f7d14b6cbf3814f53116017c8a705aa0164f9",
+      "bytes": 19933
+    },
+    "evidence/profile-20261231T011216Z.log": {
+      "sha256": "3efb10c86ccba90e4cf313ea20179c05e667ea84520ed239faa598230c7150a1",
+      "bytes": 1470
+    },
+    "evidence/policy-final-12.log": {
+      "sha256": "3af354abd6afd2f4f662a367159a8b8107385935ded6c8a2b929734becedb43c",
+      "bytes": 111
+    },
+    "evidence/faults-failure-20261231T010708Z.log": {
+      "sha256": "bc580a29e46c8e1c8886e73c1fd5e0f9f09b598a386e3a4c945f0288f569fc0b",
+      "bytes": 966
+    },
+    "evidence/cleanup-guest-evidence.tar.gz": {
+      "sha256": "d6af53c8ddfd43da5c2503e7a015b3965d96d69c6a6450d16bbc380dc6678d5d",
+      "bytes": 22401
+    }
+  }
+}
