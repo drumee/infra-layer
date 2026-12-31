@@ -1,0 +1,668 @@
+{
+  "at": "2026-12-31T08:25:11.311602+00:00",
+  "production_modified": false,
+  "checks": {
+    "authorized_current_host": true,
+    "old_sdk_exact_58": true,
+    "authority_coherent": true
+  },
+  "sdk": {
+    "receipt_sha256": "0a8e37c8368ed15b6e05dc2083aed6fc41dac1dcd4be56e6c93102d8adce2be8",
+    "source": "f2d6f5dc2536f8a9c5079a64f4322d948443adf3",
+    "archive_sha256": "a1252edb95a984c97c2f6e40937aadd1e27eb964e58b30f639b686ba39f140fe",
+    "package_version": "0.1.0-alpha.7-mail07c.5",
+    "members": 58,
+    "bad": [],
+    "inventory_exact": true
+  },
+  "administration": {
+    "schema_version": 0,
+    "integrity": true,
+    "desired_revision": 28,
+    "applied_revision": 28,
+    "desired_applied_state_equal": true,
+    "pending": [],
+    "database": {
+      "path": "/srv/infra-mail-pilot/service/durable/operator-state/admin/registry.sqlite3",
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o600",
+      "symlink": false,
+      "links": 1,
+      "bytes": 221184
+    },
+    "database_inode": 1058561,
+    "mailboxes": 11,
+    "mailbox_live": 11,
+    "aliases": 6,
+    "account_ids": [
+      {
+        "id": "oxymot-contact",
+        "enabled": true,
+        "deleted": false,
+        "sender_only": false,
+        "submission_limits": null
+      }
+    ],
+    "native_generation": 28,
+    "protected_identity_digest": "d731daa241206d41f196480de6f1c15be57c18d2a5fc99f508cb0cfee151222d",
+    "operations": 27
+  },
+  "host_authorization_sha256": "301fb4a21141d98964f9b7b9c1e8c0f430d0369c01c6c4423727e237d9cb42a2",
+  "host_identity_checks": {
+    "static": "oxymot-fr",
+    "transient": "oxymot-fr",
+    "machine_id_matches": true,
+    "root_device_inode_match": true,
+    "prepared_approval_matches": true
+  },
+  "filesystems": {
+    "/srv/infra-mail-pilot/service": {
+      "free_bytes": 54636871680,
+      "free_inodes": 4544244,
+      "mount": {
+        "filesystems": [
+          {
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro",
+            "source": "/dev/sda1"
+          }
+        ]
+      }
+    },
+    "/srv/infra-mail-pilot": {
+      "free_bytes": 54636871680,
+      "free_inodes": 4544244,
+      "mount": {
+        "filesystems": [
+          {
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro",
+            "source": "/dev/sda1"
+          }
+        ]
+      }
+    },
+    "/opt/infra-mail-pilot": {
+      "free_bytes": 54636871680,
+      "free_inodes": 4544244,
+      "mount": {
+        "filesystems": [
+          {
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro",
+            "source": "/dev/sda1"
+          }
+        ]
+      }
+    },
+    "/srv/infra-mail-pilot-backups": {
+      "free_bytes": 54636871680,
+      "free_inodes": 4544244,
+      "mount": {
+        "filesystems": [
+          {
+            "target": "/",
+            "fstype": "ext4",
+            "options": "rw,relatime,discard,errors=remount-ro",
+            "source": "/dev/sda1"
+          }
+        ]
+      }
+    }
+  },
+  "containers": [
+    {
+      "name": "/oxy-form-oxymot-application-1",
+      "id": "46162697947bb8c5aaa75ec19f10d04e24bf700ed76368e5742bbbd73671e915",
+      "image": "sha256:cacd8333accebb96ad8d08d206fc92852af5a1f0d986519dd38c023f9aa9333d",
+      "project": "oxy-form-oxymot",
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": "healthy",
+      "started": "2026-12-08T10:04:24.56890523Z",
+      "ports": {
+        "3101/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "28971"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/oxy-form-oxymot-mail-1",
+      "id": "8c5f86dca5a93c429c2b459acc25e5275181c45d15ce7ee40d7c94aafd25ff3a",
+      "image": "sha256:c9d6b4d5a69d7c53272ff13a4b90679422d61428a6f868a0463e3bdcfbe58236",
+      "project": "oxy-form-oxymot",
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": "healthy",
+      "started": "2026-12-08T10:04:18.648657561Z",
+      "ports": {}
+    },
+    {
+      "name": "/oxy-form-oxymot-dkim-1",
+      "id": "158f442f0f277e20528184b17abd9a5a22de88027c233504e7daca48e5407bc0",
+      "image": "sha256:c9d6b4d5a69d7c53272ff13a4b90679422d61428a6f868a0463e3bdcfbe58236",
+      "project": "oxy-form-oxymot",
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": "healthy",
+      "started": "2026-12-08T10:04:14.658081762Z",
+      "ports": {}
+    },
+    {
+      "name": "/infra-mail-pilot-filter-cache-1",
+      "id": "f5e539cc1a48442f7ab0d630788c7a6658e9f18ba4c9cdcc60b27a82c998dedd",
+      "image": "sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf",
+      "project": "infra-mail-pilot",
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": "healthy",
+      "started": "2026-12-08T09:20:45.935829996Z",
+      "ports": {}
+    },
+    {
+      "name": "/infra-mail-pilot-rspamd-1",
+      "id": "8addbeb60ff935a04022a2936d6d5bf00c0fdd0c9c9380dd60d8b39da54f0bdf",
+      "image": "sha256:6e42aca6db6336a43b3241925d7e9e680ffd8e76cefa3f6ebbf4c3ba3007411c",
+      "project": "infra-mail-pilot",
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": "healthy",
+      "started": "2026-12-08T09:20:46.305485049Z",
+      "ports": {}
+    },
+    {
+      "name": "/infra-mail-pilot-dovecot-1",
+      "id": "9f7b0d65e68aea2757ee96593b76c9dca5b60f8683cdea5a779b251ec9c80182",
+      "image": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+      "project": "infra-mail-pilot",
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": null,
+      "started": "2026-12-08T09:20:46.509392629Z",
+      "ports": {
+        "993/tcp": [
+          {
+            "HostIp": "15.235.100.230",
+            "HostPort": "993"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/infra-mail-pilot-postfix-1",
+      "id": "ac7a94e53a6862fff59fd24308c5159087d468d6331540a084aeb38d24ec8170",
+      "image": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+      "project": "infra-mail-pilot",
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": "healthy",
+      "started": "2026-12-08T09:20:46.083657872Z",
+      "ports": {
+        "1587/tcp": [
+          {
+            "HostIp": "10.77.7.1",
+            "HostPort": "1587"
+          }
+        ],
+        "25/tcp": [
+          {
+            "HostIp": "15.235.100.230",
+            "HostPort": "25"
+          }
+        ],
+        "465/tcp": [
+          {
+            "HostIp": "15.235.100.230",
+            "HostPort": "465"
+          }
+        ],
+        "587/tcp": [
+          {
+            "HostIp": "15.235.100.230",
+            "HostPort": "587"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/infra-mail-pilot-policy-1",
+      "id": "2a4ad9f2fd53d716a81e11a1697c3220553cbd41329fc018e8e66e0b5de3f69b",
+      "image": "sha256:290d34cd5ff096381fc83f3995cd9e0df7731a284c2198e0181790806b898b36",
+      "project": "infra-mail-pilot",
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": null,
+      "started": "2026-12-08T09:20:45.789653596Z",
+      "ports": {}
+    },
+    {
+      "name": "/infra-mail-pilot-opendkim-1",
+      "id": "02faa15663f7513ad97dafedd1c42c660218c3aa9d087499b27227d9980e3bd5",
+      "image": "sha256:3546368680df24c7cb098e98081057239dc29ab3a925ae0d9c57213b2938f72d",
+      "project": "infra-mail-pilot",
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": null,
+      "started": "2026-12-08T09:20:46.706229978Z",
+      "ports": {}
+    },
+    {
+      "name": "/infra-mail-private-client",
+      "id": "65f17e97876349ef616755502b22b42077c10f7a1e5ccfa72135b00f6f0c0d5f",
+      "image": "sha256:290d34cd5ff096381fc83f3995cd9e0df7731a284c2198e0181790806b898b36",
+      "project": null,
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": null,
+      "started": "2026-12-08T09:19:18.420975098Z",
+      "ports": {}
+    },
+    {
+      "name": "/oxymot-blog-ghost-1",
+      "id": "d4311300c2bbba859a2573f408d4595d9109257f5670af1a0a4295bc277d9f08",
+      "image": "sha256:3656324ad804308b9ef39571b15b41465cdee64f6a78d1807719b5ea379688fd",
+      "project": "oxymot-blog",
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": "healthy",
+      "started": "2026-12-07T09:49:55.522166047Z",
+      "ports": {
+        "2368/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "2368"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/oxymot-blog-db-1",
+      "id": "3683a81734ac04ddddef7c7cb0023f58ebfc6dc1b6359465a23dd2bf57ba5920",
+      "image": "sha256:5cf1e1293ea42e077e6a22114e6773b9aae3bb8f9933a2acd5a9721518ff8f5b",
+      "project": "oxymot-blog",
+      "running": true,
+      "paused": false,
+      "oom": false,
+      "health": "healthy",
+      "started": "2026-12-07T09:49:55.523844375Z",
+      "ports": {}
+    }
+  ],
+  "queue": {
+    "count": 0,
+    "types": {},
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "units": {
+    "infra-mail-oxymot-private.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Tue 2026-12-08 09:19:18 UTC",
+      "ExecMainExitTimestamp": "",
+      "ExecMainStatus": "0",
+      "User": "infra-mail-oxymot-private",
+      "Group": "infra-mail-oxymot-private",
+      "Id": "infra-mail-oxymot-private.service",
+      "Requires": "sysinit.target infra-mail-pilot-firewall.service infra-mail-oxymot-private.socket system.slice infra-mail-private-client.service",
+      "Wants": "-.mount tmp.mount",
+      "BindsTo": "infra-mail-pilot-firewall.service infra-mail-oxymot-private.socket infra-mail-private-client.service",
+      "PartOf": "",
+      "Before": "shutdown.target",
+      "After": "tmp.mount system.slice infra-mail-pilot-firewall.service infra-mail-oxymot-private.socket infra-mail-private-client.service -.mount basic.target systemd-journald.socket systemd-tmpfiles-setup.service sysinit.target",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "running",
+      "FragmentPath": "/etc/systemd/system/infra-mail-oxymot-private.service",
+      "DropInPaths": ""
+    },
+    "infra-mail-pilot-backup.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Thu 2026-12-31 01:15:16 UTC",
+      "ExecMainExitTimestamp": "Thu 2026-12-31 01:15:49 UTC",
+      "ExecMainStatus": "0",
+      "User": "debian",
+      "Group": "debian",
+      "Id": "infra-mail-pilot-backup.service",
+      "Requires": "system.slice sysinit.target",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target",
+      "After": "systemd-journald.socket sysinit.target basic.target system.slice infra-mail-pilot-backup.timer infra-mail-pilot.service",
+      "OnFailure": "infra-mail-production-backup-alert.service",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot-backup.service",
+      "DropInPaths": "/etc/systemd/system/infra-mail-pilot-backup.service.d/production.conf"
+    },
+    "infra-mail-pilot-backup.timer": {
+      "NextElapseUSecRealtime": "Fri 2027-01-01 01:15:00 UTC",
+      "LastTriggerUSec": "Thu 2026-12-31 01:15:16 UTC",
+      "Result": "success",
+      "Id": "infra-mail-pilot-backup.timer",
+      "Requires": "-.mount sysinit.target",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target infra-mail-pilot-backup.service timers.target",
+      "After": "time-sync.target time-set.target -.mount sysinit.target",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot-backup.timer",
+      "DropInPaths": ""
+    },
+    "infra-mail-pilot-firewall.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Mon 2026-12-07 18:59:06 UTC",
+      "ExecMainExitTimestamp": "Mon 2026-12-07 18:59:06 UTC",
+      "ExecMainStatus": "0",
+      "User": "",
+      "Group": "",
+      "Id": "infra-mail-pilot-firewall.service",
+      "Requires": "oxymot-nft-guard.service system.slice docker.service sysinit.target",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "oxymot-nft-guard.service docker.service",
+      "Before": "infra-mail-pilot.service infra-mail-oxymot-private.socket shutdown.target infra-mail-oxymot-private.service multi-user.target",
+      "After": "oxymot-nft-guard.service systemd-journald.socket system.slice docker.service basic.target sysinit.target",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot-firewall.service",
+      "DropInPaths": ""
+    },
+    "infra-mail-pilot-monitor.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Thu 2026-12-31 08:24:26 UTC",
+      "ExecMainExitTimestamp": "Thu 2026-12-31 08:24:26 UTC",
+      "ExecMainStatus": "0",
+      "User": "",
+      "Group": "",
+      "Id": "infra-mail-pilot-monitor.service",
+      "Requires": "system.slice sysinit.target",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target",
+      "After": "sysinit.target system.slice basic.target systemd-journald.socket infra-mail-pilot-monitor.timer infra-mail-pilot.service",
+      "OnFailure": "",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot-monitor.service",
+      "DropInPaths": ""
+    },
+    "infra-mail-pilot-monitor.timer": {
+      "NextElapseUSecRealtime": "",
+      "LastTriggerUSec": "Thu 2026-12-31 08:24:26 UTC",
+      "Result": "success",
+      "Id": "infra-mail-pilot-monitor.timer",
+      "Requires": "sysinit.target",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target timers.target infra-mail-pilot-monitor.service",
+      "After": "sysinit.target",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot-monitor.timer",
+      "DropInPaths": ""
+    },
+    "infra-mail-pilot.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Mon 2026-12-07 18:59:08 UTC",
+      "ExecMainExitTimestamp": "Mon 2026-12-07 18:59:11 UTC",
+      "ExecMainStatus": "0",
+      "User": "1000",
+      "Group": "1000",
+      "Id": "infra-mail-pilot.service",
+      "Requires": "system.slice infra-mail-pilot-firewall.service docker.service -.mount sysinit.target",
+      "Wants": "",
+      "BindsTo": "infra-mail-pilot-firewall.service",
+      "PartOf": "infra-mail-pilot-firewall.service",
+      "Before": "multi-user.target shutdown.target infra-mail-private-client.service infra-mail-pilot-backup.service infra-mail-pilot-monitor.service",
+      "After": "basic.target systemd-journald.socket -.mount system.slice local-fs.target docker.service sysinit.target infra-mail-pilot-firewall.service",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "FragmentPath": "/etc/systemd/system/infra-mail-pilot.service",
+      "DropInPaths": ""
+    },
+    "infra-mail-private-client.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Tue 2026-12-08 09:19:18 UTC",
+      "ExecMainExitTimestamp": "Tue 2026-12-08 09:19:18 UTC",
+      "ExecMainStatus": "0",
+      "User": "",
+      "Group": "",
+      "Id": "infra-mail-private-client.service",
+      "Requires": "docker.service system.slice sysinit.target infra-mail-pilot.service",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "infra-mail-oxymot-private.socket shutdown.target infra-mail-oxymot-private.service",
+      "After": "infra-mail-pilot.service sysinit.target systemd-journald.socket basic.target system.slice docker.service",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "FragmentPath": "/etc/systemd/system/infra-mail-private-client.service",
+      "DropInPaths": ""
+    },
+    "infra-mail-production-backup-alert.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Mon 2026-12-28 01:15:13 UTC",
+      "ExecMainExitTimestamp": "Mon 2026-12-28 01:15:13 UTC",
+      "ExecMainStatus": "0",
+      "User": "",
+      "Group": "",
+      "Id": "infra-mail-production-backup-alert.service",
+      "Requires": "system.slice sysinit.target",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target",
+      "After": "basic.target sysinit.target system.slice systemd-journald.socket",
+      "OnFailure": "",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "FragmentPath": "/etc/systemd/system/infra-mail-production-backup-alert.service",
+      "DropInPaths": ""
+    },
+    "infra-vpn-firewall.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Wed 2026-12-30 17:43:02 UTC",
+      "ExecMainExitTimestamp": "Wed 2026-12-30 17:43:02 UTC",
+      "ExecMainStatus": "0",
+      "User": "",
+      "Group": "",
+      "Id": "infra-vpn-firewall.service",
+      "Requires": "system.slice sysinit.target",
+      "Wants": "network-online.target tmp.mount -.mount",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "multi-user.target shutdown.target infra-vpn.service",
+      "After": "network-online.target nftables.service systemd-tmpfiles-setup.service basic.target tmp.mount sysinit.target -.mount system.slice systemd-journald.socket",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "FragmentPath": "/etc/systemd/system/infra-vpn-firewall.service",
+      "DropInPaths": ""
+    },
+    "infra-vpn-health.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Thu 2026-12-31 08:24:26 UTC",
+      "ExecMainExitTimestamp": "Thu 2026-12-31 08:24:26 UTC",
+      "ExecMainStatus": "0",
+      "User": "",
+      "Group": "",
+      "Id": "infra-vpn-health.service",
+      "Requires": "system.slice sysinit.target",
+      "Wants": "-.mount tmp.mount",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target",
+      "After": "basic.target infra-vpn-health.timer -.mount infra-vpn.service tmp.mount systemd-tmpfiles-setup.service sysinit.target systemd-journald.socket system.slice",
+      "OnFailure": "",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "FragmentPath": "/etc/systemd/system/infra-vpn-health.service",
+      "DropInPaths": ""
+    },
+    "infra-vpn-health.timer": {
+      "NextElapseUSecRealtime": "",
+      "LastTriggerUSec": "Thu 2026-12-31 08:24:26 UTC",
+      "Result": "success",
+      "Id": "infra-vpn-health.timer",
+      "Requires": "sysinit.target",
+      "Wants": "",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "shutdown.target infra-vpn-health.service timers.target",
+      "After": "sysinit.target",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "FragmentPath": "/etc/systemd/system/infra-vpn-health.timer",
+      "DropInPaths": ""
+    },
+    "infra-vpn.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Wed 2026-12-30 17:43:02 UTC",
+      "ExecMainExitTimestamp": "Wed 2026-12-30 17:43:03 UTC",
+      "ExecMainStatus": "0",
+      "User": "",
+      "Group": "",
+      "Id": "infra-vpn.service",
+      "Requires": "system.slice infra-vpn-firewall.service sysinit.target",
+      "Wants": "-.mount network-online.target tmp.mount",
+      "BindsTo": "",
+      "PartOf": "",
+      "Before": "multi-user.target infra-vpn-health.service shutdown.target",
+      "After": "basic.target systemd-tmpfiles-setup.service systemd-journald.socket sysinit.target infra-vpn-firewall.service network-online.target system.slice tmp.mount -.mount",
+      "OnFailure": "",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "FragmentPath": "/etc/systemd/system/infra-vpn.service",
+      "DropInPaths": ""
+    }
+  },
+  "unit_file_hashes": {
+    "/etc/systemd/system/infra-mail-oxymot-private.service": "d9c29512d80c3ebcc17f7076e8a14a58e2cab398c7e187304ed3c6ca1a1bfacd",
+    "/etc/systemd/system/infra-mail-pilot-backup.service": "4c85e5c45df94341d983e916bbbf3b8b552b70b8812dd22c9cd066c9b1edd6ad",
+    "/etc/systemd/system/infra-mail-pilot-backup.service.d/production.conf": "a2e0cb362d5a75f34a6f3efd4efecfc5ab0cfb4fe31e3493654797cbd1ca6392",
+    "/etc/systemd/system/infra-mail-pilot-backup.timer": "ad28363ee9ae341de7c2317023ee957a5e7fbfdea54a24d06b86973ecd0b33e7",
+    "/etc/systemd/system/infra-mail-pilot-firewall.service": "d492e365fdeba528cec794cfc977a983ee7fcdda68fbf011965ab01b359dadfd",
+    "/etc/systemd/system/infra-mail-pilot-monitor.service": "98853542d14048c894f08a43368ffb8d1e24d9ed07a523755dbf1cd330021bdb",
+    "/etc/systemd/system/infra-mail-pilot-monitor.timer": "1ea35647bb286fd8d31ac07c7f7ba2aa50dc59c034ae96e49f7f4a2166d67e04",
+    "/etc/systemd/system/infra-mail-pilot.service": "8f1bf69baa4e0344a84aff368dcb899f04b3037c223030e031d1a7d6779c9451",
+    "/etc/systemd/system/infra-mail-private-client.service": "0c48cb7d432445267869ea992ce20ffef320986c1ea676aec21a65c5fb15511b",
+    "/etc/systemd/system/infra-mail-production-backup-alert.service": "9c664eb148e289942c66793cb57bb5fb4c95d9503831af90f0906bd25bfd9211",
+    "/etc/systemd/system/infra-vpn-firewall.service": "0aea5ad3233c3d05a66e20e280da8390aeb79a5924594545adb46ad9c15637b1",
+    "/etc/systemd/system/infra-vpn-health.service": "060754aa6fc8158d4f88a9d1fcdf7dec63b623d00bd4204a8430200fd3983306",
+    "/etc/systemd/system/infra-vpn-health.timer": "3c309c758492753cd1672f7d91c04bd1bd7de7fb6c40b65311da10571f8db9a8",
+    "/etc/systemd/system/infra-vpn.service": "b03bd82602ff2580aea0f27c083e19b712b3a9ee1472363d91ebe38800d22c42"
+  },
+  "entrypoint_hashes": {
+    "/usr/local/sbin/infra-mail-private-netns": "fa5d19e73681e9fcc0b7c9dfa9c47d4ba247678a53f10d19ada10f18fd1582fa",
+    "/usr/local/sbin/infra-mail-pilot-tls-deploy": "ad4d8badd3d1c478fa84201adcc442aa94023b6ec7a36ffbc0c670a7108dd752",
+    "/usr/local/sbin/infra-mail-pilot-backup.mail07b": "bc86f8638a1fe8bd6d5a2170404dec9c5698ff34df6e37d84291d4647487d4b1",
+    "/usr/local/sbin/infra-mail-production-export": "1683f1b8029694dbe45061341ede0ce830ed340c03f386c876db730a07e3504c",
+    "/usr/local/sbin/infra-mail-pilot-tls-deploy.mail07b": "61e6fc78b4e16a861ff8c0f3c6f71559d0aa5e70b6e56375ce1459166651ba77",
+    "/usr/local/sbin/infra-mail-pilot-firewall.mail07b": "9382b0347148c66e4f4991160f96b6fd0646faa9a16928612b80b43b87f177dd",
+    "/usr/local/sbin/infra-mail-pilot-monitor": "87f32a4b10a972995daa50371323b1c4b2269bdecac2a5560ec797a1f5a9dbfb",
+    "/usr/local/sbin/infra-mail-pilot-backup": "0f847cd2ff9de96cf1e387b8f970666bde2cf8e01395a987b4e070f9536e36ec",
+    "/usr/local/sbin/infra-mail-pilot-firewall": "f3332ee05465347c660799f2babafd09c4cfd1c1aa26d66cd6e2f715d6c31eff"
+  },
+  "program": {
+    "path": "/opt/infra-mail-pilot/debian",
+    "path_metadata": {
+      "path": "/opt/infra-mail-pilot/debian",
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o700",
+      "symlink": false,
+      "links": 27,
+      "bytes": 4096
+    },
+    "resolved": "/opt/infra-mail-pilot/debian",
+    "files": {
+      "profiles/mail/admin/maintenance.cjs": "73f9493938f27517a49fef12cae33e1e1bc592b262b56508c53b82ef608b3ba5",
+      "profiles/mail/admin/storage.py": "a00eebc0a3e30ae4c1e9d1c9e79e8e5a0ba517e140aac58149da6eabcb1cdc1c",
+      "profiles/mail/admin/model.py": "d220b2df3d1adc298fd71cf95536064dc353e0e09704f3afde0fba203ad75f09",
+      "profiles/mail/admin/main.py": "6b9016ac3cc61f10c6821e74773b3f3e86cbb37911e12db901c25de234a1bf25",
+      "profiles/mail/admin/password.py": "d14103f67880807a5238f78368967dd67918ff25985874283cb70b292643e4f4",
+      "profiles/mail/admin/checkpoint.py": "e82ee7ba6ddd40db4f4f67ed0e09cb4c48f73e7d5e55af59f26d301e18d9b8db",
+      "profiles/mail/admin/restore-seal.cjs": "d096077b455060d3602128a96fa6bd280d067b938f3407ffee056349b3d59b00",
+      "profiles/mail/admin/runtime-lock.json": "6fccedc2fbebe45c12043bc19609daa35e05bd90efeba3627c8ac64f66219091",
+      "profiles/mail/admin/bridge.cjs": "e4fed948a48a9488606424bfbe7d36c245d9b964cf6c712e5afbc2dd109ec5bc",
+      "profiles/mail/admin/maintenance.py": "f859dc1b6ed052556339ecadb4a5507c2c823b1d0a5a6dff9afe6c9a8b7401cc",
+      "profiles/mail/admin/checkpoint-compatibility.json": "c418a9d2f5088fc23a01e4de47a4e8a35b59990f0f2a4d514df7bb3900d58f4b",
+      "profiles/mail/admin/lifecycle.py": "62b6ff3e81bebae855ca86b7194d09068eb015c2ea2d4ece893062014468307b",
+      "profiles/mail/admin/checkpoint_worker.py": "03f1ab782a359abc4b4bd16e7a631ad9659907c5156aaccb68b8dacc5cae453e",
+      "profiles/mail/operator.js": "9880c8250682dc1a000514edbff30ffa988a5288c1669aa9fdaec13853e87325",
+      "profiles/mail/consumer.cjs": "2e3cc57ac4f425de49282b3b08c1fda8825d486bdc5272dcd86f140895f60ed2",
+      "profiles/mail/lifecycle.cjs": "abae6c8f2e1abcfc7d5f61eb42d0309d7a30bc5deaf4ae94ee31e9a1197def10",
+      "profiles/mail/professional-activation.cjs": "1ebda300e457e4a2288d04295e476ea388f72866b8cb0020eaded3ba91b9ac99",
+      "profiles/mail/private-activation.cjs": "ee303feb88f15672f0c7c44239ce4f69d6516e5da05a7f2b399ab66c159c16df",
+      "profiles/mail/infra-source-lock.json": "0a8e37c8368ed15b6e05dc2083aed6fc41dac1dcd4be56e6c93102d8adce2be8"
+    }
+  },
+  "system": {
+    "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+    "kernel": "6.12.118+deb13-cloud-amd64",
+    "cpu_count": 4,
+    "load": [
+      0.29638671875,
+      0.39697265625,
+      0.4248046875
+    ],
+    "uptime_seconds": 2068524.77,
+    "memory_kib": {
+      "MemTotal": 7944060,
+      "MemAvailable": 5774088,
+      "SwapTotal": 0,
+      "SwapFree": 0
+    },
+    "versions": {
+      "node": {
+        "exit": 0,
+        "out": "v22.23.3"
+      },
+      "docker": {
+        "exit": 0,
+        "out": "29.9.2"
+      },
+      "compose": {
+        "exit": 0,
+        "out": "Docker Compose version v5.6.1"
+      },
+      "nginx": {
+        "exit": 0,
+        "out": ""
+      },
+      "wg": {
+        "exit": 0,
+        "out": "wireguard-tools v1.0.20210914 - https://git.zx2c4.com/wireguard-tools/"
+      }
+    }
+  },
+  "failed_units": "UNIT                   LOAD   ACTIVE SUB    DESCRIPTION\noxymot-v2-pull.service loaded failed failed Oxymot v2 isolated qualified artifact pull\n\nLegend: LOAD   → Reflects whether the unit definition was properly loaded.\n        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.\n        SUB    → The low-level unit activation state, values depend on unit type.\n\n1 loaded units listed."
+}

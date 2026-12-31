@@ -1,0 +1,127 @@
+{
+  "contract": "MAIL-08G1/proposed-maintenance-plan/1",
+  "status": "BLOCKED_NOT_EXECUTABLE",
+  "production_authorized": false,
+  "production_modified": false,
+  "candidate": {
+    "sdk_source": "f77b1791c97727a3c8dcaa805107df60d3d98b65",
+    "sdk_version": "0.1.0-alpha.8-mail08.2",
+    "producer_source": "71b5b15a016f65f72376a0f5f1f70c7f0abefe93",
+    "qualification_source": "68aff9b0e893091ec9a5c36d5247f66e0035b154",
+    "archive_sha256": "23b81dca80a68ca9bd153ed741d8b44b67d171094f8e63fb8304795da8af273a",
+    "sdk_sha256": "220057a2a7df22af217670ac95ae6c5038b0175ee3ba430dc573dce29940f8e1"
+  },
+  "baseline": {
+    "at": "2026-12-31T08:25:11.311602+00:00",
+    "hostname": "oxymot-fr",
+    "approval_sha256": "301fb4a21141d98964f9b7b9c1e8c0f430d0369c01c6c4423727e237d9cb42a2",
+    "sdk_receipt_sha256": "0a8e37c8368ed15b6e05dc2083aed6fc41dac1dcd4be56e6c93102d8adce2be8",
+    "schema": 0,
+    "desired_revision": 28,
+    "applied_revision": 28,
+    "pending": [],
+    "protected_identity_digest": "d731daa241206d41f196480de6f1c15be57c18d2a5fc99f508cb0cfee151222d",
+    "unit_hashes": {
+      "/etc/systemd/system/infra-mail-oxymot-private.service": "d9c29512d80c3ebcc17f7076e8a14a58e2cab398c7e187304ed3c6ca1a1bfacd",
+      "/etc/systemd/system/infra-mail-pilot-backup.service": "4c85e5c45df94341d983e916bbbf3b8b552b70b8812dd22c9cd066c9b1edd6ad",
+      "/etc/systemd/system/infra-mail-pilot-backup.service.d/production.conf": "a2e0cb362d5a75f34a6f3efd4efecfc5ab0cfb4fe31e3493654797cbd1ca6392",
+      "/etc/systemd/system/infra-mail-pilot-backup.timer": "ad28363ee9ae341de7c2317023ee957a5e7fbfdea54a24d06b86973ecd0b33e7",
+      "/etc/systemd/system/infra-mail-pilot-firewall.service": "d492e365fdeba528cec794cfc977a983ee7fcdda68fbf011965ab01b359dadfd",
+      "/etc/systemd/system/infra-mail-pilot-monitor.service": "98853542d14048c894f08a43368ffb8d1e24d9ed07a523755dbf1cd330021bdb",
+      "/etc/systemd/system/infra-mail-pilot-monitor.timer": "1ea35647bb286fd8d31ac07c7f7ba2aa50dc59c034ae96e49f7f4a2166d67e04",
+      "/etc/systemd/system/infra-mail-pilot.service": "8f1bf69baa4e0344a84aff368dcb899f04b3037c223030e031d1a7d6779c9451",
+      "/etc/systemd/system/infra-mail-private-client.service": "0c48cb7d432445267869ea992ce20ffef320986c1ea676aec21a65c5fb15511b",
+      "/etc/systemd/system/infra-mail-production-backup-alert.service": "9c664eb148e289942c66793cb57bb5fb4c95d9503831af90f0906bd25bfd9211",
+      "/etc/systemd/system/infra-vpn-firewall.service": "0aea5ad3233c3d05a66e20e280da8390aeb79a5924594545adb46ad9c15637b1",
+      "/etc/systemd/system/infra-vpn-health.service": "060754aa6fc8158d4f88a9d1fcdf7dec63b623d00bd4204a8430200fd3983306",
+      "/etc/systemd/system/infra-vpn-health.timer": "3c309c758492753cd1672f7d91c04bd1bd7de7fb6c40b65311da10571f8db9a8",
+      "/etc/systemd/system/infra-vpn.service": "b03bd82602ff2580aea0f27c083e19b712b3a9ee1472363d91ebe38800d22c42"
+    },
+    "entrypoint_hashes": {
+      "/usr/local/sbin/infra-mail-private-netns": "fa5d19e73681e9fcc0b7c9dfa9c47d4ba247678a53f10d19ada10f18fd1582fa",
+      "/usr/local/sbin/infra-mail-pilot-tls-deploy": "ad4d8badd3d1c478fa84201adcc442aa94023b6ec7a36ffbc0c670a7108dd752",
+      "/usr/local/sbin/infra-mail-pilot-backup.mail07b": "bc86f8638a1fe8bd6d5a2170404dec9c5698ff34df6e37d84291d4647487d4b1",
+      "/usr/local/sbin/infra-mail-production-export": "1683f1b8029694dbe45061341ede0ce830ed340c03f386c876db730a07e3504c",
+      "/usr/local/sbin/infra-mail-pilot-tls-deploy.mail07b": "61e6fc78b4e16a861ff8c0f3c6f71559d0aa5e70b6e56375ce1459166651ba77",
+      "/usr/local/sbin/infra-mail-pilot-firewall.mail07b": "9382b0347148c66e4f4991160f96b6fd0646faa9a16928612b80b43b87f177dd",
+      "/usr/local/sbin/infra-mail-pilot-monitor": "87f32a4b10a972995daa50371323b1c4b2269bdecac2a5560ec797a1f5a9dbfb",
+      "/usr/local/sbin/infra-mail-pilot-backup": "0f847cd2ff9de96cf1e387b8f970666bde2cf8e01395a987b4e070f9536e36ec",
+      "/usr/local/sbin/infra-mail-pilot-firewall": "f3332ee05465347c660799f2babafd09c4cfd1c1aa26d66cd6e2f715d6c31eff"
+    }
+  },
+  "release": {
+    "old": "/opt/infra-mail-pilot/debian",
+    "proposed": "/opt/infra-mail-pilot/releases/mail08-71b5b15a016f",
+    "config": "/srv/infra-mail-pilot/config.json",
+    "root": "/srv/infra-mail-pilot/service",
+    "staged_on_production": false,
+    "old_directory_preserved": true
+  },
+  "desired_additions": {
+    "sender_domain": "somanos.com",
+    "receiving_enabled": false,
+    "dkim_selector": "apps2027a",
+    "dkim_key_reference": "secret:mail-dkim/somanos",
+    "dkim_private_key_created": false,
+    "identity": "ghost-somanos",
+    "enabled": false,
+    "envelope_from": "contact@somanos.com",
+    "header_from": "contact@somanos.com",
+    "quota": {
+      "per_minute": 10,
+      "per_day": 100,
+      "max_recipients": 5
+    },
+    "mailbox_created": false
+  },
+  "blocking_gates": [
+    "Full recovery contract for existing ordinary-directory storage, without guard bypass",
+    "Six-role target recovery/downgrade and operational entrypoint qualification",
+    "Exact versioned operational diffs and bounded monitor coordination reception",
+    "Refreshed current inputs and independent administrative approvals required by native guards"
+  ],
+  "pending_steps": [
+    "Qualify and receive recovery solution separately",
+    "Freeze exact executable operational diffs and hashes",
+    "Obtain explicit maintenance approval; no administrative grant auto-issued",
+    "Verified encrypted complete state backup, offhost copy and isolated restore",
+    "Independent formal SDK acquisition",
+    "Native runtime upgrade, transactional schema migration, sender catalog and disabled identity",
+    "Approved entrypoint transition and monitor resumption",
+    "G3 authenticated local reception, restored backups and actual scheduled timer evidence"
+  ],
+  "interruption": {
+    "roles": [
+      "postfix",
+      "dovecot",
+      "opendkim",
+      "policy",
+      "rspamd",
+      "filter-cache"
+    ],
+    "cold_operations": [
+      "native runtime upgrade",
+      "sender-domain/DKIM catalog projection"
+    ],
+    "estimate_minutes": [
+      10,
+      15
+    ],
+    "reserved_window_minutes": 30,
+    "estimate_qualified": false
+  },
+  "excluded": [
+    "Ghost connection",
+    "Internet email",
+    "DNS changes",
+    "MySQL changes",
+    "VPN changes",
+    "host reboot",
+    "global upgrade",
+    "manual SQLite edits",
+    "guard bypass",
+    "npm publication",
+    "PR merge"
+  ],
+  "rollback": "MAIL-08G-Rollback.md; blocked until full recovery and six-role compatibility are qualified; preserve post-backup accepted mail and queues"
+}
