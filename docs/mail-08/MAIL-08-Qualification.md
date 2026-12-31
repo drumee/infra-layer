@@ -62,11 +62,14 @@ Raw private inputs, ciphertexts, clear fixture checkpoints, keys and messages ar
 not Git deliverables. Public receipts contain only aggregate checks and hashes.
 
 The VM has 1536 MiB/2 vCPU and dedicated disposable ext4 images. Twenty pre-existing
-neighbor containers, including paused earlier fixtures, retain exact IDs/images/start
+neighbor containers, including stopped earlier fixtures, retain exact IDs/images/start
 times. New MAIL-08 networks are internal with no host publications. Actual kernel
 WireGuard joins two owned namespaces with exact `10.200.0.1/32` and `.2/32` peers;
 these are laboratory namespaces, not claims about a new production deployment.
 No default-route, forwarding or Docker-subnet expansion is introduced.
+The final [neighbor-state check](evidence/neighbor-state.json) confirms eight active
+healthy neighbors and twelve fixtures already stopped by the earlier IR closure;
+"paused" in that earlier lot status does not mean Docker `Paused=true`.
 
 ## Integrated candidate matrix
 

@@ -56,7 +56,7 @@ and explicit peer identity remain mandatory. No production trust exception.
 
 Use the existing owned `mail07cr-identity-vm` (authenticated VM identity
 `mail07cr-isolated-20261228`, 1536 MiB/2 vCPU), preserving all eight prior mail
-fixture containers. Previous IR fixtures are paused and retained. Create only
+fixture containers. Previous IR fixtures are stopped and retained. Create only
 MAIL-08-owned projects, storage and namespaces; do not restart/reconfigure old
 VM services. Resource baseline: guest ~852 MiB available/19 GiB disk; testbox
 ~1262 MiB available at kickoff. Bound new workloads and record consumption.
