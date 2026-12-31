@@ -28,6 +28,22 @@ helper from reference branch commit `b87a10e` is also retained unchanged, with i
 six sequencing tests, rather than omitted by the new source release. An archive, source commit, qualified
 candidate, published package and installed production version are separate states.
 
+## Received source capsule
+
+- Qualification/build source: `68aff9b0e893091ec9a5c36d5247f66e0035b154`.
+- Producer delivered source: `71b5b15a016f65f72376a0f5f1f70c7f0abefe93`.
+  Its tested core matches `022e490` exactly; the unchanged existing helper from
+  `b87a10e` is retained and passes its six tests.
+- Archive: `mail08-candidate-68aff9b0e893.tar.gz`, 407745 bytes.
+- SHA-256: `23b81dca80a68ca9bd153ed741d8b44b67d171094f8e63fb8304795da8af273a`.
+- Two independent builds produce identical bytes. Fresh isolated extraction,
+  complete offline SDK acquisition, all 58 member checks, six profile tests and
+  six preserved-helper tests pass from this exact archive.
+- [Delivery inventory](evidence/delivery.json) and
+  [exact capsule reception](evidence/candidate-reception.json) are versioned;
+  the earlier archive with the missing shared renderer schema is not received.
+  Later receipt/documentation commits do not replace the exact capsule above.
+
 ## Environment and evidence
 
 Authoritative protected evidence is retained on **testbox** at:

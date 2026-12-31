@@ -87,9 +87,9 @@ journals through its existing native logic. A normal backup/source-resume must t
 be verified on the restored current target. These stages are reported separately;
 a failed source-resume is never relabeled a successful backup cycle.
 
-## Current completion gates
+## Completed recovery and rollback gates
 
-See `MAIL-08-Qualification.md` and the retained receipts for current schema-2
-restoration, policy/counter persistence, post-restore backup/source-resume and
-functional rollback results. Until those gates are evidenced, this document does
-not itself pronounce the integrated candidate qualified.
+Schema-2 real restoration, consumed daily-quota preservation, normal post-restore
+backup/source-resume, functional schema down/up and preservation of old/new messages
+all pass. See `MAIL-08-Qualification.md` and its exact delivery/reception receipts.
+These are isolated observations; production approval and reception remain separate.

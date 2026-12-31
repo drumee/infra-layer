@@ -1,0 +1,223 @@
+{
+  "contract": "drumee.mail08-candidate/1",
+  "verdict": "MAIL_08_MULTIDOMAIN_SMTP_CANDIDATE_QUALIFIED",
+  "qualification_source": "68aff9b0e893091ec9a5c36d5247f66e0035b154",
+  "sdk_source": "f77b1791c97727a3c8dcaa805107df60d3d98b65",
+  "producer_source": "71b5b15a016f65f72376a0f5f1f70c7f0abefe93",
+  "producer_tested_source": "022e4903f56bf96ce6bd7cc06025f474b0526710",
+  "producer_preserved_wrapper_source": "b87a10eedffb2e80f82175d5aed3dff6bbc95360",
+  "producer_runtime_tree": "6025067b250bc9c78de99014add8abefc97a6d93",
+  "transport_source": "4a348886a2d283fbf0b590a5408298d98c0bd2ab",
+  "sdk_archive_sha256": "220057a2a7df22af217670ac95ae6c5038b0175ee3ba430dc573dce29940f8e1",
+  "sdk_members": 58,
+  "published": false,
+  "production_installed": false,
+  "administrative_approval_issued": false,
+  "files": {
+    "LICENSE": {
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+      "bytes": 34523,
+      "mode": "0o644"
+    },
+    "RECEIVE.txt": {
+      "sha256": "0e640d7af05b8ff72d5e083b7e04e2d89c8ff93dc918e24884a59911a8c94deb",
+      "bytes": 711,
+      "mode": "0o644"
+    },
+    "producer-source.tar.gz": {
+      "sha256": "d9f066ad2f3951bfe4a27cee66fb70d0cacaf4ed1ca6349e383534761c425c9f",
+      "bytes": 162548,
+      "mode": "0o644"
+    },
+    "qualification/docs/mail-08/MAIL-08-Administrative-Contract.md": {
+      "sha256": "6ba02a47273fb07ee87124edead20572f60a26e733b4aacc0e98bc72ba25588e",
+      "bytes": 7162,
+      "mode": "0o644"
+    },
+    "qualification/docs/mail-08/MAIL-08-Architecture.md": {
+      "sha256": "8817599c81363e8853cc8209f46549226c6955c8e226fa52a194f7371c48a6c3",
+      "bytes": 5226,
+      "mode": "0o644"
+    },
+    "qualification/docs/mail-08/MAIL-08-Migration-Qualification.md": {
+      "sha256": "76d1c85b9274648b4ef530b659c652d656ef84d2405279bf58138754887698bd",
+      "bytes": 5829,
+      "mode": "0o644"
+    },
+    "qualification/docs/mail-08/MAIL-08-Production-Runbook.md": {
+      "sha256": "57e7860d1cb22e995a062d2a7a6e9bc59d433a38629db0dae91b3d495003fcd2",
+      "bytes": 7983,
+      "mode": "0o644"
+    },
+    "qualification/docs/mail-08/MAIL-08-Qualification.md": {
+      "sha256": "fdabd0c35e2ad3136dca52a13e5c7f65d5b26be4857e0221f1b3e16175c26190",
+      "bytes": 12624,
+      "mode": "0o644"
+    },
+    "qualification/docs/mail-08/MAIL-08B-Deployment-Proposal.md": {
+      "sha256": "0dd04a0f98293f37af30b2169affe7f69a48013c80850931883e608a2d7f2f86",
+      "bytes": 3948,
+      "mode": "0o644"
+    },
+    "qualification/docs/mail-08/evidence/public-qualification.json": {
+      "sha256": "3bfe52ce568ad200ebec68aacf5694c8141b148ef1bcd54e16e37e0a5a7aedc4",
+      "bytes": 16312,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/build-handoff.py": {
+      "sha256": "2dff4ac5f271d70d4458655e347bfef39959283b5a18526627f78dc56a501c01",
+      "bytes": 6463,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/build-sdk-receipt.py": {
+      "sha256": "bb2ddf4dae3ae52370f81024cd98b19ef5ee9fd12e096b25e0a3e4afa1f26e06",
+      "bytes": 2596,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/collect-receipt.py": {
+      "sha256": "97a966be8be8b0fbee1b4d691f061c565bb47958f7b698582bdf74810e8aa082",
+      "bytes": 4168,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-admin.py": {
+      "sha256": "cf7c07b833d724bb46d5375f4b5b6015ec70105624cd8751967d11b8e02011d7",
+      "bytes": 5705,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-backup.py": {
+      "sha256": "1e969bac1ed175b81de1eac4d63c31824dc3cc295cf8738690134fda88e4b9a3",
+      "bytes": 2666,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-bootstrap.py": {
+      "sha256": "cd88eef8448eca80009db089bce27805174b5ba97bd37a5a96b0f768e7d95005",
+      "bytes": 8062,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-candidate.py": {
+      "sha256": "76973fa7d714aa050c6902fb6ae9061fb3e1ee3f701cb0f4b0d01af78d3d9ec6",
+      "bytes": 2895,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-cleanup.py": {
+      "sha256": "5f552708a651394701b06aab833681ccb358dc6afa9ce8b47ea91d9e2c23066c",
+      "bytes": 5102,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-common.py": {
+      "sha256": "37bcae7df396fa7a8da67479c89f7357adfb49d4e4aa2f14624e2c22bb7df1cc",
+      "bytes": 3493,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-daily.py": {
+      "sha256": "0403abe642eac63640f1682a8cf99723fe8bbe9808f91f7cdfba89e57db59200",
+      "bytes": 2017,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-driver.py": {
+      "sha256": "2fd0d42a938112287385dd7ab55b3f3197a1035438cf5b093670b660f00eca8a",
+      "bytes": 12161,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-faults.py": {
+      "sha256": "af3c0d1db61ce1bb1d18d6ef056924f58739699a83e21c3f9dfeacad64fd2289",
+      "bytes": 4445,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-ghost.py": {
+      "sha256": "e4751431ec1d9d7c39343888768775247cfa703ace91f9c16e922e4b8b72cebe",
+      "bytes": 7754,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-isolation.py": {
+      "sha256": "5a66a240deedd99922dbc7b85ad36dc9f12e5c8c61cb4a7ee6f29ff8684ff1b5",
+      "bytes": 5933,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-network.py": {
+      "sha256": "5d073b0f53c744990ba8c70e574612b0006d18468805b69f6aa733b64daed110",
+      "bytes": 7824,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-postflight.py": {
+      "sha256": "f292918c4e80b5a0fa712760b8f83159abb57d58fc67747619b03541685ea2c8",
+      "bytes": 2330,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-restore.py": {
+      "sha256": "8dc1fccf9b6091ca217a2d968c7a11dd107d985ff1fc180db1a266be882a1873",
+      "bytes": 6509,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-rollback.py": {
+      "sha256": "dc635b672d36009900501021c6541b3f9c122fda5cf269b4c36be79ea857c092",
+      "bytes": 3220,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/lab-security.py": {
+      "sha256": "5aaf639652095c309417543bff8a70a08cf22be93afa3e5e2e308ef45d6b55dd",
+      "bytes": 4886,
+      "mode": "0o644"
+    },
+    "qualification/tooling/mail08/mail08-probe.py": {
+      "sha256": "4d16abb1743d315ada3750709e3bf65e1c9deb065ffbafb6ad7c6ecb9e1cdd85",
+      "bytes": 3800,
+      "mode": "0o644"
+    },
+    "sdk/drumee-infra-layer-0.1.0-alpha.8-mail08.2.tgz": {
+      "sha256": "220057a2a7df22af217670ac95ae6c5038b0175ee3ba430dc573dce29940f8e1",
+      "bytes": 167324,
+      "mode": "0o644"
+    },
+    "transport/client.example.json": {
+      "sha256": "2fd8fdfc64ab12c6335c14eeef5e9be9ee0befb847ab93c1de5ca5607433b90c",
+      "bytes": 211,
+      "mode": "0o644"
+    },
+    "transport/compose.smtp.json": {
+      "sha256": "a7050a2a255bb708d05c9b91c89b9374f9e4b0207c3f695668aeaa054cbdf0f7",
+      "bytes": 1907,
+      "mode": "0o644"
+    },
+    "transport/connector.py": {
+      "sha256": "17747d3c881fd46acb4b19bfa41a1a14f0dfa6bbc42ca5896c3aeba9acfdcf6a",
+      "bytes": 3884,
+      "mode": "0o755"
+    },
+    "transport/ghost-smtp-client.service": {
+      "sha256": "78415ec6f81625519479c5135d0c8a98456065d1d1011f168c085ba16d9bea06",
+      "bytes": 746,
+      "mode": "0o644"
+    },
+    "transport/ghost-smtp-server.service": {
+      "sha256": "7acd37cb920b29588dd8172b461c46b610cc8b82370248d391c727ad9edc7061",
+      "bytes": 633,
+      "mode": "0o644"
+    },
+    "transport/loopback.cjs": {
+      "sha256": "a9a550f545613af6544f038e43dbd96de3543ed1cce435bb4540880f4c7d6102",
+      "bytes": 968,
+      "mode": "0o644"
+    },
+    "transport/rollback-vpn.py": {
+      "sha256": "749179f6f6c3e43efddf5aa03b969696d43b42a9f889113958511bc2c97b0034",
+      "bytes": 11392,
+      "mode": "0o755"
+    },
+    "transport/server.example.json": {
+      "sha256": "9af47ac29888812ca603c2e14ad71b99d5f8ede4f507d90c6a77607e21eeb82c",
+      "bytes": 211,
+      "mode": "0o644"
+    },
+    "transport/vpn.py": {
+      "sha256": "0fba49decccf024fb90f7e1f6511ed9f2db87d060b771155269b4f5193211e58",
+      "bytes": 13853,
+      "mode": "0o755"
+    }
+  },
+  "archive": {
+    "file": "mail08-candidate-68aff9b0e893.tar.gz",
+    "sha256": "23b81dca80a68ca9bd153ed741d8b44b67d171094f8e63fb8304795da8af273a",
+    "bytes": 407745
+  }
+}
