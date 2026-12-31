@@ -7,7 +7,10 @@ root=pathlib.Path(__file__).resolve().parents[2];producer=pathlib.Path(a.produce
 def git(directory,*args):return subprocess.check_output(['git','-C',str(directory),*args])
 source=git(root,'rev-parse','HEAD').decode().strip();target=git(producer,'rev-parse',a.producer_revision+'^{commit}').decode().strip();sdk_source='f77b1791c97727a3c8dcaa805107df60d3d98b65';tested='022e4903f56bf96ce6bd7cc06025f474b0526710';transport_source='4a348886a2d283fbf0b590a5408298d98c0bd2ab'
 receipt=json.loads(git(producer,'show',target+':profiles/mail/infra-source-lock.json'));sdk=pathlib.Path(a.sdk_archive).read_bytes();assert hashlib.sha256(sdk).hexdigest()==receipt['sha256'] and receipt['revision']==sdk_source
-assert git(producer,'rev-parse',target+':profiles/mail')==git(producer,'rev-parse',tested+':profiles/mail'),'UNTESTED_PRODUCER_RUNTIME'
+tested_files=set(git(producer,'ls-tree','-r','--name-only',tested,'profiles/mail').decode().splitlines());delivered_files=set(git(producer,'ls-tree','-r','--name-only',target,'profiles/mail').decode().splitlines())
+assert delivered_files==tested_files|{'profiles/mail/create-mailbox'},'UNTESTED_PRODUCER_RUNTIME'
+for path in tested_files:assert git(producer,'show',target+':'+path)==git(producer,'show',tested+':'+path),'UNTESTED_PRODUCER_RUNTIME'
+wrapper_source='b87a10eedffb2e80f82175d5aed3dff6bbc95360';assert git(producer,'show',target+':profiles/mail/create-mailbox')==git(producer,'show',wrapper_source+':profiles/mail/create-mailbox')
 with tarfile.open(fileobj=io.BytesIO(sdk)) as t:
  files={}
  for member in t:
@@ -24,7 +27,7 @@ def scoped_archive(directory,revision,paths):
  with tarfile.open(fileobj=io.BytesIO(raw)) as t:
   for member in t:assert member.isdir() or member.isfile(),'UNSAFE_SOURCE_MEMBER'
  return gzip.compress(raw,mtime=0)
-producer_paths=['profiles/mail','bin/drumee-ctl','config/render.mjs','config/drumee.mail.schema.json','config/drumee.mail.example.json','tests/mail','LICENSE','docs/mail-08']
+producer_paths=['profiles/mail','bin/drumee-ctl','config/render.mjs','config/drumee.schema.json','config/drumee.mail.schema.json','config/drumee.mail.example.json','tests/mail','LICENSE','docs/mail-08','docs/mail-07c/create-mailbox.md']
 put('producer-source.tar.gz',scoped_archive(producer,target,producer_paths))
 put('sdk/drumee-infra-layer-0.1.0-alpha.8-mail08.2.tgz',sdk)
 transport=['connector.py','loopback.cjs','vpn.py','client.example.json','server.example.json','ghost-smtp-client.service','ghost-smtp-server.service','compose.smtp.json']
@@ -46,7 +49,7 @@ automatically. All private keys/credentials/DNS values are provisioned separatel
 only after exact reception and explicit production approval.
 ''';put('RECEIVE.txt',readme.encode())
 inventory={name:{'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'mode':oct(mode)} for name,(data,mode) in sorted(items.items())}
-manifest={'contract':'drumee.mail08-candidate/1','verdict':qualification['verdict'],'qualification_source':source,'sdk_source':sdk_source,'producer_source':target,'producer_tested_source':tested,'producer_runtime_tree':git(producer,'rev-parse',target+':profiles/mail').decode().strip(),'transport_source':transport_source,'sdk_archive_sha256':receipt['sha256'],'sdk_members':58,'published':False,'production_installed':False,'administrative_approval_issued':False,'files':inventory}
+manifest={'contract':'drumee.mail08-candidate/1','verdict':qualification['verdict'],'qualification_source':source,'sdk_source':sdk_source,'producer_source':target,'producer_tested_source':tested,'producer_preserved_wrapper_source':wrapper_source,'producer_runtime_tree':git(producer,'rev-parse',target+':profiles/mail').decode().strip(),'transport_source':transport_source,'sdk_archive_sha256':receipt['sha256'],'sdk_members':58,'published':False,'production_installed':False,'administrative_approval_issued':False,'files':inventory}
 put('candidate.json',(json.dumps(manifest,indent=2)+'\n').encode())
 buffer=io.BytesIO()
 with tarfile.open(fileobj=buffer,mode='w',format=tarfile.PAX_FORMAT) as t:

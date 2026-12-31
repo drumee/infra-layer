@@ -23,7 +23,9 @@ is mandatory before installation or real delivery tests.
 The delivery receipt alongside the deterministic handoff records the qualification
 commit, exact source-distribution/capsule hashes and every included member. Any
 producer documentation-only follow-up is distinguished from the tested source;
-the runtime tree must remain byte-identical. An archive, source commit, qualified
+the tested core files must remain byte-identical. The existing `create-mailbox`
+helper from reference branch commit `b87a10e` is also retained unchanged, with its
+six sequencing tests, rather than omitted by the new source release. An archive, source commit, qualified
 candidate, published package and installed production version are separate states.
 
 ## Environment and evidence
@@ -116,7 +118,8 @@ npm cache and no-replace promotion. Whole SDK receipts remain formally generated
 Harness failures are retained and distinguished: SSH directory/test umasks, missing
 `/usr/sbin` PATH for mkfs, a bundle without symbolic HEAD, malformed fixture Message-ID/
 missing Date, partial-recipient return semantics, a no-op concurrency participant,
-loop-device identity reuse and older assumed Ghost reset URL/MIME formatting. Ghost
+loop-device identity reuse, a missing shared renderer schema in the first scoped
+archive, and older assumed Ghost reset URL/MIME formatting. Ghost
 6.85.1 uses `/blog/ghost/reset/...`; the final private observer decodes MIME and
 verifies that actual reset message. No reset token or message body is published.
 A retained source-resume refusal after the historical source remount was handled by

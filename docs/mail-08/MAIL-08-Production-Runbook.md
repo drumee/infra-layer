@@ -15,6 +15,9 @@ publication, global platform update or production database editing is part of de
    point an old checkpoint reader at a new authority or overlay its installed files.
    Repoint only approved MAIL entry points at the received program release, atomically;
    preserve their previous targets, configuration, schedules and receipts for rollback.
+   Preserve the existing `create-mailbox` convenience interface as well: its default
+   operator pathname must resolve to the received release, or its explicit `--operator`
+   must be planned. Never leave that helper invoking an old SDK against schema 2.
 3. Verify the entire archive SHA-256/SHA-512 against the received source receipt.
    Run `node profiles/mail/acquire.cjs /absolute/path/to/received-sdk.tgz` in the fresh
    release as the service owner. Acquisition verifies all 58 members. Any mismatch

@@ -66,7 +66,7 @@ elif action=='stage':
  guest(['python3','-B','-c',code])
  output=guest(['node',G+'/work/producer-release-01/profiles/mail/acquire.cjs',G+'/inputs/drumee-infra-layer-0.1.0-alpha.8-mail08.1.tgz']);(R/'evidence/sdk-acquisition-01.log').write_bytes(output)
  print(output.decode())
-elif action in ['unit','profile','bootstrap','admin','backup','restore','security','daily','faults','network','isolation','ghost','rollback','postflight','cleanup']:
+elif action in ['unit','profile','bootstrap','admin','backup','restore','security','daily','faults','network','isolation','ghost','rollback','postflight','cleanup','candidate']:
  if action in ['unit','profile']:
   active=json.loads(guest(['cat',G+'/inputs/producer-active.json']));assert re.fullmatch('producer-release-[0-9]{2}',active['directory']);args=['bash',G+'/work/'+active['directory']+'/tests/run-all.sh'] if action=='unit' else ['node','--test',G+'/work/'+active['directory']+'/tests/mail/profile.cjs']
  else:
@@ -74,6 +74,9 @@ elif action in ['unit','profile','bootstrap','admin','backup','restore','securit
   if action=='restore':
    name='historical' if '--historical' in extra else 'postrestore' if '--post-restore' in extra else 'multidomain';clear=R/'work'/(name+'-decrypted.tar')
    guest(['sh','-c','umask 077; cat > '+G+'/work/private/'+name+'-offserver.tar'],input=clear.read_bytes())
+  if action=='candidate':
+   receipt=json.loads((R/'inputs/candidate-delivery.json').read_text());name=receipt['archive']['file'];assert re.fullmatch(r'mail08-candidate-[a-f0-9]{12}\.tar\.gz',name)
+   for file in ['candidate-delivery.json',name]:guest(['sh','-c','umask 077; cat > '+G+'/inputs/'+file],input=(R/'inputs'/file).read_bytes())
   args=(['sudo','-n'] if action in ['network','isolation','cleanup'] else [])+['python3','-B',G+'/work/harness/lab-'+action+'.py',*extra]
  try:
   output=guest(args);(R/'evidence'/(action+'-'+datetime.datetime.now().strftime('%Y%m%dT%H%M%SZ')+'.log')).write_bytes(output);print(output.decode()[-6000:])
@@ -95,6 +98,7 @@ elif action in ['unit','profile','bootstrap','admin','backup','restore','securit
    import io,tarfile
    with tarfile.open(fileobj=io.BytesIO(result.stdout)) as archive:assert any(member.name.endswith('private.key') for member in archive)
    (R/'evidence/network-private-retention.json').write_text(json.dumps({'encrypted_sha256':hashlib.sha256(data).hexdigest(),'off_vm_decryption_verified':True,'private_keys_versioned':False}))
+  if action=='candidate':(R/'evidence/candidate-reception.json').write_bytes(guest(['cat',G+'/evidence/candidate-reception.json']))
  except subprocess.CalledProcessError as e:
   p=R/'evidence'/(action+'-failure-'+datetime.datetime.now().strftime('%Y%m%dT%H%M%SZ')+'.log');p.write_bytes(e.stdout+e.stderr);print((e.stdout+e.stderr).decode()[-6000:]);raise
  finally:
