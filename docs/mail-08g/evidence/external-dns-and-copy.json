@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-31T08:35:04.312814+00:00",
+  "production_modified": false,
+  "auth_or_data_commands_sent": false,
+  "smtp": {
+    "ehlo": 250,
+    "starttls": 220,
+    "ehlo_after_tls": 250,
+    "noop": 250,
+    "tls": "TLSv1.3",
+    "certificate_validated": true,
+    "certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+  },
+  "imaps": {
+    "noop": "OK",
+    "tls": "TLSv1.3",
+    "certificate_validated": true,
+    "certificate_sha256": "89c5fc44a59f2ef9344a6c2620d1700e2be86bd12a0fddc403b6643477a905ad"
+  },
+  "sites": {
+    "https://oxymot.fr/": {
+      "status": 200,
+      "final_url": "https://oxymot.fr/"
+    },
+    "https://oxymot.fr/blog/": {
+      "status": 200,
+      "final_url": "https://oxymot.fr/blog/"
+    },
+    "https://somanos.com/": {
+      "status": 200,
+      "final_url": "https://somanos.com/"
+    },
+    "https://somanos.com/blog/": {
+      "status": 200,
+      "final_url": "https://somanos.com/blog/"
+    }
+  },
+  "dns": {
+    "somanos.com MX": "somanos.com.\t\t3163\tIN\tMX\t100 mx3.mail.ovh.net.",
+    "somanos.com TXT": "v=spf1 include:mx.ovh.com -all (unrelated TXT values omitted from public receipt)",
+    "_dmarc.somanos.com TXT": "",
+    "apps2027a._domainkey.somanos.com TXT": "",
+    "mail.oxymot.fr A": "mail.oxymot.fr.\t\t1599\tIN\tA\t15.235.100.230",
+    "mail.oxymot.fr AAAA": "",
+    "230.100.235.15.in-addr.arpa PTR": "230.100.235.15.in-addr.arpa. 32615 IN\tPTR\tmail.oxymot.fr."
+  },
+  "copy_units": {
+    "infra-mail-production-pull.timer": {
+      "NextElapseUSecRealtime": "Thu 2026-12-31 10:00:01 CET",
+      "LastTriggerUSec": "Thu 2026-12-31 09:02:09 CET",
+      "Result": "success",
+      "ActiveState": "active",
+      "UnitFileState": "enabled",
+      "InvocationID": "b58fe3e406ad411ba97e1c106064db7b"
+    },
+    "infra-mail-production-pull.service": {
+      "Result": "success",
+      "ExecMainStartTimestamp": "Thu 2026-12-31 09:02:09 CET",
+      "ExecMainExitTimestamp": "Thu 2026-12-31 09:03:03 CET",
+      "ExecMainStatus": "0",
+      "ActiveState": "inactive",
+      "UnitFileState": "static",
+      "InvocationID": "feb8846869194f1bbfc801d6a1c0e5d8"
+    }
+  },
+  "copy_receipt": {
+    "contract": "drumee.mail-production-export/1",
+    "file": "20261231T011516Z-ae3d1844c25449daaf31ee532f766037.gpg",
+    "sha256": "16b29dc0d301e6f0b199b6ddec942901b0438c29b709a6777c5e7099f4ae8168",
+    "bytes": 27548671,
+    "mailboxes": 11,
+    "at": "2026-12-31T01:15:48.252397+00:00",
+    "copied_at": "2026-12-31T08:03:03.707867+00:00",
+    "integrity_verified": true
+  }
+}
